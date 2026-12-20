@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application of t-Test: One-Sample, Two Independent &amp; Related Samples | GeoStat Institute of Skills</title>
+  <meta name="description" content="Essential statistical guides and quantitative analysis methods for researchers and students: one-sample, two independent samples, and paired t-tests.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.svg" alt="GeoStat Institute of Skills Logo" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          GeoStat Institute of Skills
+          <span>Educational Service &amp; Skill Development</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Application of t-Test: One-Sample, Two Independent Samples &amp; Two Related Samples</h1>
+        <p>Essential statistical guides and quantitative analysis methods for researchers and students.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <article class="article-card">
+          <p class="intro">
+            The t-test is a fundamental statistical tool used to determine if the means of groups are significantly different from each other. Whether you are conducting research in psychology, medicine, business, or education, understanding the appropriate application of t-tests is essential for accurate data analysis.
+          </p>
+
+          <section class="article-section">
+            <h2>1. One-Sample t-Test</h2>
+            <h3>Application</h3>
+            <p>The one-sample t-test is used when you want to compare the mean of a single sample to a known value or population mean. This test determines if the sample mean is statistically different from the benchmark.</p>
+
+            <h3>Example</h3>
+            <div class="example-box">
+              Suppose you want to know if the average exam score of your class is different from the national average score of 75. You would collect your students’ scores and perform a one-sample t-test to compare the class mean to 75.
+            </div>
+
+            <h3>Assumptions</h3>
+            <ul>
+              <li>The sample is randomly selected.</li>
+              <li>The data are approximately normally distributed.</li>
+              <li>The scale of measurement is interval or ratio.</li>
+            </ul>
+
+            <h3>Use Cases</h3>
+            <ul>
+              <li>Quality control in manufacturing.</li>
+              <li>Educational assessment.</li>
+              <li>Clinical studies comparing treatment outcomes to established standards.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Two Independent Samples t-Test</h2>
+            <h3>Application</h3>
+            <p>The two independent samples t-test (also called the unpaired t-test) compares the means of two unrelated groups. It’s used to identify if there is a significant difference between them.</p>
+
+            <h3>Example</h3>
+            <div class="example-box">
+              A researcher wants to compare the test scores of males (Group A) and females (Group B) in a science class. This requires a two independent samples t-test as the groups are separate.
+            </div>
+
+            <h3>Assumptions</h3>
+            <ul>
+              <li>The two groups are independent.</li>
+              <li>The samples are randomly drawn.</li>
+              <li>Both samples are approximately normally distributed.</li>
+              <li>Homogeneity of variances (standard t-test version).</li>
+            </ul>
+
+            <h3>Use Cases</h3>
+            <ul>
+              <li>Comparing treatment and control groups in medical trials.</li>
+              <li>Evaluating gender differences in academic performance.</li>
+              <li>Assessing outcomes of two different marketing strategies.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Two Related Samples t-Test (Paired t-Test)</h2>
+            <h3>Application</h3>
+            <p>The paired t-test (or two related samples t-test) is applied when the same group is measured twice, such as before and after an intervention, or when the samples are matched pairs.</p>
+
+            <h3>Example</h3>
+            <div class="example-box">
+              Suppose a group of students takes a math test before and after attending a tutoring program. Their scores from both sessions are paired and analyzed for improvement using a paired t-test.
+            </div>
+
+            <h3>Assumptions</h3>
+            <ul>
+              <li>Data pairs are dependent (matched or repeated measures).</li>
+              <li>Differences between pairs are approximately normally distributed.</li>
+              <li>The sample is random.</li>
+            </ul>
+
+            <h3>Use Cases</h3>
+            <ul>
+              <li>Pre-test/post-test designs in psychology, education, and healthcare.</li>
+              <li>Repeated measurements on the same subjects.</li>
+              <li>Before-and-after studies in product testing.</li>
+            </ul>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Field, A. (2013). <em>Discovering Statistics Using IBM SPSS Statistics</em> (4th ed.). SAGE Publications.</li>
+              <li>Trochim, W. M. (2020). <em>Research Methods Knowledge Base.</em></li>
+              <li><a href="https://conjointly.com/kb/t-test/" target="_blank" rel="noopener noreferrer">https://conjointly.com/kb/t-test/</a></li>
+              <li>Lane, D. M. (2023). <em>HyperStat Online: An Introductory Statistics Textbook and Discussion of Key Concepts.</em></li>
+              <li><a href="http://davidmlane.com/hyperstat/" target="_blank" rel="noopener noreferrer">http://davidmlane.com/hyperstat/</a></li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
