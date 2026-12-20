@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | GeoStat Institute of Skills</title>
   <meta name="description" content="Have questions about NTA UGC NET batches, Google Classroom access, or GIS workshops? Contact GeoStat Institute of Skills.">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,12 +14,9 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/img/logo.svg" alt="GeoStat Institute of Skills Logo" class="brand-logo" width="40" height="40">
-        <div class="brand-text">
-          GeoStat Institute of Skills
-          <span>Educational Service &amp; Skill Development</span>
-        </div>
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="34" height="34">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -157,7 +154,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="workshop.html">Workshop</a>
