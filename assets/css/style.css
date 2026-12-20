@@ -98,30 +98,62 @@ main {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-weight: 800;
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  gap: 0.65rem;
+  padding: 0.42rem 0.78rem 0.42rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
   white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+.brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
-.brand-text span {
+.brand-wordmark {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
   display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--accent-blue);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  margin-top: 2px;
+}
+
+.footer-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  width: fit-content;
+}
+
+.footer-brand .brand-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.footer-brand .brand-wordmark {
+  height: 24px;
+}
+
+.footer-brand-wrap p {
+  margin: 0;
 }
 
 .nav-links {
@@ -1170,5 +1202,18 @@ main {
   .footer-inner {
     flex-direction: column;
     text-align: center;
+  }
+
+  .footer-brand-wrap {
+    align-items: center;
+  }
+
+  .brand-wordmark {
+    height: 23px;
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
   }
 }
