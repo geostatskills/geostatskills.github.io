@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regression in Geographical Research: OLS, Dummy Variable, Logistic and Other Models | GeoStat Institute of Skills</title>
+  <meta name="description" content="From describing relationships to predicting and explaining geographical outcomes — OLS, dummy variable, logistic, Poisson, spatial regression, and GWR.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>Regression</em> in Geographical Research: OLS, Dummy Variable, Logistic and Other Models</h1>
+        <p>From describing relationships to predicting and explaining geographical outcomes.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Correlation tells us that two variables move together. Regression goes a step further: it builds a mathematical model of the relationship, so that we can explain how much one variable depends on others, predict values we have not measured, and test whether the relationship is statistically significant.
+          </p>
+
+          <p>How much does rainfall explain crop yield? Which factors raise the probability of a landslide? Do soil types differ in productivity after controlling for rainfall? How does population density change with distance from the city centre? These are regression questions. This blog explains the concept of regression and then walks through OLS, dummy variable regression, logistic regression and several other models that geographers use.</p>
+
+          <section class="article-section">
+            <h2>1. Concept of <em>Regression</em></h2>
+            <p>The term “regression” goes back to Francis Galton (1886), who observed that the heights of children of very tall or very short parents “regressed” towards the population average. Today it denotes a family of methods that model the relationship between:</p>
+            <ul>
+              <li>a <strong>dependent (response) variable, Y</strong>, the outcome we want to explain; and</li>
+              <li>one or more <strong>independent (explanatory or predictor) variables, X</strong>, the factors we think influence Y.</li>
+            </ul>
+            <p>The general form is <strong>Y = f(X) + error</strong>. The choice of model depends mainly on the nature of the dependent variable:</p>
+            <ul>
+              <li>continuous (rainfall, yield, land value) → linear regression (OLS);</li>
+              <li>binary (landslide or no landslide) → binary logistic regression;</li>
+              <li>categories with no order → multinomial logistic regression;</li>
+              <li>counts (number of accidents) → Poisson or negative binomial regression.</li>
+            </ul>
+
+            <h3>Correlation versus regression</h3>
+            <ul>
+              <li>Correlation measures the strength of association and treats the variables symmetrically.</li>
+              <li>Regression distinguishes dependent from independent variables and gives an equation for prediction.</li>
+              <li>Neither proves causation. Causal claims rest on research design and geographical theory.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Ordinary Least Squares (<em>OLS</em>) Regression</h2>
+            <p>OLS is the foundation of regression. It finds the line (or plane) that minimises the sum of squared residuals, that is, the squared vertical distances between observed and predicted values.</p>
+
+            <h3>Simple linear regression</h3>
+            <div class="formula-box">
+              Y = β₀ + β₁X + ε
+            </div>
+            <ul>
+              <li><strong>β₀ (intercept):</strong> the predicted value of Y when X = 0.</li>
+              <li><strong>β₁ (slope):</strong> the average change in Y for a one-unit increase in X.</li>
+              <li><strong>ε (error or residual):</strong> variation in Y that X does not explain.</li>
+            </ul>
+            <p>The least-squares estimates are:</p>
+            <div class="formula-box">
+              β₁ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² &nbsp;&nbsp;and&nbsp;&nbsp; β₀ = ȳ − β₁x̄
+            </div>
+
+            <h3>Multiple linear regression</h3>
+            <div class="formula-box">
+              Y = β₀ + β₁X₁ + β₂X₂ + … + β<sub>k</sub>X<sub>k</sub> + ε
+            </div>
+            <p>Each coefficient shows the effect of its variable holding the other variables constant. This is the regression counterpart of partial correlation.</p>
+
+            <h3>Key outputs and how to read them</h3>
+            <ul>
+              <li><strong>R² (coefficient of determination):</strong> the proportion of variation in Y explained by the model, R² = 1 − SSE/SST. It ranges from 0 to 1.</li>
+              <li><strong>Adjusted R²:</strong> R² corrected for the number of predictors, 1 − (1 − R²)(n − 1)/(n − k − 1). Use it to compare models of different sizes.</li>
+              <li><strong>F-test:</strong> tests whether the model as a whole explains a significant amount of variation (H₀: all slopes are zero).</li>
+              <li><strong>t-tests for coefficients:</strong> test whether each β differs from zero.</li>
+              <li><strong>Standard error of the estimate:</strong> the typical size of prediction errors.</li>
+              <li><strong>Standardised (beta) coefficients:</strong> coefficients on a common scale, allowing the relative importance of predictors with different units to be compared.</li>
+            </ul>
+
+            <h3>Assumptions of OLS</h3>
+            <ol>
+              <li><strong>Linearity.</strong> The relationship between Y and each X is linear (check with scatter and residual plots).</li>
+              <li><strong>Independence of errors.</strong> Residuals are not correlated with each other. This is violated by serial correlation in time series (Durbin-Watson test) and by spatial autocorrelation in geographical data (Moran’s I on the residuals).</li>
+              <li><strong>Homoscedasticity.</strong> The residuals have constant variance. Check with a residual-versus-fitted plot, the Breusch-Pagan test or White’s test (Breusch &amp; Pagan, 1979; White, 1980).</li>
+              <li><strong>Normality of residuals.</strong> Needed mainly for significance tests and confidence intervals in small samples (Q-Q plot, Shapiro-Wilk test).</li>
+              <li><strong>No perfect multicollinearity.</strong> Predictors should not be too highly correlated. Check the Variance Inflation Factor (VIF = 1/(1 − R<sub>j</sub>²)); values above about 5 to 10 are a warning.</li>
+              <li><strong>Correct specification and no influential outliers.</strong> The model should include the relevant variables, and Cook’s distance or leverage statistics should be used to detect points with undue influence (Cook, 1977).</li>
+            </ol>
+
+            <h3>Geographical examples</h3>
+            <ul>
+              <li>Rainfall and altitude as predictors of forest biomass.</li>
+              <li>Distance from the city centre as a predictor of land value or population density.</li>
+              <li>Fertiliser use, rainfall and irrigation as predictors of crop yield.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Dummy Variable <em>Regression</em></h2>
+            <p>OLS requires numerical predictors, but many geographical factors are categorical: soil type, land use, region, season, urban versus rural. Dummy (indicator) variables let us bring such categories into a regression by coding them as 0 or 1.</p>
+
+            <h3>How it works</h3>
+            <p>For a categorical variable with k categories, create k − 1 dummy variables. The omitted category is the reference (base) category. Including all k dummies together with the intercept causes perfect multicollinearity, known as the <strong>dummy variable trap</strong>.</p>
+            <div class="example-box">
+              <strong>Example:</strong> Soil type with three classes: Alluvial, Red and Laterite. Choose Alluvial as the reference and create:<br>
+              • D₁ = 1 if Red soil, 0 otherwise<br>
+              • D₂ = 1 if Laterite soil, 0 otherwise<br>
+              The model becomes <strong>Yield = β₀ + β₁D₁ + β₂D₂ + β₃Rainfall + ε</strong>
+            </div>
+
+            <h3>Interpreting the coefficients</h3>
+            <ul>
+              <li><strong>β₀:</strong> the predicted yield on the reference soil (alluvial) when the other variables are zero.</li>
+              <li><strong>β₁:</strong> the difference in mean yield between red soil and the reference soil, holding rainfall constant.</li>
+              <li><strong>β₂:</strong> the difference between laterite and the reference soil.</li>
+            </ul>
+            <p>If, say, β₁ = −8 (q/ha), red soils yield on average 8 quintals per hectare less than alluvial soils at the same rainfall.</p>
+
+            <h3>Useful extensions</h3>
+            <ul>
+              <li><strong>Interaction terms (D × X):</strong> allow the slope to differ between groups. For instance, rainfall may increase yield more on alluvial than on laterite soils.</li>
+              <li><strong>Dummy regression and ANOVA:</strong> a regression with only dummy predictors is equivalent to one-way ANOVA; adding a continuous covariate gives ANCOVA. Regression with dummies is therefore a unifying framework.</li>
+              <li><strong>Choice of reference category:</strong> it does not change the model’s fit or predictions, only how the coefficients are read. Choose a meaningful, reasonably large category.</li>
+              <li><strong>Time and space effects:</strong> season dummies capture seasonality, and region or zone dummies capture fixed regional differences.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>4. Logistic <em>Regression</em></h2>
+            <p>When the dependent variable is binary (landslide occurred or not, village flooded or not, household migrated or not, pixel urban or not), OLS is unsuitable. Predicted values can fall outside 0 and 1, and the errors are not normally distributed or of constant variance. Binary logistic regression solves this by modelling the probability of the event.</p>
+
+            <h3>The model</h3>
+            <p>It models the log-odds (logit) of the event as a linear function of the predictors:</p>
+            <div class="formula-box">
+              ln [ p / (1 − p) ] = β₀ + β₁X₁ + β₂X₂ + … + β<sub>k</sub>X<sub>k</sub>
+            </div>
+            <p>which can be solved for the probability:</p>
+            <div class="formula-box">
+              p = 1 / [ 1 + e<sup>−(β₀ + β₁X₁ + … + β<sub>k</sub>X<sub>k</sub>)</sup> ]
+            </div>
+            <p>This S-shaped (sigmoid) curve always stays between 0 and 1. The coefficients are estimated by maximum likelihood, not least squares.</p>
+
+            <h3>Interpreting the coefficients</h3>
+            <ul>
+              <li><strong>β</strong> is the change in the log-odds for a one-unit increase in X.</li>
+              <li><strong>Odds ratio = e<sup>β</sup></strong>. An odds ratio above 1 means the odds of the event increase with X; below 1, they decrease; exactly 1 means no effect.</li>
+              <li>Odds are not the same as probabilities. Odds = p/(1 − p).</li>
+            </ul>
+
+            <h3>Testing and evaluating the model</h3>
+            <ul>
+              <li><strong>Wald test</strong> for individual coefficients and the <strong>likelihood-ratio test</strong> for the whole model or for added variables.</li>
+              <li><strong>Pseudo R²</strong> (McFadden, Cox &amp; Snell, Nagelkerke): analogues of R², interpreted with care because they do not mean “percent variance explained” (McFadden, 1974).</li>
+              <li><strong>Hosmer-Lemeshow goodness-of-fit test:</strong> a non-significant result indicates adequate fit (Hosmer &amp; Lemeshow, 1980).</li>
+              <li><strong>Classification table:</strong> percentage of cases correctly classified at a cut-off (usually 0.5), with sensitivity and specificity.</li>
+              <li><strong>ROC curve and AUC:</strong> the Area Under the Curve measures discrimination; 0.5 is no better than chance, 0.7 to 0.8 is acceptable, 0.8 to 0.9 is good, and above 0.9 is excellent.</li>
+            </ul>
+
+            <h3>Assumptions</h3>
+            <ol>
+              <li>The dependent variable is binary, with mutually exclusive categories.</li>
+              <li>Observations are independent. (Spatial autocorrelation again matters; check the residuals.)</li>
+              <li>A linear relationship between each continuous predictor and the log-odds, not the probability.</li>
+              <li>No severe multicollinearity.</li>
+              <li>An adequate sample size. A common guideline is at least 10 events per predictor variable (Peduzzi et al., 1996).</li>
+              <li>No need for normality, linearity with Y, or homoscedasticity, which is a major advantage over OLS.</li>
+            </ol>
+
+            <h3>Geographical applications</h3>
+            <ul>
+              <li><strong>Landslide and flood susceptibility mapping:</strong> probability of occurrence from slope, rainfall, lithology, land cover and distance to streams or roads.</li>
+              <li><strong>Land-use change modelling:</strong> probability that a pixel changes from forest to agriculture or built-up use.</li>
+              <li><strong>Settlement and migration studies:</strong> probability that a household migrates, based on income, education and distance.</li>
+              <li><strong>Health geography:</strong> probability of disease presence given water source, sanitation and density.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>5. Other Regression Models Used in <em>Geography</em></h2>
+
+            <h4 class="sub-heading">5.1 Multinomial logistic regression</h4>
+            <p>For a dependent variable with three or more unordered categories, for example land-use class (forest, agriculture, built-up) or mode of transport. It compares each category with a reference category.</p>
+
+            <h4 class="sub-heading">5.2 Ordinal logistic regression</h4>
+            <p>For an ordered dependent variable such as hazard level (low, moderate, high) or satisfaction rating. It models cumulative odds and respects the ordering of categories.</p>
+
+            <h4 class="sub-heading">5.3 Poisson and negative binomial regression</h4>
+            <p>For count data: number of earthquakes per grid cell, accidents per road segment, or cases per ward. Poisson regression assumes the mean equals the variance. When counts are more variable than that (overdispersion), the negative binomial model is preferred (Cameron &amp; Trivedi, 2013). Both belong to the generalised linear model (GLM) family (Nelder &amp; Wedderburn, 1972), which also includes logistic regression.</p>
+
+            <h4 class="sub-heading">5.4 Polynomial and non-linear regression</h4>
+            <p>When the relationship is curved, add squared or cubic terms (for example, Y = β₀ + β₁X + β₂X²). Distance-decay curves, population-density gradients and growth curves often need non-linear forms.</p>
+
+            <h4 class="sub-heading">5.5 Log-linear and power-function models</h4>
+            <p>Taking logarithms of one or both variables makes many geographical relationships linear. The gravity model of spatial interaction, the rank-size rule and allometric relationships such as drainage basin area versus stream length are standard examples. In a log-log model, the slope is read as an elasticity: the percentage change in Y for a 1 percent change in X.</p>
+
+            <h4 class="sub-heading">5.6 Stepwise, ridge and lasso regression</h4>
+            <ul>
+              <li><strong>Stepwise regression</strong> adds or drops predictors automatically (forward, backward or both). It is convenient but can produce unstable, over-fitted models, so use it cautiously and with theoretical guidance.</li>
+              <li><strong>Ridge regression</strong> (Hoerl &amp; Kennard, 1970) shrinks coefficients to cope with multicollinearity.</li>
+              <li><strong>Lasso regression</strong> (Tibshirani, 1996) shrinks some coefficients exactly to zero, performing variable selection at the same time.</li>
+            </ul>
+
+            <h4 class="sub-heading">5.7 Quantile regression</h4>
+            <p>Models a chosen quantile (for example, the median or the 90th percentile) of Y rather than the mean (Koenker &amp; Bassett, 1978). It is useful when the effect of X differs across the distribution, such as for extreme rainfall or very high pollution levels, and it is resistant to outliers.</p>
+
+            <h4 class="sub-heading">5.8 Spatial regression models</h4>
+            <p>When OLS residuals show spatial autocorrelation, the independence assumption fails and the results can be misleading. Spatial econometric models explicitly build in spatial dependence (Anselin, 1988):</p>
+            <ul>
+              <li><strong>Spatial lag model:</strong> includes the neighbours’ values of Y as a predictor (a diffusion or spillover process).</li>
+              <li><strong>Spatial error model:</strong> models the spatial dependence in the error term (unmeasured factors that are spatially clustered).</li>
+              <li><strong>Lagrange Multiplier diagnostics</strong>, run on the OLS residuals, guide the choice between the two.</li>
+            </ul>
+
+            <h4 class="sub-heading">5.9 Geographically Weighted Regression (GWR)</h4>
+            <p>Standard regression estimates one global set of coefficients for the whole study area. GWR fits a separate local regression at each location, using nearby observations weighted by distance, and produces maps of coefficients that show how relationships vary across space (Fotheringham, Brunsdon &amp; Charlton, 2002). This tackles spatial non-stationarity: for example, the effect of rainfall on yield may be strong in one region and weak in another.</p>
+
+            <h4 class="sub-heading">5.10 Multilevel (hierarchical) regression</h4>
+            <p>For nested data such as households within villages within districts. It separates variation at each level and handles the dependence between units in the same group (Raudenbush &amp; Bryk, 2002).</p>
+          </section>
+
+          <section class="article-section">
+            <h2>6. Choosing the Right <em>Model</em></h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Dependent variable</th>
+                    <th>Typical model</th>
+                    <th>Geographical example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Continuous</td><td>OLS (simple or multiple)</td><td>Crop yield versus rainfall and fertiliser</td></tr>
+                  <tr><td>Continuous, with categorical predictors</td><td>Dummy variable regression</td><td>Yield by soil type, controlling for rainfall</td></tr>
+                  <tr><td>Binary</td><td>Binary logistic regression</td><td>Landslide occurrence versus slope and land cover</td></tr>
+                  <tr><td>Nominal, 3+ categories</td><td>Multinomial logistic regression</td><td>Land-use class versus terrain and accessibility</td></tr>
+                  <tr><td>Ordinal</td><td>Ordinal logistic regression</td><td>Flood hazard level (low, medium, high)</td></tr>
+                  <tr><td>Count</td><td>Poisson or negative binomial</td><td>Number of accidents per road segment</td></tr>
+                  <tr><td>Curved relationship</td><td>Polynomial or log-transformed models</td><td>Distance-decay of land value</td></tr>
+                  <tr><td>Many correlated predictors</td><td>Ridge or lasso</td><td>Environmental variables from remote sensing</td></tr>
+                  <tr><td>Spatially dependent residuals</td><td>Spatial lag or error model</td><td>Regional poverty rates</td></tr>
+                  <tr><td>Relationship varies across space</td><td>GWR</td><td>Local effect of rainfall on yield</td></tr>
+                  <tr><td>Nested data</td><td>Multilevel model</td><td>Household income within villages</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>7. Worked <em>Illustrations</em> (Illustrative Figures)</h2>
+
+            <h4 class="sub-heading">7.1 Dummy variable regression</h4>
+            <p>A researcher models rice yield (q/ha) across 90 plots as:</p>
+            <div class="formula-box">
+              Yield = 40 − 8(Red) − 12(Laterite) + 0.02(Rainfall in mm)
+            </div>
+            <p>with Alluvial as the reference soil, and R² = 0.68.</p>
+            <ul>
+              <li>At the same rainfall, red soils yield 8 q/ha less than alluvial soils, and laterite soils 12 q/ha less.</li>
+              <li>Each extra 100 mm of rainfall adds 0.02 × 100 = 2 q/ha, whatever the soil.</li>
+              <li>The model explains 68 percent of the variation in yield.</li>
+            </ul>
+
+            <h4 class="sub-heading">7.2 Logistic regression</h4>
+            <p>For landslide occurrence (1 = landslide), the fitted model is:</p>
+            <div class="formula-box">
+              ln [ p / (1 − p) ] = −4.2 + 0.09(Slope in degrees) + 1.1(Deforested)
+            </div>
+            <ul>
+              <li>Odds ratio for slope = e<sup>0.09</sup> ≈ 1.09: each extra degree of slope raises the odds of a landslide by about 9 percent.</li>
+              <li>Odds ratio for deforestation = e<sup>1.1</sup> ≈ 3.0: deforested sites have about three times the odds of a landslide, at the same slope.</li>
+              <li>For a 30° slope: with forest (Deforested = 0) the log-odds are −1.5, giving p = 1 / (1 + e<sup>1.5</sup>) ≈ <strong>0.18</strong>; with deforestation the log-odds are −0.4, giving p ≈ <strong>0.40</strong>.</li>
+            </ul>
+            <p>So at 30° slope, deforestation more than doubles the predicted probability of a landslide, from about 18 percent to about 40 percent.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>8. Advantages and <em>Limitations</em></h2>
+            <div class="pros-cons-grid">
+              <div class="info-panel">
+                <h3>Advantages</h3>
+                <ul>
+                  <li>Quantifies relationships and the contribution of each variable while controlling for others.</li>
+                  <li>Allows prediction and mapping (for example, susceptibility and risk maps).</li>
+                  <li>Flexible: continuous, binary, categorical and count outcomes are all covered.</li>
+                  <li>Widely available in SPSS, R, Python, Stata, QGIS and ArcGIS tools.</li>
+                </ul>
+              </div>
+              <div class="info-panel">
+                <h3>Limitations</h3>
+                <ul>
+                  <li>Results depend on correct model specification; leaving out an important variable biases the coefficients.</li>
+                  <li>Sensitive to multicollinearity, outliers and influential points.</li>
+                  <li>Standard models assume independent observations, which spatial and temporal data often violate.</li>
+                  <li>Association is not causation, and prediction outside the range of the data (extrapolation) is risky.</li>
+                  <li>Over-fitting: too many predictors for the sample size gives a model that fits the sample but fails on new data. Validate with a hold-out sample or cross-validation.</li>
+                  <li>Aggregated areal data bring the Modifiable Areal Unit Problem and the ecological fallacy.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>9. Practical Tips for Students and <em>Researchers</em></h2>
+            <ol>
+              <li>Start with theory and a clear research question; choose variables for geographical reasons, not just because they correlate.</li>
+              <li>Explore the data first: histograms, scatter plots, a correlation matrix and a check for outliers.</li>
+              <li>Match the model to the type of dependent variable.</li>
+              <li>Check the assumptions (residual plots, VIF, Breusch-Pagan, Durbin-Watson) and report the diagnostics.</li>
+              <li>Always map the residuals and test them for spatial autocorrelation with Moran’s I. If it is present, move to a spatial model or GWR.</li>
+              <li>Code categorical predictors with k − 1 dummies and say which category is the reference.</li>
+              <li>For logistic models, report odds ratios with confidence intervals, a goodness-of-fit measure and AUC, and validate on a separate test set.</li>
+              <li>Report the sample size, coefficients, standard errors, significance levels and fit statistics, and interpret them in plain geographical language.</li>
+            </ol>
+          </section>
+
+          <section class="article-section">
+            <h2>Conclusion</h2>
+            <p>Regression turns geographical observation into explanation and prediction. OLS handles continuous outcomes; dummy variables bring categories such as soil, land use and region into the model; logistic regression estimates the probability of events like floods and landslides; and Poisson, multinomial, spatial, quantile and geographically weighted models extend the toolkit to the many forms geographical data take. Whichever model is chosen, the real skill lies in checking assumptions, respecting the spatial nature of the data and interpreting the results in the light of geographical knowledge.</p>
+            <p><strong>Models describe relationships; geographers decide what they mean.</strong></p>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Anselin, L. (1988). <em>Spatial Econometrics: Methods and Models.</em> Dordrecht: Kluwer Academic.</li>
+              <li>Breusch, T. S., &amp; Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. <em>Econometrica</em>, 47(5), 1287–1294.</li>
+              <li>Cameron, A. C., &amp; Trivedi, P. K. (2013). <em>Regression Analysis of Count Data</em> (2nd ed.). Cambridge: Cambridge University Press.</li>
+              <li>Cook, R. D. (1977). Detection of influential observation in linear regression. <em>Technometrics</em>, 19(1), 15–18.</li>
+              <li>Draper, N. R., &amp; Smith, H. (1998). <em>Applied Regression Analysis</em> (3rd ed.). New York: Wiley.</li>
+              <li>Durbin, J., &amp; Watson, G. S. (1950). Testing for serial correlation in least squares regression I. <em>Biometrika</em>, 37(3/4), 409–428.</li>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Fotheringham, A. S., Brunsdon, C., &amp; Charlton, M. (2002). <em>Geographically Weighted Regression: The Analysis of Spatially Varying Relationships.</em> Chichester: Wiley.</li>
+              <li>Galton, F. (1886). Regression towards mediocrity in hereditary stature. <em>Journal of the Anthropological Institute of Great Britain and Ireland</em>, 15, 246–263.</li>
+              <li>Hoerl, A. E., &amp; Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. <em>Technometrics</em>, 12(1), 55–67.</li>
+              <li>Hosmer, D. W., &amp; Lemeshow, S. (1980). Goodness of fit tests for the multiple logistic regression model. <em>Communications in Statistics: Theory and Methods</em>, 9(10), 1043–1069.</li>
+              <li>Hosmer, D. W., Lemeshow, S., &amp; Sturdivant, R. X. (2013). <em>Applied Logistic Regression</em> (3rd ed.). Hoboken, NJ: Wiley.</li>
+              <li>Koenker, R., &amp; Bassett, G. (1978). Regression quantiles. <em>Econometrica</em>, 46(1), 33–50.</li>
+              <li>McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), <em>Frontiers in Econometrics</em> (pp. 105–142). New York: Academic Press.</li>
+              <li>Nelder, J. A., &amp; Wedderburn, R. W. M. (1972). Generalized linear models. <em>Journal of the Royal Statistical Society, Series A</em>, 135(3), 370–384.</li>
+              <li>Peduzzi, P., Concato, J., Kemper, E., Holford, T. R., &amp; Feinstein, A. R. (1996). A simulation study of the number of events per variable in logistic regression analysis. <em>Journal of Clinical Epidemiology</em>, 49(12), 1373–1379.</li>
+              <li>Raudenbush, S. W., &amp; Bryk, A. S. (2002). <em>Hierarchical Linear Models: Applications and Data Analysis Methods</em> (2nd ed.). Thousand Oaks, CA: SAGE Publications.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. <em>Journal of the Royal Statistical Society, Series B</em>, 58(1), 267–288.</li>
+              <li>White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. <em>Econometrica</em>, 48(4), 817–838.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Learn statistics hands-on</p>
+        <h2>Master SPSS &amp; <em>Quantitative</em> Research</h2>
+        <p>Practice OLS, dummy variable, logistic regression, and spatial modelling with guided datasets.</p>
+        <a href="workshop.html" class="btn btn-cream">Explore Skill Workshops →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

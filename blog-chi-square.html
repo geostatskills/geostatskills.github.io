@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi-Square Test in Geographical Research: Concept, Assumptions, Types and Post Hoc Tests | GeoStat Institute of Skills</title>
+  <meta name="description" content="Testing whether patterns in categories, such as land use, livelihoods or settlement types, are real or just chance — concept, assumptions, types, effect sizes, and post hoc tests.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>Chi-Square Test</em> in Geographical Research: Concept, Assumptions, Types and Post Hoc Tests</h1>
+        <p>Testing whether patterns in categories, such as land use, livelihoods or settlement types, are real or just chance.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Much of geographical data is not measured in millimetres or degrees. It is categorical: land-use class, soil type, settlement type, religion, occupation, flood-affected or not, urban or rural. We often want to know whether such categories are linked to one another or to place. Do irrigation sources differ across regions? Is landslide occurrence associated with slope class? Are land-use types equally distributed across zones?
+          </p>
+
+          <p>The chi-square (χ²) test is the geographer’s main tool for these questions. This blog explains its concept, assumptions and types, and then covers the post hoc tests you need after a significant result.</p>
+
+          <section class="article-section">
+            <h2>1. Concept of the <em>Chi-Square Test</em></h2>
+            <p>The chi-square test is a non-parametric test for categorical (nominal or ordinal) data presented as frequencies (counts). It was introduced by Karl Pearson in 1900. It compares the observed frequencies (O) actually found in the data with the expected frequencies (E) we would find if the null hypothesis were true.</p>
+            <div class="formula-box">
+              χ² = Σ [ (O − E)² / E ]
+            </div>
+            <p>The larger the gap between observed and expected counts, the larger the χ² value. If the calculated χ² exceeds the critical value for the chosen degrees of freedom and significance level (usually 0.05), or if the p-value is below 0.05, the null hypothesis is rejected.</p>
+
+            <h3>Expected frequencies and degrees of freedom</h3>
+            <ul>
+              <li>For a contingency table: <strong>E = (row total × column total) / grand total</strong></li>
+              <li>Goodness of fit: <strong>df = k − 1</strong> (k = number of categories)</li>
+              <li>Independence or homogeneity: <strong>df = (r − 1)(c − 1)</strong> (r = rows, c = columns)</li>
+            </ul>
+
+            <h3>Hypotheses</h3>
+            <div class="example-box">
+              <ul style="margin:0;padding-left:1.2rem;">
+                <li><strong>Null hypothesis (H₀):</strong> there is no association between the variables (or the data fit the expected distribution).</li>
+                <li><strong>Alternative hypothesis (H₁):</strong> there is an association (or the data do not fit the expected distribution).</li>
+              </ul>
+            </div>
+            <p>A significant chi-square only says that an association exists somewhere in the table. It does not say where, how strong, or in which direction. That is why effect sizes and post hoc tests are essential.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Assumptions of the <em>Chi-Square Test</em></h2>
+            <ol>
+              <li><strong>Categorical data in counts.</strong> The data are frequencies, not percentages, means or measurements. (Convert percentages back to counts before testing.)</li>
+              <li><strong>Mutually exclusive categories.</strong> Each observation falls into exactly one cell.</li>
+              <li><strong>Independence of observations.</strong> Each case contributes to only one cell and does not influence another. In geography this is often challenged by spatial autocorrelation, where neighbouring places are alike, so sampling design matters.</li>
+              <li><strong>Adequate expected frequencies.</strong> A common rule (Cochran, 1954) is that no more than 20 percent of cells have expected counts below 5, and no cell has an expected count below 1. For 2 × 2 tables, all expected counts should ideally be at least 5.</li>
+              <li><strong>Adequate sample size</strong> and a random or representative sample.</li>
+            </ol>
+            <p>When expected counts are too small, merge sparse categories (only where this is geographically meaningful) or use Fisher’s exact test.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Types of <em>Chi-Square Tests</em></h2>
+
+            <h4 class="sub-heading">3.1 Goodness-of-fit test</h4>
+            <p>Tests whether a single categorical variable follows a hypothesised distribution.</p>
+            <div class="example-box">
+              <strong>Example:</strong> Are 200 landslide events equally distributed across four slope classes? Or do the proportions of land-use types in a sample match the official census proportions?
+            </div>
+
+            <h4 class="sub-heading">3.2 Test of independence</h4>
+            <p>Tests whether two categorical variables from one sample are associated.</p>
+            <div class="example-box">
+              <strong>Example:</strong> Is the type of settlement (compact, linear, dispersed) independent of terrain type (hill, plain, coastal)?
+            </div>
+
+            <h4 class="sub-heading">3.3 Test of homogeneity</h4>
+            <p>Tests whether several populations (groups) have the same distribution of a categorical variable. The calculation is identical to the test of independence; only the sampling design and the wording of the hypothesis differ.</p>
+            <div class="example-box">
+              <strong>Example:</strong> Do three river-basin communities have the same distribution of main livelihoods?
+            </div>
+
+            <h4 class="sub-heading">3.4 Related and special versions</h4>
+            <ul>
+              <li><strong>Yates’ continuity correction:</strong> used for 2 × 2 tables, where χ² = Σ (|O − E| − 0.5)² / E. It is conservative and now less favoured, but still widely taught (Yates, 1934).</li>
+              <li><strong>Fisher’s exact test:</strong> an exact probability test for small samples, mostly 2 × 2 tables (Fisher, 1922).</li>
+              <li><strong>Likelihood-ratio chi-square (G-test):</strong> an alternative to Pearson’s χ² that gives similar results in large samples.</li>
+              <li><strong>McNemar’s test:</strong> for paired or before-after categorical data, such as the same households classified as flood-affected or not in two successive years (McNemar, 1947).</li>
+              <li><strong>Cochran-Mantel-Haenszel test:</strong> tests association between two variables while controlling for a third stratifying variable (Mantel &amp; Haenszel, 1959).</li>
+              <li><strong>Chi-square for trend (Cochran-Armitage):</strong> when one variable is ordinal.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>4. Effect Size: How Strong Is the <em>Association?</em></h2>
+            <p>Because χ² grows with sample size, a very large sample can make a trivial association “significant”. Always report an effect size.</p>
+            <ul>
+              <li><strong>Phi (φ)</strong> for 2 × 2 tables: φ = √(χ² / N)</li>
+              <li><strong>Cramér’s V</strong> for larger tables: V = √[ χ² / (N × min(r − 1, c − 1)) ] (Cramér, 1946)</li>
+              <li><strong>Cohen’s w</strong> for goodness of fit: w = √(χ² / N); by Cohen’s (1988) benchmarks, 0.1 is small, 0.3 medium and 0.5 large.</li>
+            </ul>
+            <p>V ranges from 0 (no association) to 1 (perfect association).</p>
+          </section>
+
+          <section class="article-section">
+            <h2>5. Why <em>Post Hoc Tests</em> Are Needed</h2>
+            <p>A significant chi-square for a table larger than 2 × 2 is like a significant ANOVA: it tells us that something differs but not what. In a 3 × 3 table, for instance, we cannot tell whether the result is driven by one or two cells, or by one particular group differing from the others. Post hoc tests locate the source of the significance (Sharpe, 2015).</p>
+            <p>They also bring a danger: every extra comparison raises the chance of a false positive. So most post hoc procedures include a correction for multiple testing.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>6. Post Hoc Tests for <em>Chi-Square</em></h2>
+
+            <h4 class="sub-heading">6.1 Standardised (Pearson) residuals</h4>
+            <p>The simplest cell-by-cell diagnostic:</p>
+            <div class="formula-box">
+              Standardised residual = (O − E) / √E
+            </div>
+            <p>These behave roughly like z scores, but their variance is usually below 1, so they are conservative and can understate real departures.</p>
+
+            <h4 class="sub-heading">6.2 Adjusted standardised residuals (Haberman, 1973)</h4>
+            <p>The most widely recommended cell-wise post hoc method:</p>
+            <div class="formula-box">
+              Adjusted residual = (O − E) / √[ E × (1 − row proportion) × (1 − column proportion) ]
+            </div>
+            <p>The row proportion is the row total divided by N, and the column proportion is the column total divided by N. Adjusted residuals follow an approximately standard normal distribution under H₀.</p>
+            <ul>
+              <li>A cell with an adjusted residual above +1.96 or below −1.96 is significant at the 0.05 level; above +2.58 or below −2.58 at 0.01.</li>
+              <li>Positive values mean the cell has more cases than expected; negative values mean fewer.</li>
+              <li>Because every cell in the table is tested, apply a Bonferroni-adjusted critical value: use α/m, where m is the number of cells (Beasley &amp; Schumacker, 1995; García-Pérez &amp; Núñez-Antón, 2003).</li>
+            </ul>
+
+            <h4 class="sub-heading">6.3 Contribution of each cell to χ²</h4>
+            <p>Each cell’s share, (O − E)² / E, can be inspected directly. In a table with df = 4, for example, a single cell contributing more than about 9.49 would on its own exceed the table’s critical value. This is informal but useful for quick diagnosis. The squared standardised residual is the same quantity.</p>
+
+            <h4 class="sub-heading">6.4 Pairwise chi-square tests with Bonferroni correction</h4>
+            <p>Break the large table into 2 × 2 (or smaller) sub-tables comparing pairs of rows or columns, and test each.</p>
+            <ul>
+              <li>Use Bonferroni: α* = α / m, where m is the number of pairwise comparisons.</li>
+              <li>A less conservative alternative is the Holm step-down method (Holm, 1979).</li>
+              <li>A more powerful alternative when many tests are run is the Benjamini-Hochberg false discovery rate (FDR) procedure (Benjamini &amp; Hochberg, 1995).</li>
+            </ul>
+            <p>This approach is easy to explain and is the most common choice in practice. Its limitation is that sub-table tests are not independent, so the corrections are approximate.</p>
+
+            <h4 class="sub-heading">6.5 Partitioning of chi-square (Lancaster-Irwin)</h4>
+            <p>The total χ² and its degrees of freedom can be split into independent components, each testing a specific, meaningful comparison (Lancaster, 1949). For example, a 3 × 2 table can be partitioned into (a) Group A versus Groups B and C combined, and (b) Group B versus Group C. The component χ² values add up exactly to the total. Because components are independent, no multiplicity correction is required for a complete orthogonal partition, but the splits must be planned on geographical logic, not chosen after looking at the data.</p>
+
+            <h4 class="sub-heading">6.6 Marascuilo procedure</h4>
+            <p>A multiple-comparison method for comparing all pairs of proportions across several populations (Marascuilo, 1966). For each pair of groups i and j, the difference |p<sub>i</sub> − p<sub>j</sub>| is compared with a critical range:</p>
+            <div class="formula-box">
+              Critical range = √(χ²<sub>α,df</sub>) × √[ p<sub>i</sub>(1 − p<sub>i</sub>)/n<sub>i</sub> + p<sub>j</sub>(1 − p<sub>j</sub>)/n<sub>j</sub> ]
+            </div>
+            <p>where χ²<sub>α,df</sub> is the critical value with df = (number of groups − 1). If the observed difference exceeds the critical range, the pair differs significantly. It controls the overall error rate across all comparisons at once. It is best suited to a categorical outcome with two categories (one proportion per group).</p>
+
+            <h4 class="sub-heading">6.7 Pairwise Fisher’s exact tests</h4>
+            <p>When sub-tables have small expected counts, replace the pairwise chi-square with Fisher’s exact test for each pair, again with Bonferroni, Holm or FDR correction.</p>
+
+            <h4 class="sub-heading">6.8 Pairwise z-tests for proportions</h4>
+            <p>For each category, compare the proportions between pairs of groups with a two-proportion z-test, adjusting the p-values for multiple comparisons. This is the method behind the “column proportion” letter-subscript comparisons seen in some statistical software output.</p>
+
+            <h4 class="sub-heading">6.9 Post hoc for goodness-of-fit: Goodman’s simultaneous confidence intervals</h4>
+            <p>When the one-sample goodness-of-fit test is significant, Goodman’s simultaneous confidence intervals for multinomial proportions (Goodman, 1965) show which categories depart from the expected proportions: categories whose interval excludes the hypothesised proportion are the ones that differ. A simpler alternative is a set of binomial (or z) tests per category with a Bonferroni correction.</p>
+
+            <h4 class="sub-heading">6.10 Regression-based post hoc comparisons</h4>
+            <p>Log-linear models and logistic regression can test specific contrasts and interactions while adjusting for other variables (Beasley &amp; Schumacker, 1995; Agresti, 2013). They are more flexible but need more statistical background.</p>
+
+            <h3>Summary of post hoc options</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Level of comparison</th>
+                    <th>Best used when</th>
+                    <th>Multiple-test control</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Standardised residuals</td>
+                    <td>Each cell</td>
+                    <td>Quick screening of a table</td>
+                    <td>Informal (conservative)</td>
+                  </tr>
+                  <tr>
+                    <td>Adjusted standardised residuals</td>
+                    <td>Each cell</td>
+                    <td>Standard cell-wise follow-up in r × c tables</td>
+                    <td>Bonferroni on α</td>
+                  </tr>
+                  <tr>
+                    <td>Cell contribution to χ²</td>
+                    <td>Each cell</td>
+                    <td>Fast diagnosis of the driving cells</td>
+                    <td>Informal</td>
+                  </tr>
+                  <tr>
+                    <td>Pairwise χ² (Bonferroni, Holm, FDR)</td>
+                    <td>Pairs of rows or columns</td>
+                    <td>Most common, easy to explain</td>
+                    <td>Bonferroni, Holm or BH</td>
+                  </tr>
+                  <tr>
+                    <td>Partitioning of χ²</td>
+                    <td>Planned contrasts</td>
+                    <td>Hypotheses fixed before analysis</td>
+                    <td>Built in (orthogonal)</td>
+                  </tr>
+                  <tr>
+                    <td>Marascuilo</td>
+                    <td>All pairs of proportions</td>
+                    <td>Several groups, binary outcome</td>
+                    <td>Built in</td>
+                  </tr>
+                  <tr>
+                    <td>Pairwise Fisher’s exact</td>
+                    <td>Pairs of rows or columns</td>
+                    <td>Small expected counts</td>
+                    <td>Bonferroni, Holm or BH</td>
+                  </tr>
+                  <tr>
+                    <td>Goodman’s intervals</td>
+                    <td>Each category</td>
+                    <td>After a goodness-of-fit test</td>
+                    <td>Simultaneous intervals</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>7. A Worked <em>Illustration</em></h2>
+            <p>A researcher surveys 300 farm households, 100 each from three regions (Hills, Plains and Delta), and records the main source of irrigation <em>(illustrative figures only)</em>.</p>
+
+            <h3>Observed counts</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Canal</th>
+                    <th>Tube well</th>
+                    <th>Rain-fed</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hills</td><td>10</td><td>20</td><td>70</td><td>100</td></tr>
+                  <tr><td>Plains</td><td>30</td><td>50</td><td>20</td><td>100</td></tr>
+                  <tr><td>Delta</td><td>60</td><td>25</td><td>15</td><td>100</td></tr>
+                  <tr><td>Total</td><td>100</td><td>95</td><td>105</td><td>300</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>H₀:</strong> irrigation source is independent of region. <strong>H₁:</strong> irrigation source is associated with region.</li>
+              <li><strong>Expected counts:</strong> for each region, Canal ≈ 33.3, Tube well ≈ 31.7, Rain-fed = 35.0.</li>
+              <li>Cell contributions sum to <strong>χ² ≈ 107.2</strong> with df = (3 − 1)(3 − 1) = 4. The critical value at 0.05 is 9.49, so H₀ is rejected (<strong>p &lt; 0.001</strong>).</li>
+              <li><strong>Effect size:</strong> Cramér’s V = √[107.2 / (300 × 2)] ≈ <strong>0.42</strong>, a fairly strong association.</li>
+            </ul>
+
+            <h3>Post hoc: adjusted standardised residuals</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Canal</th>
+                    <th>Tube well</th>
+                    <th>Rain-fed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hills</td><td>−6.06</td><td>−3.07</td><td>+8.99</td></tr>
+                  <tr><td>Plains</td><td>−0.87</td><td>+4.83</td><td>−3.85</td></tr>
+                  <tr><td>Delta</td><td>+6.93</td><td>−1.76</td><td>−5.13</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>With 9 cells, the Bonferroni-adjusted α is 0.05 / 9 ≈ 0.0056, giving a critical |z| of about <strong>2.77</strong>. Comparing each residual with 2.77:</p>
+            <ul>
+              <li><strong>Hills:</strong> significantly more rain-fed and significantly less canal and tube-well irrigation than expected.</li>
+              <li><strong>Plains:</strong> significantly more tube-well irrigation, and less rain-fed farming.</li>
+              <li><strong>Delta:</strong> significantly more canal irrigation, and less rain-fed farming.</li>
+              <li>Plains–Canal and Delta–Tube well are not significant.</li>
+            </ul>
+            <p>The geographical interpretation is straightforward: rain-fed farming dominates in the hills, groundwater irrigation in the plains and canal irrigation in the delta. The test gave the statistical evidence; geography supplies the explanation.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>8. Applications in <em>Geographical Research</em></h2>
+            <ul>
+              <li><strong>Physical geography:</strong> association between landslide occurrence and slope class, lithology or land cover; flood occurrence versus geomorphic unit.</li>
+              <li><strong>Land use and land cover:</strong> comparing observed land-use class proportions with expected ones; testing change between time periods; accuracy-assessment contingency tables in remote sensing.</li>
+              <li><strong>Settlement and urban geography:</strong> settlement pattern versus terrain; housing type versus ward or income category; transport mode versus distance zone.</li>
+              <li><strong>Population and social geography:</strong> occupation, education level, religion or migration status versus region, gender or caste category (where relevant to the research design).</li>
+              <li><strong>Agricultural geography:</strong> cropping pattern versus soil type or irrigation source.</li>
+              <li><strong>Environmental and health geography:</strong> disease presence or absence versus water source; perception of environmental risk versus location.</li>
+              <li><strong>Questionnaire-based fieldwork:</strong> cross-tabulating categorical survey responses by village, gender or age group.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>9. Advantages and <em>Limitations</em></h2>
+            <div class="pros-cons-grid">
+              <div class="info-panel">
+                <h3>Advantages</h3>
+                <ul>
+                  <li>Works with nominal and ordinal data, where parametric tests cannot be used.</li>
+                  <li>Makes no assumption of normality.</li>
+                  <li>Simple to compute and interpret, and available in all statistical software.</li>
+                  <li>Flexible: one variable, two variables, paired data and stratified data are all covered by related versions.</li>
+                </ul>
+              </div>
+              <div class="info-panel">
+                <h3>Limitations</h3>
+                <ul>
+                  <li>Sensitive to sample size: very large samples make tiny differences significant, and small samples give low power.</li>
+                  <li>Needs adequate expected frequencies in every cell.</li>
+                  <li>Tells us about association, not causation or direction.</li>
+                  <li>Gives only an overall verdict, so post hoc tests and effect sizes are necessary.</li>
+                  <li>Assumes independence, which is often violated in spatial data.</li>
+                  <li>Cannot be used directly on percentages or on continuous data without first grouping the data into classes.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>10. Practical Tips for Students and <em>Researchers</em></h2>
+            <ol>
+              <li>Use raw counts, never percentages, in the test itself.</li>
+              <li>Define categories clearly and make sure they are exhaustive and mutually exclusive. Class boundaries for grouped data should be justified geographically.</li>
+              <li>Check expected frequencies before reporting; use Fisher’s exact test or merge sparse categories if needed.</li>
+              <li>Always report χ², df, N, p-value and an effect size (φ or Cramér’s V).</li>
+              <li>For tables larger than 2 × 2, run a post hoc analysis after a significant result, and say which correction you used.</li>
+              <li>Plan comparisons in advance where possible, since partitioned or planned contrasts are more powerful than data-driven ones.</li>
+              <li>Present the table of observed counts, row percentages and residuals, and a bar chart or mosaic plot.</li>
+              <li>Be cautious with spatially clustered samples, and design sampling to reduce dependence between units.</li>
+            </ol>
+          </section>
+
+          <section class="article-section">
+            <h2>Conclusion</h2>
+            <p>The chi-square test lets geographers move from describing categories to testing whether the patterns they see are real. But the overall test is only the first step. Effect sizes tell us how strong the association is, and post hoc tests such as adjusted standardised residuals, Bonferroni-corrected pairwise comparisons, partitioning of chi-square and the Marascuilo procedure tell us where the association lies. Combined with sound geographical reasoning, they turn a table of counts into a meaningful story about people, places and landscapes.</p>
+            <p><strong>A significant chi-square opens the question; the post hoc tests and the geography answer it.</strong></p>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Agresti, A. (2013). <em>Categorical Data Analysis</em> (3rd ed.). Hoboken, NJ: Wiley.</li>
+              <li>Beasley, T. M., &amp; Schumacker, R. E. (1995). Multiple regression approach to analyzing contingency tables: Post hoc and planned comparison procedures. <em>The Journal of Experimental Education</em>, 64(1), 79–93.</li>
+              <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society, Series B</em>, 57(1), 289–300.</li>
+              <li>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics</em>, 10(4), 417–451.</li>
+              <li>Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum.</li>
+              <li>Cramér, H. (1946). <em>Mathematical Methods of Statistics.</em> Princeton, NJ: Princeton University Press.</li>
+              <li>Fisher, R. A. (1922). On the interpretation of χ² from contingency tables, and the calculation of P. <em>Journal of the Royal Statistical Society</em>, 85(1), 87–94.</li>
+              <li>García-Pérez, M. A., &amp; Núñez-Antón, V. (2003). Cellwise residual analysis in two-way contingency tables. <em>Educational and Psychological Measurement</em>, 63(5), 825–839.</li>
+              <li>Goodman, L. A. (1965). On simultaneous confidence intervals for multinomial proportions. <em>Technometrics</em>, 7(2), 247–254.</li>
+              <li>Haberman, S. J. (1973). The analysis of residuals in cross-classified tables. <em>Biometrics</em>, 29(1), 205–220.</li>
+              <li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6(2), 65–70.</li>
+              <li>Lancaster, H. O. (1949). The derivation and partition of χ² in certain discrete distributions. <em>Biometrika</em>, 36(3/4), 117–129.</li>
+              <li>Mantel, N., &amp; Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. <em>Journal of the National Cancer Institute</em>, 22(4), 719–748.</li>
+              <li>Marascuilo, L. A. (1966). Large-sample multiple comparisons. <em>Psychological Bulletin</em>, 65(5), 280–290.</li>
+              <li>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>, 12(2), 153–157.</li>
+              <li>Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 50(302), 157–175.</li>
+              <li>Sharpe, D. (2015). Chi-square test is statistically significant: Now what? <em>Practical Assessment, Research, and Evaluation</em>, 20(8), 1–8.</li>
+              <li>Yates, F. (1934). Contingency tables involving small numbers and the χ² test. <em>Supplement to the Journal of the Royal Statistical Society</em>, 1(2), 217–235.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Learn statistics hands-on</p>
+        <h2>Master SPSS &amp; <em>Quantitative</em> Research</h2>
+        <p>Practice chi-square, post hoc residuals, regression, ANOVA, and spatial statistics with guided datasets.</p>
+        <a href="workshop.html" class="btn btn-cream">Explore Skill Workshops →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
