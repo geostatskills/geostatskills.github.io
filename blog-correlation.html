@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correlation in Geographical Research: Bivariate, Multivariate, Part, Partial, Auto and Spatial Autocorrelation | GeoStat Institute of Skills</title>
+  <meta name="description" content="Measuring how geographical variables move together, and how places relate to their neighbours — bivariate, multivariate, part, partial, auto, and spatial autocorrelation.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>Correlation</em> in Geographical Research: Bivariate, Multivariate, Part, Partial, Auto and Spatial Autocorrelation</h1>
+        <p>Measuring how geographical variables move together, and how places relate to their neighbours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Why do coastal districts often have higher population density? Does rainfall really control crop yield, or is it irrigation? Are polluted wards clustered or scattered across a city? Questions like these are about relationships, and the statistical tool for measuring them is correlation.
+          </p>
+
+          <p>In geography, correlation has a special importance because our data are tied to space and time. This blog explains the concept of correlation and walks through six important forms: bivariate, multivariate, part, partial, auto and spatial autocorrelation.</p>
+
+          <section class="article-section">
+            <h2>1. Concept of <em>Correlation</em></h2>
+            <p>Correlation measures the strength and direction of the association between two or more variables. It is expressed by a correlation coefficient (r), which ranges from −1 to +1:</p>
+            <ul>
+              <li><strong>+1</strong> means a perfect positive relationship (as one variable increases, the other increases).</li>
+              <li><strong>−1</strong> means a perfect negative relationship (as one increases, the other decreases).</li>
+              <li><strong>0</strong> means no linear relationship.</li>
+            </ul>
+            <p>As a rough guide, |r| below 0.3 is weak, 0.3 to 0.7 is moderate, and above 0.7 is strong, although the interpretation always depends on the research context.</p>
+
+            <h3>Correlation is not causation</h3>
+            <div class="example-box">
+              A high correlation tells us that two variables vary together. It does not prove that one causes the other. Ice-cream sales and drowning incidents are correlated, but both are driven by hot weather. Geographers must always bring theory and field knowledge to the interpretation. The coefficient of determination (r²) tells us the proportion of variation in one variable that is shared with the other.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Bivariate <em>Correlation</em></h2>
+            <p>Bivariate correlation measures the association between two variables only.</p>
+
+            <h3>Common coefficients</h3>
+            <ul>
+              <li><strong>Pearson’s product-moment correlation (r):</strong> for two continuous (interval or ratio) variables with a linear relationship.</li>
+            </ul>
+            <div class="formula-box">
+              r = Σ(x − x̄)(y − ȳ) / √[Σ(x − x̄)² × Σ(y − ȳ)²]
+            </div>
+            <ul>
+              <li><strong>Spearman’s rank correlation (ρ or rₛ):</strong> for ordinal data, or continuous data that are skewed or contain outliers. It works on ranks.</li>
+            </ul>
+            <div class="formula-box">
+              rₛ = 1 − [6Σd² / n(n² − 1)], where d is the difference between the ranks of each pair.
+            </div>
+            <ul>
+              <li><strong>Kendall’s tau (τ):</strong> another rank-based measure, preferred for small samples with many tied ranks.</li>
+              <li><strong>Point-biserial correlation:</strong> when one variable is continuous and the other is a true dichotomy (for example, urban or rural).</li>
+            </ul>
+
+            <h3>Assumptions of Pearson’s r</h3>
+            <ol>
+              <li>Both variables are measured on an interval or ratio scale.</li>
+              <li>The relationship is approximately linear (always check a scatter plot first).</li>
+              <li>Both variables are roughly normally distributed (needed mainly for significance testing).</li>
+              <li>Observations are independent (often violated in spatial data; see Section 7).</li>
+              <li>No extreme outliers, and similar spread of values across the range (homoscedasticity).</li>
+            </ol>
+
+            <h3>Geographical examples</h3>
+            <ul>
+              <li>Altitude and temperature in a hill region (strong negative).</li>
+              <li>Annual rainfall and rice yield across districts.</li>
+              <li>Distance from the city centre and land value.</li>
+              <li>Literacy rate and female workforce participation.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Multivariate <em>Correlation</em></h2>
+            <p>Real geographical phenomena rarely depend on just one factor. Multivariate correlation deals with relationships among three or more variables at once.</p>
+
+            <h3>Main forms</h3>
+            <ul>
+              <li><strong>Correlation matrix:</strong> a table showing the bivariate correlation of every variable with every other variable. It is usually the first step in multivariate work.</li>
+              <li><strong>Multiple correlation (R):</strong> the correlation between one dependent variable and the combined effect of two or more independent variables. Its square, R², is the proportion of variation in the dependent variable explained by all the predictors together. For example, how well do rainfall, soil quality and irrigation together explain crop yield?</li>
+              <li><strong>Canonical correlation:</strong> the association between two sets of variables, for example a set of climatic variables and a set of vegetation variables (Hotelling, 1936).</li>
+            </ul>
+
+            <h3>Things to watch</h3>
+            <ul>
+              <li><strong>Multicollinearity:</strong> when independent variables are highly correlated among themselves, their separate effects become hard to untangle. Variance Inflation Factor (VIF) values above about 5 to 10 are a warning sign.</li>
+              <li>Adding variables always raises R², so adjusted R² is preferred when comparing models with different numbers of predictors.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>4. Partial <em>Correlation</em></h2>
+            <p>Partial correlation measures the relationship between two variables after removing the influence of one or more other variables from both of them.</p>
+            <div class="formula-box">
+              r<sub>xy.z</sub> = (r<sub>xy</sub> − r<sub>xz</sub> × r<sub>yz</sub>) / √[(1 − r<sub>xz</sub>²)(1 − r<sub>yz</sub>²)]
+            </div>
+            <p>Here r<sub>xy.z</sub> is the correlation between X and Y with Z controlled.</p>
+            <div class="example-box">
+              <strong>Geographical example:</strong> Rainfall and forest cover may be positively correlated, but both are also related to altitude. The partial correlation between rainfall and forest cover, controlling for altitude, shows the “pure” association once altitude is held constant. If the partial correlation drops sharply compared with the simple correlation, altitude was doing much of the work.
+            </div>
+            <p>The order of a partial correlation depends on how many variables are controlled: first-order (one control), second-order (two controls), and so on.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>5. Part (Semi-partial) <em>Correlation</em></h2>
+            <p>Part correlation is a close cousin of partial correlation, but with one difference. The influence of the third variable is removed from only one of the two variables, usually the predictor, not from the dependent variable.</p>
+            <div class="formula-box">
+              r<sub>y(x.z)</sub> = (r<sub>xy</sub> − r<sub>xz</sub> × r<sub>yz</sub>) / √(1 − r<sub>xz</sub>²)
+            </div>
+
+            <h3>Partial versus part: the key difference</h3>
+            <ul>
+              <li><strong>Partial correlation:</strong> Z is removed from both X and Y. It answers: “How strongly are X and Y related once Z is out of the picture entirely?”</li>
+              <li><strong>Part correlation:</strong> Z is removed from X only. Its squared value shows the unique contribution of X to the total variance of Y, over and above Z.</li>
+            </ul>
+            <div class="example-box">
+              <strong>Geographical example:</strong> In a model of crop yield, the squared part correlation of irrigation tells us how much additional variation in yield irrigation explains beyond what rainfall already explains. This is very useful for judging the relative importance of predictors in a regression.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>6. Autocorrelation (<em>Serial Correlation</em>)</h2>
+            <p>Autocorrelation is the correlation of a variable with itself, measured at different points in time. It is also called serial correlation. Many geographical variables, such as temperature, river discharge and sea level, are time series where today’s value depends partly on yesterday’s.</p>
+            <ul>
+              <li>The correlation between a series and a copy of itself shifted by k time steps is the lag-k autocorrelation.</li>
+              <li>A plot of autocorrelation against lag is called a correlogram (ACF plot). It helps reveal trends, seasonality and cycles.</li>
+              <li><strong>Positive autocorrelation:</strong> high values tend to follow high values (persistence), common in climate and hydrological data.</li>
+              <li><strong>Negative autocorrelation:</strong> high values tend to be followed by low values.</li>
+            </ul>
+
+            <h3>Why it matters</h3>
+            <p>Ordinary regression and correlation tests assume independent observations. When residuals are autocorrelated, standard errors are underestimated and results look more significant than they really are. The Durbin-Watson test is the standard check: values near 2 suggest no autocorrelation, values towards 0 suggest positive autocorrelation, and values towards 4 suggest negative autocorrelation (Durbin &amp; Watson, 1950).</p>
+            <div class="example-box">
+              <strong>Geographical examples:</strong> Monthly rainfall series, daily river stage, annual temperature anomalies, sea-level records, and the persistence of drought.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>7. Spatial <em>Autocorrelation</em></h2>
+            <p>If autocorrelation is about time, spatial autocorrelation is about space. It measures the degree to which values at nearby locations are similar to one another. It is the statistical form of Tobler’s First Law of Geography: “everything is related to everything else, but near things are more related than distant things” (Tobler, 1970).</p>
+            <ul>
+              <li><strong>Positive spatial autocorrelation:</strong> similar values cluster together (high-income neighbourhoods next to high-income neighbourhoods; wet areas next to wet areas). This is by far the most common pattern in geography.</li>
+              <li><strong>Negative spatial autocorrelation:</strong> neighbouring values are dissimilar, giving a checkerboard-like pattern. This is rare.</li>
+              <li><strong>Zero spatial autocorrelation:</strong> values are randomly distributed in space.</li>
+            </ul>
+
+            <h3>Measures of spatial autocorrelation</h3>
+            <p><strong>Global measures</strong> give one summary value for the whole study area:</p>
+            <ul>
+              <li><strong>Moran’s I (Moran, 1950):</strong> the most widely used index. Values range roughly from −1 to +1. The expected value under randomness is −1/(n − 1), which is close to zero. A positive significant I indicates clustering; a negative significant I indicates dispersion.</li>
+            </ul>
+            <div class="formula-box">
+              I = (n / W) × [Σ<sub>i</sub>Σ<sub>j</sub> w<sub>ij</sub> (x<sub>i</sub> − x̄)(x<sub>j</sub> − x̄)] / Σ<sub>i</sub> (x<sub>i</sub> − x̄)²
+            </div>
+            <p>where w<sub>ij</sub> is the spatial weight between locations i and j, and W is the sum of all weights.</p>
+            <ul>
+              <li><strong>Geary’s C (Geary, 1954):</strong> more sensitive to local differences. It ranges from 0 to 2, where 1 means no autocorrelation, values below 1 mean positive autocorrelation, and values above 1 mean negative autocorrelation.</li>
+              <li><strong>Getis-Ord General G:</strong> distinguishes clusters of high values (hot spots) from clusters of low values (cold spots).</li>
+            </ul>
+            <p><strong>Local measures</strong> show where the clustering occurs:</p>
+            <ul>
+              <li><strong>Local Moran’s I (LISA):</strong> identifies clusters and spatial outliers, classified as High-High, Low-Low, High-Low and Low-High (Anselin, 1995).</li>
+              <li><strong>Getis-Ord Gi*:</strong> maps statistically significant hot spots and cold spots (Getis &amp; Ord, 1992).</li>
+            </ul>
+
+            <h3>The spatial weights matrix</h3>
+            <p>Every spatial autocorrelation measure depends on how “neighbour” is defined. Common choices are contiguity (rook or queen, sharing an edge or a corner), distance bands, and k-nearest neighbours. Results can change with this choice, so it should be stated and justified.</p>
+
+            <h3>Why spatial autocorrelation matters</h3>
+            <ol>
+              <li>It is a finding in itself: it reveals clustering, diffusion and regional patterns.</li>
+              <li>It is a statistical problem: it violates the independence assumption of correlation, regression and ANOVA, so significance tests can be misleading. Spatial regression models (spatial lag and spatial error models) are used to handle this.</li>
+              <li>It is linked to the Modifiable Areal Unit Problem (MAUP): results can change with the size and boundaries of the spatial units (Openshaw, 1984).</li>
+            </ol>
+          </section>
+
+          <section class="article-section">
+            <h2>8. Quick <em>Comparison</em></h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>What it measures</th>
+                    <th>Typical question</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bivariate</td>
+                    <td>Association between two variables</td>
+                    <td>Is altitude related to temperature?</td>
+                  </tr>
+                  <tr>
+                    <td>Multivariate (multiple R)</td>
+                    <td>One variable versus several together</td>
+                    <td>How well do rainfall, soil and irrigation jointly explain yield?</td>
+                  </tr>
+                  <tr>
+                    <td>Partial</td>
+                    <td>X and Y with Z removed from both</td>
+                    <td>Are rainfall and forest cover related once altitude is controlled?</td>
+                  </tr>
+                  <tr>
+                    <td>Part (semi-partial)</td>
+                    <td>Unique contribution of X to Y</td>
+                    <td>What does irrigation add beyond rainfall?</td>
+                  </tr>
+                  <tr>
+                    <td>Autocorrelation</td>
+                    <td>A variable with its own past values</td>
+                    <td>Does this month’s discharge depend on last month’s?</td>
+                  </tr>
+                  <tr>
+                    <td>Spatial autocorrelation</td>
+                    <td>A variable with its values at nearby places</td>
+                    <td>Are high-poverty districts clustered?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>9. A Simple Worked <em>Illustration</em></h2>
+            <p>Suppose a researcher studies 30 districts and finds the following <em>(illustrative figures only)</em>:</p>
+            <div class="example-box">
+              <ul style="margin:0;padding-left:1.2rem;">
+                <li>Simple correlation between rainfall (X) and crop yield (Y): <strong>r = 0.72</strong>.</li>
+                <li>Rainfall is also strongly related to irrigation coverage (Z): <strong>r<sub>xz</sub> = 0.60</strong>. Irrigation and yield: <strong>r<sub>yz</sub> = 0.65</strong>.</li>
+                <li>Partial correlation of rainfall and yield controlling for irrigation: (0.72 − 0.60 × 0.65) / √[(1 − 0.36)(1 − 0.4225)] = 0.33 / √(0.64 × 0.5775) = 0.33 / 0.608 ≈ <strong>0.54</strong>.</li>
+              </ul>
+            </div>
+            <p>The association weakens from 0.72 to 0.54 once irrigation is controlled, so part of the apparent rainfall effect was really an irrigation effect. If the researcher then maps the residuals and finds a Moran’s I of +0.31 (p &lt; 0.01), this indicates spatial clustering that a simple correlation would have ignored, and a spatial regression model would be advisable.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>10. Applications in <em>Geographical Research</em></h2>
+            <ul>
+              <li><strong>Climatology:</strong> relating temperature, rainfall, humidity and altitude; detecting persistence in climatic time series (autocorrelation); studying teleconnections such as ENSO and monsoon rainfall.</li>
+              <li><strong>Hydrology and geomorphology:</strong> relating drainage density, slope and discharge; correlating rainfall and runoff; time-series analysis of river flow.</li>
+              <li><strong>Biogeography and environment:</strong> linking species richness with climate and habitat variables; partial correlation to separate overlapping environmental gradients.</li>
+              <li><strong>Agricultural geography:</strong> yield versus rainfall, fertiliser, irrigation and soil variables; part correlation to judge each input’s unique role.</li>
+              <li><strong>Population and settlement geography:</strong> relating density, migration, literacy, fertility and urbanisation; mapping clusters of demographic indicators.</li>
+              <li><strong>Urban and health geography:</strong> hot-spot analysis of crime, disease incidence, air pollution or land surface temperature using Moran’s I and Getis-Ord Gi*.</li>
+              <li><strong>Remote sensing and GIS:</strong> correlating NDVI with rainfall or land surface temperature; testing spatial dependence in classified imagery and in regression residuals.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>11. Advantages and <em>Limitations</em></h2>
+            <div class="pros-cons-grid">
+              <div class="info-panel">
+                <h3>Advantages</h3>
+                <ul>
+                  <li>Simple, quick and easily interpreted summaries of relationships.</li>
+                  <li>A natural first step before regression and other advanced modelling.</li>
+                  <li>Partial and part correlations help disentangle overlapping influences.</li>
+                  <li>Spatial autocorrelation statistics turn the idea of “clustering” into something measurable and testable.</li>
+                </ul>
+              </div>
+              <div class="info-panel">
+                <h3>Limitations</h3>
+                <ul>
+                  <li>Pearson’s r captures only linear relationships; a strong curved relationship can show r near zero.</li>
+                  <li>Sensitive to outliers (Anscombe, 1973 showed how very different datasets can share the same r).</li>
+                  <li>Correlation does not establish causation.</li>
+                  <li>Aggregated data can give misleading results (the ecological fallacy and MAUP).</li>
+                  <li>Time and spatial dependence violate the independence assumption of standard significance tests.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>12. Practical Tips for Students and <em>Researchers</em></h2>
+            <ol>
+              <li>Always plot the data first. A scatter plot reveals non-linearity and outliers that a coefficient hides.</li>
+              <li>Choose the coefficient to suit the measurement scale: Pearson for interval or ratio data, Spearman or Kendall for ordinal or non-normal data.</li>
+              <li>Use partial or part correlation when you suspect a third variable is influencing the relationship.</li>
+              <li>Check for multicollinearity before interpreting multiple correlation or regression.</li>
+              <li>For time-ordered data, inspect the correlogram and run the Durbin-Watson test.</li>
+              <li>For spatial data, test the residuals for spatial autocorrelation, state your spatial weights matrix clearly, and consider spatial regression if dependence is found.</li>
+              <li>Report the coefficient, sample size, significance level and a clear geographical interpretation, not just the number.</li>
+            </ol>
+          </section>
+
+          <section class="article-section">
+            <h2>Conclusion</h2>
+            <p>Correlation is the doorway to understanding relationships in geography. Bivariate correlation tells us whether two variables move together; multivariate correlation shows how several act jointly; partial and part correlations separate overlapping influences; and autocorrelation and spatial autocorrelation remind us that geographical data are never fully independent, because moments in time and places in space influence each other. A good geographer uses these tools together, always asking not only “how strong is the relationship?” but also “where, when and why?”</p>
+            <p><strong>Numbers describe the pattern; geographical reasoning explains it.</strong></p>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17–21.</li>
+              <li>Anselin, L. (1995). Local indicators of spatial association—LISA. <em>Geographical Analysis</em>, 27(2), 93–115.</li>
+              <li>Cliff, A. D., &amp; Ord, J. K. (1981). <em>Spatial Processes: Models and Applications.</em> London: Pion.</li>
+              <li>Durbin, J., &amp; Watson, G. S. (1950). Testing for serial correlation in least squares regression I. <em>Biometrika</em>, 37(3/4), 409–428.</li>
+              <li>Ebdon, D. (1985). <em>Statistics in Geography</em> (2nd ed.). Oxford: Blackwell.</li>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Geary, R. C. (1954). The contiguity ratio and statistical mapping. <em>The Incorporated Statistician</em>, 5(3), 115–146.</li>
+              <li>Getis, A., &amp; Ord, J. K. (1992). The analysis of spatial association by use of distance statistics. <em>Geographical Analysis</em>, 24(3), 189–206.</li>
+              <li>Hotelling, H. (1936). Relations between two sets of variates. <em>Biometrika</em>, 28(3/4), 321–377.</li>
+              <li>Kendall, M. G. (1938). A new measure of rank correlation. <em>Biometrika</em>, 30(1/2), 81–93.</li>
+              <li>Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. <em>Biometrika</em>, 37(1/2), 17–23.</li>
+              <li>Openshaw, S. (1984). <em>The Modifiable Areal Unit Problem</em> (CATMOG 38). Norwich: Geo Books.</li>
+              <li>Pearson, K. (1895). Notes on regression and inheritance in the case of two parents. <em>Proceedings of the Royal Society of London</em>, 58, 240–242.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Spearman, C. (1904). The proof and measurement of association between two things. <em>The American Journal of Psychology</em>, 15(1), 72–101.</li>
+              <li>Tobler, W. R. (1970). A computer movie simulating urban growth in the Detroit region. <em>Economic Geography</em>, 46(Supplement), 234–240.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Learn statistics hands-on</p>
+        <h2>Master SPSS &amp; <em>Quantitative</em> Research</h2>
+        <p>Practice correlation, ANOVA, regression, PCA, and spatial statistics with guided datasets.</p>
+        <a href="workshop.html" class="btn btn-cream">Explore Skill Workshops →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
