@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chi-Square Test in Geographical Research: Concept, Assumptions, Types and Post Hoc Tests | GeoStat Institute of Skills</title>
-  <meta name="description" content="Testing whether patterns in categories, such as land use, livelihoods or settlement types, are real or just chance — concept, assumptions, types, effect sizes, and post hoc tests.">
+  <meta name="description" content="Testing whether patterns in categories, such as land use, livelihoods or settlement types, are real or just chance — concept, assumptions, types, effect sizes, measures of association, and post hoc tests.">
   <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,14 +94,21 @@
 
           <section class="article-section">
             <h2>2. Assumptions of the <em>Chi-Square Test</em></h2>
+            <p>The chi-square test is valid only when the following conditions are met.</p>
             <ol>
-              <li><strong>Categorical data in counts.</strong> The data are frequencies, not percentages, means or measurements. (Convert percentages back to counts before testing.)</li>
-              <li><strong>Mutually exclusive categories.</strong> Each observation falls into exactly one cell.</li>
-              <li><strong>Independence of observations.</strong> Each case contributes to only one cell and does not influence another. In geography this is often challenged by spatial autocorrelation, where neighbouring places are alike, so sampling design matters.</li>
-              <li><strong>Adequate expected frequencies.</strong> A common rule (Cochran, 1954) is that no more than 20 percent of cells have expected counts below 5, and no cell has an expected count below 1. For 2 × 2 tables, all expected counts should ideally be at least 5.</li>
-              <li><strong>Adequate sample size</strong> and a random or representative sample.</li>
+              <li><strong>Independence of observations.</strong> Each item or case must appear in only one cell of the contingency table, so the samples are not related. For this reason the chi-square test cannot be applied to a repeated-measures design, such as the same households classified before and after an event (Field, 2009, p. 691). Such paired data need McNemar’s test instead.</li>
+              <li><strong>Counts in mutually exclusive categories.</strong> The data are frequencies (not percentages or measurements), and each observation falls into exactly one category.</li>
+              <li><strong>Adequate expected frequencies.</strong> The expected frequency in each cell should be greater than 5, although 10 is better. When expected frequencies fall below 5, the chi-square statistic becomes inflated and the null hypothesis may be rejected wrongly. This problem is greatest with 1 degree of freedom, is less serious with 2 or 3 degrees of freedom, and is negligible beyond 3 degrees of freedom (Field, 2009, p. 692; Gupta, p. 959). In a large table, up to 20 percent of cells may have expected frequencies below 5, but the test then loses statistical power and may fail to detect a genuine effect (Field, 2009, pp. 691–692). Cochran (1954) adds that no expected frequency should fall below 1.</li>
+              <li><strong>A sufficiently large sample.</strong> Pearson’s chi-square is preferred for large datasets. It is hard to say exactly what counts as large, but as a general rule the test should not be used when the total number of observations is less than 50 (Gupta, p. 959).</li>
+              <li><strong>A random or representative sample.</strong> In geography, check also for spatial dependence: if nearby sampling units resemble each other (spatial autocorrelation), the independence assumption is weakened.</li>
             </ol>
-            <p>When expected counts are too small, merge sparse categories (only where this is geographically meaningful) or use Fisher’s exact test.</p>
+
+            <h3>What to do if an assumption is violated</h3>
+            <ol>
+              <li><strong>Merge categories.</strong> Merge a class whose expected frequency is below 5 with the preceding or following class, so that the expected frequency of the merged cell becomes 5 or more. The merge must make geographical sense, for example combining “very steep” with “steep” slopes, not unrelated land-use types.</li>
+              <li><strong>Use Fisher’s exact test for a 2 × 2 table.</strong> In a 2 × 2 table, merging categories is practically impossible, so Fisher’s exact test is applied instead (IBM, 2010, p. 154).</li>
+              <li><strong>Use McNemar’s test for paired data.</strong> When the same units are measured twice, a repeated-measures design, replace the ordinary chi-square with McNemar’s test (McNemar, 1947).</li>
+            </ol>
           </section>
 
           <section class="article-section">
@@ -125,26 +132,174 @@
               <strong>Example:</strong> Do three river-basin communities have the same distribution of main livelihoods?
             </div>
 
-            <h4 class="sub-heading">3.4 Related and special versions</h4>
-            <ul>
-              <li><strong>Yates’ continuity correction:</strong> used for 2 × 2 tables, where χ² = Σ (|O − E| − 0.5)² / E. It is conservative and now less favoured, but still widely taught (Yates, 1934).</li>
-              <li><strong>Fisher’s exact test:</strong> an exact probability test for small samples, mostly 2 × 2 tables (Fisher, 1922).</li>
-              <li><strong>Likelihood-ratio chi-square (G-test):</strong> an alternative to Pearson’s χ² that gives similar results in large samples.</li>
-              <li><strong>McNemar’s test:</strong> for paired or before-after categorical data, such as the same households classified as flood-affected or not in two successive years (McNemar, 1947).</li>
-              <li><strong>Cochran-Mantel-Haenszel test:</strong> tests association between two variables while controlling for a third stratifying variable (Mantel &amp; Haenszel, 1959).</li>
-              <li><strong>Chi-square for trend (Cochran-Armitage):</strong> when one variable is ordinal.</li>
-            </ul>
+            <h4 class="sub-heading">3.4 Pearson’s chi-square</h4>
+            <p>The statistics in 3.4 to 3.8 test the association between two categorical variables. Pearson’s chi-square is the standard one and is preferred for large datasets.</p>
+            <div class="formula-box">
+              χ²<sub>P</sub> = Σ [ (f<sub>ij</sub> − E<sub>ij</sub>)² / E<sub>ij</sub> ], &nbsp;&nbsp; df = (R − 1)(C − 1)<br>
+              E = (CT × RT) / GT
+            </div>
+            <p>Here f<sub>ij</sub> is the observed frequency of the cell in the i-th row and j-th column, R is the number of rows and C the number of columns. In the expected-frequency formula, E is the expected frequency of a cell, CT is the total observed frequency of that cell’s column, RT is the total observed frequency of its row, and GT is the grand total.</p>
+            <p>The test rests on two assumptions: (i) the samples are independent, so each case appears in only one cell; and (ii) expected frequencies are greater than 5 (see Section 2). It is difficult to say what makes a dataset large, but the test should not be used when the total number of observations is below 50 (Gupta, p. 959).</p>
+
+            <h4 class="sub-heading">3.5 Yates’ corrected chi-square</h4>
+            <p>Yates’ continuity correction is applied to Pearson’s statistic only for a 2 × 2 table, that is, a table with 1 degree of freedom, in which one of the four cell frequencies can be fixed freely once the row and column totals are given.</p>
+            <p>Pearson’s test assumes that the discrete distribution of observed frequencies can be approximated by the continuous chi-square distribution. This is not quite correct and introduces some error. Yates (1934) reduced the error by subtracting 0.5 from the absolute difference between each observed and expected frequency, which shrinks that difference for the single degree of freedom.</p>
+            <div class="formula-box">
+              χ²<sub>c</sub> = Σ [ (|f<sub>ij</sub> − E<sub>ij</sub>| − 0.5)² / E<sub>ij</sub> ]
+            </div>
+            <p>For a 2 × 2 table with cells f₁₁, f₁₂, f₂₁, f₂₂, row totals R₁, R₂, column totals C₁, C₂ and total N, an equivalent shortcut is:</p>
+            <div class="formula-box">
+              χ²<sub>c</sub> = [ N (|f₁₁f₂₂ − f₁₂f₂₁| − 0.5N)² ] / (R₁R₂C₁C₂)
+            </div>
+            <p>This formula is used when |f₁₁f₂₂ − f₁₂f₂₁| &gt; 0.5N; otherwise the corrected chi-square is taken as 0 (zero). The degrees of freedom are 1 (IBM, 2010, p. 155; Gupta, pp. 959–960). Some statisticians regard the correction as too conservative, so many researchers report it alongside Fisher’s exact test.</p>
+
+            <h4 class="sub-heading">3.6 Fisher’s exact test</h4>
+            <p>Fisher’s exact test is used for a 2 × 2 table in which at least one cell has an expected frequency below 5. Instead of the chi-square distribution, the p-value is calculated from the hypergeometric distribution, or by Monte Carlo simulation based on the sample data. Statistical packages often print Pearson’s chi-square beside it, with (R − 1)(C − 1) degrees of freedom, but the p-value comes from the exact calculation.</p>
+            <p>The test examines all possible 2 × 2 tables that can be built with the same row and column totals as the observed table (the cell numbers differ, the totals do not) and that are as extreme as, or more extreme than, the observed table in departing from the null hypothesis. The probability of each such table is calculated, and these are combined into one p-value. For a two-sided test, this probability is usually doubled.</p>
+            <p>In its classic form the test is defined for 2 × 2 tables. Some software offers an extension to larger tables (the Freeman-Halton test; Freeman &amp; Halton, 1951), but for large tables merging sparse categories is the usual remedy.</p>
+
+            <h4 class="sub-heading">3.7 Likelihood-ratio chi-square</h4>
+            <p>The likelihood-ratio statistic is an alternative to Pearson’s chi-square for nominal data.</p>
+            <div class="formula-box">
+              χ²<sub>LR</sub> = 2 Σ f<sub>ij</sub> ln(f<sub>ij</sub> / E<sub>ij</sub>)
+            </div>
+            <p>Like Pearson’s statistic, it follows a chi-square distribution with the same degrees of freedom, (R − 1)(C − 1), and is tested in the same way. In large samples the two statistics are roughly equal, but the likelihood-ratio statistic is preferred for small samples (Field, 2009, p. 690).</p>
+
+            <h4 class="sub-heading">3.8 Mantel-Haenszel chi-square for trend (linear-by-linear association)</h4>
+            <p>This test is also called the Mantel-Haenszel test of linear association or the linear-by-linear association chi-square (Mantel, 1963). It is used when two ordinal variables are cross-tabulated. In SPSS it appears in the “Chi-Square Tests” table under the label “Linear-by-Linear Association”.</p>
+            <div class="formula-box">
+              χ²<sub>MH</sub> = (N − 1) r², &nbsp;&nbsp; df = 1
+            </div>
+            <p>Here r² is the square of Pearson’s correlation coefficient calculated between the ordered row and column scores. The statistic follows approximately a chi-square distribution with 1 degree of freedom.</p>
+            <p>When there is a positive or negative linear association between ordinal variables, this test has a power advantage over Pearson’s or the likelihood-ratio test, which treat the categories as unordered. It is therefore more likely to detect such an association when it exists (Penn State, STAT 504, Lesson 4). Example: slope class (gentle, moderate, steep, very steep) against landslide severity (low, moderate, high).</p>
+            <p>The test can also be used for a table in which one variable is ordinal and the other is a nominal variable with two categories, to assess whether the trend in the proportions differs between the two groups. For example, the proportion of flood-affected households (yes or no) across ordered elevation classes. Here it makes no difference to the conclusion which of the two categories is treated as the higher one. A nominal variable with more than two categories makes the test meaningless; the data must then be on an ordinal scale. Like all chi-square statistics, it should not be used for small samples.</p>
+
+            <h4 class="sub-heading">3.9 Chi-square tests for more than two variables</h4>
+            <p>The statistics above involve two categorical variables. Other procedures involve more than two, with one of two purposes: (i) to assess the association between two variables while controlling for others, using the Cochran-Mantel-Haenszel test of conditional independence and homogeneity; or (ii) to assess the association among many variables together, using log-linear analysis.</p>
+            <p><strong>Cochran-Mantel-Haenszel (CMH) test.</strong> The CMH test assesses the association between two binary variables while controlling for one or more confounding nominal variables (Cochran, 1954; Mantel &amp; Haenszel, 1959). The data form a 2 × 2 × k table, in which the k dimension is the confounding or control variable. Each category of that variable forms one stratum, and in SPSS it is entered in the “Layer” box. Essentially, the test examines the weighted association across a set of 2 × 2 tables, one for each stratum.</p>
+            <div class="example-box">
+              <strong>Example:</strong> Is flood occurrence (flooded or not) associated with land use (built-up or agricultural) after controlling for terrain (hill, plain, delta)? Each terrain type forms one stratum.
+            </div>
+            <p>The CMH test is therefore a test of conditional independence and homogeneity. A common odds ratio can also be estimated (Mantel &amp; Haenszel, 1959). The test is common in biostatistics, where it is often used for case-control studies. Depending on the context, these statistics are computed:</p>
+            <ol>
+              <li><strong>Cochran’s statistic.</strong></li>
+              <li><strong>Mantel-Haenszel statistic.</strong> This is not the same as the Mantel-Haenszel trend statistic in 3.8. It is closely related to Cochran’s statistic and differs from it in a small adjustment to the variance and, optionally, a continuity correction.</li>
+              <li><strong>Breslow-Day statistic</strong>, which tests whether the odds ratio is homogeneous across strata (Breslow &amp; Day, 1980).</li>
+              <li><strong>Tarone’s statistic</strong>, the Breslow-Day statistic adjusted for the fact that the Mantel-Haenszel estimator of the common odds ratio is consistent but not efficient (Tarone, 1985).</li>
+            </ol>
+            <p><em>(Egeler, samplesizeCMH vignette; IBM, 2010, p. 166.)</em></p>
+            <p><strong>Log-linear analysis.</strong> Log-linear analysis is used to assess the association among many categorical variables together (multivariate association). It models the logarithm of the expected cell frequencies as a function of the variables and their interactions, for example land use × terrain × settlement type (Agresti, 2013).</p>
+
+            <h4 class="sub-heading">3.10 Choosing among the chi-square statistics</h4>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Statistic</th>
+                    <th>Variables and table</th>
+                    <th>Use when</th>
+                    <th>Degrees of freedom</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Pearson’s chi-square</td>
+                    <td>Two nominal variables, any r × c table</td>
+                    <td>Large samples; expected frequencies above 5</td>
+                    <td>(R − 1)(C − 1)</td>
+                  </tr>
+                  <tr>
+                    <td>Yates’ corrected chi-square</td>
+                    <td>Two binary variables, 2 × 2 table</td>
+                    <td>Continuity correction for 1 degree of freedom</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>Fisher’s exact test</td>
+                    <td>Two binary variables, 2 × 2 table</td>
+                    <td>At least one expected frequency below 5</td>
+                    <td>Exact p-value (no chi-square distribution)</td>
+                  </tr>
+                  <tr>
+                    <td>Likelihood-ratio chi-square</td>
+                    <td>Two nominal variables, any r × c table</td>
+                    <td>Alternative to Pearson’s; preferred for small samples</td>
+                    <td>(R − 1)(C − 1)</td>
+                  </tr>
+                  <tr>
+                    <td>Mantel-Haenszel trend</td>
+                    <td>Two ordinal variables (or ordinal and binary)</td>
+                    <td>A linear trend is expected</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>Cochran-Mantel-Haenszel</td>
+                    <td>Two binary variables controlled by a third, 2 × 2 × k table</td>
+                    <td>Association after controlling a confounder</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>Log-linear analysis</td>
+                    <td>Three or more categorical variables</td>
+                    <td>Association among many variables together</td>
+                    <td>Depends on the model</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="article-section">
-            <h2>4. Effect Size: How Strong Is the <em>Association?</em></h2>
-            <p>Because χ² grows with sample size, a very large sample can make a trivial association “significant”. Always report an effect size.</p>
+            <h2>4. Effect Size and <em>Measures of Association</em></h2>
+            <p>Because χ² grows with sample size, a very large sample can make a trivial association “significant”. A significant test must therefore be followed by a measure of the strength of the association. The right measure depends on the scale of measurement of the variables. A symmetric measure does not distinguish between dependent and independent variables; a directional measure treats one variable as independent and the other as dependent.</p>
+
+            <h4 class="sub-heading">4.1 Two nominal variables: Phi and Cramér’s V</h4>
             <ul>
-              <li><strong>Phi (φ)</strong> for 2 × 2 tables: φ = √(χ² / N)</li>
-              <li><strong>Cramér’s V</strong> for larger tables: V = √[ χ² / (N × min(r − 1, c − 1)) ] (Cramér, 1946)</li>
-              <li><strong>Cohen’s w</strong> for goodness of fit: w = √(χ² / N); by Cohen’s (1988) benchmarks, 0.1 is small, 0.3 medium and 0.5 large.</li>
+              <li><strong>Phi (φ)</strong> is a symmetric measure of the strength of association between two nominal variables, used only for a 2 × 2 table. Its magnitude is φ = √(χ² / N), and its value ranges from −1 to +1. A negative value indicates an inverse association, a positive value a direct association, and zero no association.</li>
+              <li><strong>Cramér’s V</strong> is also a symmetric measure for two nominal variables, but it is used for tables larger than 2 × 2 (Cramér, 1946). It is calculated as V = √[ χ² / (N × min(r − 1, c − 1)) ] and ranges from 0 to 1. Zero indicates no association and 1 a perfect association.</li>
             </ul>
-            <p>V ranges from 0 (no association) to 1 (perfect association).</p>
+
+            <h4 class="sub-heading">4.2 Two ordinal variables: Somers’ d and Kendall’s tau</h4>
+            <ul>
+              <li><strong>Somers’ d</strong> is a directional measure of association between two ordinal variables (Somers, 1962). Unlike phi and Cramér’s V, it treats one variable as independent and the other as dependent, so it is not symmetric. It ranges from −1 to +1: a positive value indicates a direct association, a negative value an inverse association, and zero no association.</li>
+              <li><strong>Kendall’s tau</strong> is a symmetric measure for ranked (ordinal) data (Kendall, 1938). It also ranges from −1 to +1, with the same reading of sign. It has three versions:
+                <ul>
+                  <li><strong>Tau-a</strong> makes no adjustment for tied values.</li>
+                  <li><strong>Tau-b</strong> adjusts for ties and is usually used for a square table.</li>
+                  <li><strong>Tau-c</strong> also adjusts for ties but is more suitable for a non-square (rectangular) table (Stuart, 1953).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h4 class="sub-heading">4.3 Nominal by interval data: Eta and eta squared</h4>
+            <p><strong>Eta (η)</strong> is used when the independent variable is nominal (categorical) and the dependent variable is measured on an interval scale. It is a directional measure of the strength of association. <strong>Eta squared (η²)</strong> is interpreted like R²: it ranges from 0 to 1, and a higher value means that a larger proportion of the variance of the dependent variable is explained by the independent variable. Eta is the square root of eta squared and also ranges from 0 to 1. Zero means the group means do not differ at all, and 1 means the greatest possible dispersion of the means across the groups of the independent variable.</p>
+
+            <h4 class="sub-heading">4.4 Goodness of fit: Cohen’s w</h4>
+            <p>For a goodness-of-fit test, use <strong>Cohen’s w = √(χ² / N)</strong>. By Cohen’s (1988) benchmarks, 0.1 is a small effect, 0.3 a medium effect and 0.5 a large effect.</p>
+
+            <h4 class="sub-heading">4.5 Summary of the measures</h4>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Measure</th>
+                    <th>Variables</th>
+                    <th>Table</th>
+                    <th>Symmetric or directional</th>
+                    <th>Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Phi</td><td>Two nominal</td><td>2 × 2 only</td><td>Symmetric</td><td>−1 to +1</td></tr>
+                  <tr><td>Cramér’s V</td><td>Two nominal</td><td>Larger than 2 × 2</td><td>Symmetric</td><td>0 to 1</td></tr>
+                  <tr><td>Somers’ d</td><td>Two ordinal</td><td>Any</td><td>Directional</td><td>−1 to +1</td></tr>
+                  <tr><td>Kendall’s tau-b</td><td>Two ordinal</td><td>Square</td><td>Symmetric</td><td>−1 to +1</td></tr>
+                  <tr><td>Kendall’s tau-c</td><td>Two ordinal</td><td>Rectangular</td><td>Symmetric</td><td>−1 to +1</td></tr>
+                  <tr><td>Eta and eta squared</td><td>Nominal by interval</td><td>Any</td><td>Directional</td><td>0 to 1</td></tr>
+                  <tr><td>Cohen’s w</td><td>One nominal (goodness of fit)</td><td>One row</td><td>Not applicable</td><td>0 upwards</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="article-section">
@@ -328,7 +483,7 @@
               <li><strong>Hills:</strong> significantly more rain-fed and significantly less canal and tube-well irrigation than expected.</li>
               <li><strong>Plains:</strong> significantly more tube-well irrigation, and less rain-fed farming.</li>
               <li><strong>Delta:</strong> significantly more canal irrigation, and less rain-fed farming.</li>
-              <li>Plains–Canal and Delta–Tube well are not significant.</li>
+              <li>Plains-Canal and Delta-Tube well are not significant.</li>
             </ul>
             <p>The geographical interpretation is straightforward: rain-fed farming dominates in the hills, groundwater irrigation in the plains and canal irrigation in the delta. The test gave the statistical evidence; geography supplies the explanation.</p>
           </section>
@@ -398,20 +553,33 @@
               <li>Agresti, A. (2013). <em>Categorical Data Analysis</em> (3rd ed.). Hoboken, NJ: Wiley.</li>
               <li>Beasley, T. M., &amp; Schumacker, R. E. (1995). Multiple regression approach to analyzing contingency tables: Post hoc and planned comparison procedures. <em>The Journal of Experimental Education</em>, 64(1), 79–93.</li>
               <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society, Series B</em>, 57(1), 289–300.</li>
+              <li>Breslow, N. E., &amp; Day, N. E. (1980). <em>Statistical Methods in Cancer Research, Volume I: The Analysis of Case-Control Studies.</em> Lyon: International Agency for Research on Cancer.</li>
               <li>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics</em>, 10(4), 417–451.</li>
               <li>Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum.</li>
               <li>Cramér, H. (1946). <em>Mathematical Methods of Statistics.</em> Princeton, NJ: Princeton University Press.</li>
+              <li>Egeler, P. W. <em>samplesizeCMH: Introduction</em> (package vignette). Comprehensive R Archive Network. <a href="https://cran.r-project.org/web/packages/samplesizeCMH/vignettes/samplesizeCMH-introduction.html" target="_blank" rel="noopener noreferrer">https://cran.r-project.org/web/packages/samplesizeCMH/vignettes/samplesizeCMH-introduction.html</a> (accessed 17 December 2023).</li>
+              <li>Field, A. (2009). <em>Discovering Statistics Using SPSS</em> (3rd ed.). London: SAGE Publications.</li>
               <li>Fisher, R. A. (1922). On the interpretation of χ² from contingency tables, and the calculation of P. <em>Journal of the Royal Statistical Society</em>, 85(1), 87–94.</li>
+              <li>Freeman, G. H., &amp; Halton, J. H. (1951). Note on an exact treatment of contingency, goodness of fit and other problems of significance. <em>Biometrika</em>, 38(1/2), 141–149.</li>
               <li>García-Pérez, M. A., &amp; Núñez-Antón, V. (2003). Cellwise residual analysis in two-way contingency tables. <em>Educational and Psychological Measurement</em>, 63(5), 825–839.</li>
               <li>Goodman, L. A. (1965). On simultaneous confidence intervals for multinomial proportions. <em>Technometrics</em>, 7(2), 247–254.</li>
+              <li>Gupta, S. P. <em>Statistical Methods.</em> New Delhi: Sultan Chand &amp; Sons.</li>
               <li>Haberman, S. J. (1973). The analysis of residuals in cross-classified tables. <em>Biometrics</em>, 29(1), 205–220.</li>
               <li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6(2), 65–70.</li>
+              <li>IBM. (2010). <em>IBM SPSS Statistics 19 Algorithms.</em> Armonk, NY: IBM Corporation.</li>
+              <li>Kendall, M. G. (1938). A new measure of rank correlation. <em>Biometrika</em>, 30(1/2), 81–93.</li>
               <li>Lancaster, H. O. (1949). The derivation and partition of χ² in certain discrete distributions. <em>Biometrika</em>, 36(3/4), 117–129.</li>
+              <li>Mantel, N. (1963). Chi-square tests with one degree of freedom; extensions of the Mantel-Haenszel procedure. <em>Journal of the American Statistical Association</em>, 58(303), 690–700.</li>
               <li>Mantel, N., &amp; Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. <em>Journal of the National Cancer Institute</em>, 22(4), 719–748.</li>
               <li>Marascuilo, L. A. (1966). Large-sample multiple comparisons. <em>Psychological Bulletin</em>, 65(5), 280–290.</li>
               <li>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>, 12(2), 153–157.</li>
+              <li>National Center for Biotechnology Information. Article PMC4966396 (trend test for a dichotomous and an ordered categorical variable). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4966396/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4966396/</a> (accessed 17 December 2023).</li>
               <li>Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 50(302), 157–175.</li>
+              <li>Penn State Eberly College of Science. <em>STAT 504: Analysis of Discrete Data</em>, Lesson 4 (section 4.4). <a href="https://online.stat.psu.edu/stat504/lesson/4/4.4" target="_blank" rel="noopener noreferrer">https://online.stat.psu.edu/stat504/lesson/4/4.4</a> (accessed 17 December 2023).</li>
               <li>Sharpe, D. (2015). Chi-square test is statistically significant: Now what? <em>Practical Assessment, Research, and Evaluation</em>, 20(8), 1–8.</li>
+              <li>Somers, R. H. (1962). A new asymmetric measure of association for ordinal variables. <em>American Sociological Review</em>, 27(6), 799–811.</li>
+              <li>Stuart, A. (1953). The estimation and comparison of strengths of association in contingency tables. <em>Biometrika</em>, 40(1/2), 105–110.</li>
+              <li>Tarone, R. E. (1985). On heterogeneity tests based on efficient scores. <em>Biometrika</em>, 72(1), 91–95.</li>
               <li>Yates, F. (1934). Contingency tables involving small numbers and the χ² test. <em>Supplement to the Journal of the Royal Statistical Society</em>, 1(2), 217–235.</li>
             </ol>
           </div>
