@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relative Frequency Function vs. Probability Function (PMF, PDF, and CDF) | GeoStat Institute of Skills</title>
+  <meta name="description" content="Understand the difference between empirical relative frequency functions and theoretical probability functions — PMF, PDF, and CDF — with formulas, comparison table, and the Law of Large Numbers.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Relative Frequency Function vs. <em>Probability Function</em> (PMF, PDF, and CDF)</h1>
+        <p>Bridging observed sample data and theoretical population models across discrete and continuous variables.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            When analyzing data—whether it is daily rainfall records, census income brackets, or survey responses—we constantly move between what we actually observed in our sample and what we theoretically expect to happen in the broader population. That transition is captured by the difference between a Relative Frequency Function and a Probability Function.
+          </p>
+
+          <p>While the two concepts look almost identical on paper (and on graphs), they belong to two different worlds: empirical statistics and theoretical probability. Let’s break down how they work, how they differ, and where the PMF, PDF, and CDF fit into the picture.</p>
+
+          <section class="article-section">
+            <h2>1. The Relative Frequency Function (<em>Empirical</em>)</h2>
+            <p>A <strong>Relative Frequency Function</strong> summarizes observed data from a sample or experiment. It tells you what proportion of the total observations fell into a specific value or class interval.</p>
+            <p>For a dataset with <em>n</em> total observations, where a specific outcome or class <em>x</em> occurs <em>f(x)</em> times, the relative frequency <em>rf(x)</em> is:</p>
+            <div class="formula-box">
+              rf(x) = f(x) / n
+            </div>
+
+            <h3>Key characteristics</h3>
+            <ul>
+              <li><strong>Data-driven:</strong> It comes directly from real-world measurements or collected records.</li>
+              <li><strong>Non-negative:</strong> 0 ≤ rf(x) ≤ 1 for every value or class.</li>
+              <li><strong>Sums to 1:</strong> Σ rf(x) = 1 (or 100%).</li>
+              <li><strong>Visualized as:</strong> A bar chart (for discrete/categorical data) or a histogram (for continuous grouped data).</li>
+              <li><strong>Changes with every sample:</strong> If you collect a new sample of 50 households or 30 weather stations, your relative frequencies will shift slightly due to sampling variation.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>2. The Probability Function (<em>Theoretical</em>)</h2>
+            <p>A <strong>Probability Function</strong> describes a theoretical model for a random variable <em>X</em> across an entire population or an idealized random process. Instead of counting what <em>did</em> happen, it assigns probabilities to what <em>could</em> happen.</p>
+            <p>Depending on whether your random variable is discrete or continuous—and whether you want a single value or a cumulative total—probability functions take three main forms: <strong>PMF</strong>, <strong>PDF</strong>, and <strong>CDF</strong>.</p>
+
+            <h4 class="sub-heading">A. Probability Mass Function (PMF) — For Discrete Data</h4>
+            <p>Used when the random variable <em>X</em> takes countable, distinct values (e.g., number of rainy days in a week, number of siblings in a household, or the roll of a die).</p>
+            <div class="formula-box">
+              P(X = x) = p(x)
+            </div>
+            <ul>
+              <li><strong>Key rule:</strong> 0 ≤ p(x) ≤ 1, and Σ<sub>all x</sub> p(x) = 1.</li>
+              <li><strong>Direct parallel:</strong> The PMF is the theoretical twin of a discrete relative frequency distribution.</li>
+            </ul>
+
+            <h4 class="sub-heading">B. Probability Density Function (PDF) — For Continuous Data</h4>
+            <p>Used when the random variable <em>X</em> can take any value along a continuous scale (e.g., annual precipitation in mm, temperature in °C, or human height).</p>
+            <p>Because there are infinitely many possible values on a continuum, the probability of hitting one exact number is zero: <strong>P(X = x) = 0</strong>. Instead, the PDF <em>f(x)</em> measures probability density, and we find probabilities by calculating the area under the curve between two values <em>a</em> and <em>b</em>:</p>
+            <div class="formula-box">
+              P(a ≤ X ≤ b) = ∫<sub>a</sub><sup>b</sup> f(x) dx
+            </div>
+            <ul>
+              <li><strong>Key rule:</strong> f(x) ≥ 0 (note: f(x) can be greater than 1 over a narrow interval, as long as the total area equals 1), and ∫<sub>−∞</sub><sup>∞</sup> f(x) dx = 1.</li>
+              <li><strong>Direct parallel:</strong> The PDF is the smooth, theoretical curve that a continuous relative frequency histogram (scaled by bin width to form a density histogram) approaches.</li>
+            </ul>
+
+            <h4 class="sub-heading">C. Cumulative Distribution Function (CDF) — For Both Discrete and Continuous Data</h4>
+            <p>The CDF, denoted <em>F(x)</em>, gives the total probability that the random variable <em>X</em> takes a value less than or equal to <em>x</em>:</p>
+            <div class="formula-box">
+              F(x) = P(X ≤ x)
+            </div>
+            <ul>
+              <li><strong>For discrete variables:</strong> F(x) = Σ<sub>t ≤ x</sub> p(t) (produces a step function).</li>
+              <li><strong>For continuous variables:</strong> F(x) = ∫<sub>−∞</sub><sup>x</sup> f(t) dt (produces a smooth, non-decreasing curve).</li>
+              <li><strong>Key rule:</strong> F(x) starts at 0 (as x → −∞), ends at 1 (as x → +∞), and never decreases.</li>
+              <li><strong>Direct parallel:</strong> The CDF is the theoretical twin of the Cumulative Relative Frequency curve (or ogive).</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Side-by-Side <em>Comparison</em></h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Relative Frequency Function</th>
+                    <th>PMF</th>
+                    <th>PDF</th>
+                    <th>CDF</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nature</td>
+                    <td>Empirical (observed sample)</td>
+                    <td>Theoretical (population model)</td>
+                    <td>Theoretical (population model)</td>
+                    <td>Theoretical (population model)</td>
+                  </tr>
+                  <tr>
+                    <td>Variable Type</td>
+                    <td>Discrete or grouped continuous</td>
+                    <td>Discrete</td>
+                    <td>Continuous</td>
+                    <td>Both discrete &amp; continuous</td>
+                  </tr>
+                  <tr>
+                    <td>Output Meaning</td>
+                    <td>Proportion of observed data</td>
+                    <td>Exact probability P(X = x)</td>
+                    <td>Density (area = probability)</td>
+                    <td>Cumulative probability P(X ≤ x)</td>
+                  </tr>
+                  <tr>
+                    <td>Value Range</td>
+                    <td>[0, 1]</td>
+                    <td>[0, 1]</td>
+                    <td>[0, ∞)</td>
+                    <td>[0, 1]</td>
+                  </tr>
+                  <tr>
+                    <td>Total Sum / Area</td>
+                    <td>Σ rf(x) = 1</td>
+                    <td>Σ p(x) = 1</td>
+                    <td>∫<sub>−∞</sub><sup>∞</sup> f(x) dx = 1</td>
+                    <td>Approaches 1 as x → ∞</td>
+                  </tr>
+                  <tr>
+                    <td>Sample Equivalent</td>
+                    <td>Frequency / Relative Freq.</td>
+                    <td>Discrete relative freq. table</td>
+                    <td>Density histogram</td>
+                    <td>Empirical CDF (ogive)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>4. A Quick Example: Rolling a Fair <em>Six-Sided Die</em></h2>
+            <div class="example-box">
+              <ul style="margin:0;padding-left:1.2rem;">
+                <li><strong>Theoretical (PMF):</strong> We know the probability of rolling any face x ∈ {1, 2, 3, 4, 5, 6} is exactly p(x) = 1/6 ≈ <strong>0.167</strong>.</li>
+                <li><strong>Theoretical (CDF):</strong> The probability of rolling a 3 or less is F(3) = P(X ≤ 3) = 3/6 = <strong>0.50</strong>.</li>
+                <li><strong>Empirical (Relative Frequency):</strong> Suppose you actually roll the die 30 times and get the number 4 seven times. The relative frequency is rf(4) = 7/30 ≈ <strong>0.233</strong>. It does not equal 0.167—and that is completely normal in a small sample.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>5. How They Connect: The <em>Law of Large Numbers</em></h2>
+            <p>So why do we bother with relative frequency functions if we have probability functions? Because in real-world research, we almost never know the true population PMF, PDF, or CDF.</p>
+            <p>According to the <strong>Law of Large Numbers</strong>, as your sample size <em>n</em> grows larger and larger (n → ∞), the relative frequency of an event converges to its true theoretical probability:</p>
+            <div class="formula-box">
+              lim<sub>n → ∞</sub> [ f(x) / n ] = P(X = x)
+            </div>
+            <p>In practice, that means:</p>
+            <ol>
+              <li>We collect data and build a relative frequency histogram or empirical CDF.</li>
+              <li>We use those shapes to choose, fit, and test a theoretical PMF, PDF, or CDF (like the Normal, Poisson, Binomial, or Gamma distribution).</li>
+              <li>Once validated, the theoretical probability function lets us make predictions, calculate return periods, run hypothesis tests, and quantify uncertainty.</li>
+            </ol>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Casella, G., &amp; Berger, R. L. (2002). <em>Statistical Inference</em> (2nd ed.). Duxbury Press.</li>
+              <li>Hogg, R. V., McKean, J. W., &amp; Craig, A. T. (2019). <em>Introduction to Mathematical Statistics</em> (8th ed.). Pearson.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). SAGE Publications.</li>
+              <li>Ross, S. (2019). <em>A First Course in Probability</em> (10th ed.). Pearson.</li>
+              <li>Walpole, R. E., Myers, R. H., Myers, S. L., &amp; Ye, K. (2016). <em>Probability &amp; Statistics for Engineers &amp; Scientists</em> (9th ed.). Pearson.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Put probability into practice</p>
+        <h2>Compute Probabilities in <em>MS Excel</em></h2>
+        <p>See how to calculate Normal, Binomial, and Poisson CDF probabilities step by step using built-in Excel formulas.</p>
+        <a href="blog-excel-cdf.html" class="btn btn-cream">Read Excel CDF Guide →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

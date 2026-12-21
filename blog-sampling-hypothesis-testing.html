@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept of Sampling Distribution &amp; Hypothesis Testing | GeoStat Institute of Skills</title>
+  <meta name="description" content="A clear guide to sampling distributions, standard error, the Central Limit Theorem, null and alternative hypotheses, Type I &amp; II errors, p-values, and the steps of hypothesis testing.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Concept of <em>Sampling Distribution</em> &amp; Hypothesis Testing</h1>
+        <p>How sample statistics vary from draw to draw—and how researchers decide whether an observed pattern is real or just chance.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            In geographical and social science research, we almost never measure an entire population—every household in a state, every soil core in a river basin, or every rainy day across a century. Instead, we take a sample. But every random sample gives a slightly different mean or proportion. The <strong>Sampling Distribution</strong> explains how those sample statistics behave, and <strong>Hypothesis Testing</strong> turns that understanding into a rigorous decision rule.
+          </p>
+
+          <section class="article-section">
+            <h2>1. What Is a <em>Sampling Distribution?</em></h2>
+            <p>Suppose you draw a random sample of size <em>n</em> from a population and calculate a statistic—such as the sample mean (<em>x̄</em>) or sample proportion (<em>p̂</em>). Now imagine repeating that process thousands of times with fresh samples of the exact same size <em>n</em>.</p>
+            <p>The probability distribution of all those sample statistics is called the <strong>sampling distribution</strong> of that statistic.</p>
+            <ul>
+              <li><strong>Population distribution:</strong> distribution of individual values in the entire population (mean μ, standard deviation σ).</li>
+              <li><strong>Sample distribution:</strong> distribution of values inside a single collected sample (mean x̄, standard deviation s).</li>
+              <li><strong>Sampling distribution:</strong> theoretical distribution of a statistic (like x̄) across all possible samples of size <em>n</em>.</li>
+            </ul>
+
+            <h3>Standard Error (SE)</h3>
+            <p>The standard deviation of a sampling distribution is called the <strong>standard error</strong>. It measures how much a sample statistic typically fluctuates from the true population parameter:</p>
+            <div class="formula-box">
+              SE(x̄) = σ / √n &nbsp;&nbsp;(estimated by s / √n when σ is unknown)
+            </div>
+            <p>Notice the square root of <em>n</em> in the denominator: as sample size grows, the standard error shrinks and sample estimates cluster more tightly around the true population mean.</p>
+
+            <h3>Central Limit Theorem (CLT)</h3>
+            <div class="example-box">
+              For a sufficiently large sample size (commonly <strong>n ≥ 30</strong>), the sampling distribution of the sample mean x̄ is approximately <strong>Normal</strong> with mean <strong>μ</strong> and standard error <strong>σ / √n</strong>—even if the original population data are skewed or non-normal.
+            </div>
+            <p>The CLT is the bridge that makes z-tests, t-tests, confidence intervals, and ANOVA possible in real-world research.</p>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Concept of <em>Hypothesis Testing</em></h2>
+            <p>Hypothesis testing is a formal procedure for deciding whether sample evidence is strong enough to reject a statement (claim) about a population parameter.</p>
+
+            <h3>Null and Alternative Hypotheses</h3>
+            <ul>
+              <li><strong>Null hypothesis (H₀):</strong> The default statement of “no effect,” “no difference,” or “no association” (e.g., μ = 1200 mm). We always test the data assuming H₀ is true.</li>
+              <li><strong>Alternative hypothesis (H₁ or Hₐ):</strong> The research claim we seek evidence for (e.g., μ ≠ 1200 mm, μ &gt; 1200 mm, or μ &lt; 1200 mm).</li>
+            </ul>
+
+            <h3>One-Tailed vs. Two-Tailed Tests</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Test Type</th>
+                    <th>Alternative Hypothesis (H₁)</th>
+                    <th>When to Use</th>
+                    <th>Critical z (α = 0.05)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Two-tailed</td>
+                    <td>μ ≠ μ₀</td>
+                    <td>Testing for any difference (higher or lower)</td>
+                    <td>±1.96</td>
+                  </tr>
+                  <tr>
+                    <td>Right-tailed</td>
+                    <td>μ &gt; μ₀</td>
+                    <td>Testing specifically for an increase</td>
+                    <td>+1.645</td>
+                  </tr>
+                  <tr>
+                    <td>Left-tailed</td>
+                    <td>μ &lt; μ₀</td>
+                    <td>Testing specifically for a decrease</td>
+                    <td>−1.645</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Significance Level, p-Value &amp; <em>Decision Errors</em></h2>
+            <ul>
+              <li><strong>Significance level (α):</strong> The maximum probability of rejecting a true null hypothesis that we are willing to accept (commonly <strong>0.05</strong> or <strong>0.01</strong>).</li>
+              <li><strong>Test statistic:</strong> Measures how many standard errors our sample statistic lies from the hypothesised population value:</li>
+            </ul>
+            <div class="formula-box">
+              Test Statistic = (Observed Statistic − Hypothesised Value) / Standard Error
+            </div>
+            <ul>
+              <li><strong>p-value:</strong> The probability of observing a test statistic as extreme as (or more extreme than) ours, assuming H₀ is true.
+                <ul>
+                  <li>If <strong>p ≤ α</strong>: Reject H₀ (statistically significant result).</li>
+                  <li>If <strong>p &gt; α</strong>: Fail to reject H₀ (insufficient evidence against H₀).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>Type I and Type II Errors</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Decision</th>
+                    <th>H₀ Is Actually True</th>
+                    <th>H₀ Is Actually False</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Reject H₀</td>
+                    <td><strong>Type I Error (α)</strong> — False positive</td>
+                    <td>Correct decision (<strong>Power = 1 − β</strong>)</td>
+                  </tr>
+                  <tr>
+                    <td>Fail to reject H₀</td>
+                    <td>Correct decision (1 − α)</td>
+                    <td><strong>Type II Error (β)</strong> — False negative</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Lowering α reduces Type I errors (false alarms) but raises the risk of a Type II error (missing a real effect). Increasing sample size <em>n</em> shrinks the standard error and improves statistical power (1 − β).</p>
+          </section>
+
+          <section class="article-section">
+            <h2>4. Six Steps of <em>Hypothesis Testing</em></h2>
+            <ol>
+              <li><strong>State H₀ and H₁</strong> clearly in terms of the population parameter.</li>
+              <li><strong>Choose the significance level (α)</strong>, usually 0.05 (or 0.01 for stricter tests).</li>
+              <li><strong>Select the appropriate test</strong> (z-test, t-test, ANOVA, chi-square, etc.) and verify its assumptions.</li>
+              <li><strong>Compute the test statistic</strong> and corresponding <strong>p-value</strong> (or critical value).</li>
+              <li><strong>Make the statistical decision:</strong> reject H₀ if p ≤ α; otherwise fail to reject H₀.</li>
+              <li><strong>Interpret in context:</strong> translate the result back into clear geographical or research language—and report an effect size or confidence interval alongside the p-value.</li>
+            </ol>
+          </section>
+
+          <section class="article-section">
+            <h2>5. A Worked <em>Geographical Example</em></h2>
+            <p>A climatologist knows that long-term mean annual rainfall in a district is <strong>μ₀ = 1200 mm</strong>. A random sample of <strong>n = 36</strong> recent years yields a sample mean of <strong>x̄ = 1255 mm</strong> with a sample standard deviation of <strong>s = 150 mm</strong>. Has mean rainfall changed significantly at α = 0.05?</p>
+            <div class="example-box">
+              <ul style="margin:0;padding-left:1.2rem;">
+                <li><strong>H₀:</strong> μ = 1200 mm &nbsp;|&nbsp; <strong>H₁:</strong> μ ≠ 1200 mm (two-tailed).</li>
+                <li><strong>Standard Error:</strong> SE = 150 / √36 = 150 / 6 = <strong>25 mm</strong>.</li>
+                <li><strong>Test Statistic:</strong> z = (1255 − 1200) / 25 = 55 / 25 = <strong>2.20</strong>.</li>
+                <li><strong>Decision:</strong> Since |2.20| &gt; 1.96 (p ≈ 0.028 &lt; 0.05), we <strong>reject H₀</strong>.</li>
+              </ul>
+            </div>
+            <p><strong>Interpretation:</strong> At the 5% significance level, there is sufficient evidence that the district’s average annual rainfall differs from the historical mean of 1200 mm. <em>(Illustrative example only.)</em></p>
+          </section>
+
+          <section class="article-section">
+            <h2>6. Practical Tips for Students and <em>Researchers</em></h2>
+            <ol>
+              <li>Never say “we accept H₀” or “H₀ is proven true”—say “we fail to reject H₀.”</li>
+              <li>Remember that a tiny p-value does not always mean a large or important real-world difference; always check the effect size.</li>
+              <li>Larger random samples reduce standard error and produce narrower confidence intervals.</li>
+              <li>Watch out for spatial autocorrelation in geographical samples: clustered observations reduce the effective sample size and make standard errors look artificially small.</li>
+            </ol>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Moore, D. S., McCabe, G. P., &amp; Craig, B. A. (2021). <em>Introduction to the Practice of Statistics</em> (10th ed.). W. H. Freeman.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Triola, M. F. (2022). <em>Elementary Statistics</em> (14th ed.). Pearson.</li>
+              <li>Walpole, R. E., Myers, R. H., Myers, S. L., &amp; Ye, K. (2016). <em>Probability &amp; Statistics for Engineers &amp; Scientists</em> (9th ed.). Pearson.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Next step in inference</p>
+        <h2>Compare Group Means with <em>t-Tests &amp; ANOVA</em></h2>
+        <p>Explore our complete guides on choosing and running parametric tests in research.</p>
+        <a href="blogs.html" class="btn btn-cream">Browse All Blogs →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

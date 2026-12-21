@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computing Probabilities Using the CDF of Normal, Binomial, and Poisson Distributions in MS Excel | GeoStat Institute of Skills</title>
+  <meta name="description" content="A practical, step-by-step guide to computing exact, less-than, greater-than, and interval probabilities using NORM.DIST, BINOM.DIST, and POISSON.DIST in MS Excel.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Computing Probabilities Using the <em>CDF</em> in MS Excel</h1>
+        <p>Step-by-step formulas for Normal, Binomial, and Poisson distributions—no statistical tables required.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            In Microsoft Excel, you do not need statistical tables to calculate probabilities. Built-in functions allow you to directly compute the <strong>Cumulative Distribution Function (CDF)</strong>—that is, P(X ≤ x)—for both continuous and discrete probability distributions.
+          </p>
+
+          <p>Below is a practical, step-by-step guide to computing exact, “less than,” “greater than,” and interval probabilities using the <strong>Normal</strong>, <strong>Binomial</strong>, and <strong>Poisson</strong> distributions in MS Excel, complete with worked examples and ready-to-use formulas.</p>
+
+          <section class="article-section">
+            <h2>1. Normal Distribution (<code>NORM.DIST</code>)</h2>
+            <p>The Normal distribution is used for <strong>continuous data</strong> (e.g., annual rainfall, temperature, height, or test scores).</p>
+
+            <h3>Excel Syntax</h3>
+            <div class="code-block"><code>=NORM.DIST(x, mean, standard_dev, cumulative)</code></div>
+            <ul>
+              <li><code>x</code>: The value for which you want the probability.</li>
+              <li><code>mean</code>: The arithmetic mean (μ) of the distribution.</li>
+              <li><code>standard_dev</code>: The standard deviation (σ) of the distribution.</li>
+              <li><code>cumulative</code>: Set to <code>TRUE</code> to compute the <strong>CDF</strong> (P(X ≤ x)). <em>(Setting it to <code>FALSE</code> returns the PDF height, not a probability.)</em></li>
+            </ul>
+
+            <h3>Worked Example</h3>
+            <p>Suppose annual rainfall in a region follows a normal distribution with a <strong>mean (μ) = 1200 mm</strong> and a <strong>standard deviation (σ) = 150 mm</strong>.</p>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Probability Question</th>
+                    <th>Mathematical Form</th>
+                    <th>Excel Formula</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>At most 1000 mm (Left tail)</td>
+                    <td>P(X ≤ 1000)</td>
+                    <td><code>=NORM.DIST(1000, 1200, 150, TRUE)</code></td>
+                    <td><code>0.0912</code> (9.12%)</td>
+                  </tr>
+                  <tr>
+                    <td>More than 1400 mm (Right tail)</td>
+                    <td>P(X &gt; 1400)</td>
+                    <td><code>=1 - NORM.DIST(1400, 1200, 150, TRUE)</code></td>
+                    <td><code>0.0912</code> (9.12%)</td>
+                  </tr>
+                  <tr>
+                    <td>Between 1100 and 1350 mm (Interval)</td>
+                    <td>P(1100 ≤ X ≤ 1350)</td>
+                    <td><code>=NORM.DIST(1350, 1200, 150, TRUE) - NORM.DIST(1100, 1200, 150, TRUE)</code></td>
+                    <td><code>0.5889</code> (58.89%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="example-box">
+              <strong>Tip (Standard Normal Z-scores):</strong> If your data is already converted to Z-scores (μ = 0, σ = 1), you can use <code>=NORM.S.DIST(z, TRUE)</code>.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Binomial Distribution (<code>BINOM.DIST</code>)</h2>
+            <p>The Binomial distribution is used for <strong>discrete data</strong> representing the number of successes in a fixed number of independent trials, where each trial has only two outcomes (Success/Failure) and a constant probability of success.</p>
+
+            <h3>Excel Syntax</h3>
+            <div class="code-block"><code>=BINOM.DIST(number_s, trials, probability_s, cumulative)</code></div>
+            <ul>
+              <li><code>number_s</code>: The number of successes (k).</li>
+              <li><code>trials</code>: Total number of independent trials (n).</li>
+              <li><code>probability_s</code>: Probability of success on a single trial (p).</li>
+              <li><code>cumulative</code>: Set to <code>TRUE</code> for the <strong>CDF</strong> (P(X ≤ k)), or <code>FALSE</code> for the <strong>PMF</strong> (P(X = k)).</li>
+            </ul>
+
+            <h3>Worked Example</h3>
+            <p>A quality-control check inspects <strong>n = 10</strong> random samples, and the probability that any single sample is defective is <strong>p = 0.20</strong>.</p>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Probability Question</th>
+                    <th>Mathematical Form</th>
+                    <th>Excel Formula</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>At most 3 defectives (CDF)</td>
+                    <td>P(X ≤ 3)</td>
+                    <td><code>=BINOM.DIST(3, 10, 0.2, TRUE)</code></td>
+                    <td><code>0.8791</code> (87.91%)</td>
+                  </tr>
+                  <tr>
+                    <td>Less than 3 defectives</td>
+                    <td>P(X &lt; 3) = P(X ≤ 2)</td>
+                    <td><code>=BINOM.DIST(2, 10, 0.2, TRUE)</code></td>
+                    <td><code>0.6778</code> (67.78%)</td>
+                  </tr>
+                  <tr>
+                    <td>More than 3 defectives</td>
+                    <td>P(X &gt; 3)</td>
+                    <td><code>=1 - BINOM.DIST(3, 10, 0.2, TRUE)</code></td>
+                    <td><code>0.1209</code> (12.09%)</td>
+                  </tr>
+                  <tr>
+                    <td>At least 3 defectives</td>
+                    <td>P(X ≥ 3) = 1 − P(X ≤ 2)</td>
+                    <td><code>=1 - BINOM.DIST(2, 10, 0.2, TRUE)</code></td>
+                    <td><code>0.3222</code> (32.22%)</td>
+                  </tr>
+                  <tr>
+                    <td>Between 2 and 5 (inclusive)</td>
+                    <td>P(2 ≤ X ≤ 5)</td>
+                    <td><code>=BINOM.DIST(5, 10, 0.2, TRUE) - BINOM.DIST(1, 10, 0.2, TRUE)</code></td>
+                    <td><code>0.6178</code> (61.78%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="example-box">
+              <strong>Watch out for discrete boundaries!</strong> For discrete distributions (Binomial and Poisson), P(X ≥ k) is <strong>not</strong> 1 − P(X ≤ k). You must subtract P(X ≤ k − 1) so that <em>k</em> itself remains included in your result.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Poisson Distribution (<code>POISSON.DIST</code>)</h2>
+            <p>The Poisson distribution is used for <strong>discrete count data</strong> describing how many times a rare or random event occurs within a fixed interval of time or space (e.g., number of extreme storm events per decade, or calls per hour).</p>
+
+            <h3>Excel Syntax</h3>
+            <div class="code-block"><code>=POISSON.DIST(x, mean, cumulative)</code></div>
+            <ul>
+              <li><code>x</code>: The number of events (k).</li>
+              <li><code>mean</code>: The average rate of occurrence (λ) in that interval.</li>
+              <li><code>cumulative</code>: Set to <code>TRUE</code> for the <strong>CDF</strong> (P(X ≤ k)), or <code>FALSE</code> for the <strong>PMF</strong> (P(X = k)).</li>
+            </ul>
+
+            <h3>Worked Example</h3>
+            <p>A river basin experiences an average of <strong>λ = 4</strong> flood events per decade.</p>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Probability Question</th>
+                    <th>Mathematical Form</th>
+                    <th>Excel Formula</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>At most 2 floods (CDF)</td>
+                    <td>P(X ≤ 2)</td>
+                    <td><code>=POISSON.DIST(2, 4, TRUE)</code></td>
+                    <td><code>0.2381</code> (23.81%)</td>
+                  </tr>
+                  <tr>
+                    <td>More than 5 floods</td>
+                    <td>P(X &gt; 5)</td>
+                    <td><code>=1 - POISSON.DIST(5, 4, TRUE)</code></td>
+                    <td><code>0.2149</code> (21.49%)</td>
+                  </tr>
+                  <tr>
+                    <td>At least 3 floods</td>
+                    <td>P(X ≥ 3) = 1 − P(X ≤ 2)</td>
+                    <td><code>=1 - POISSON.DIST(2, 4, TRUE)</code></td>
+                    <td><code>0.7619</code> (76.19%)</td>
+                  </tr>
+                  <tr>
+                    <td>Between 2 and 6 (inclusive)</td>
+                    <td>P(2 ≤ X ≤ 6)</td>
+                    <td><code>=POISSON.DIST(6, 4, TRUE) - POISSON.DIST(1, 4, TRUE)</code></td>
+                    <td><code>0.7977</code> (79.77%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>4. Quick-Reference Cheat Sheet for <em>Excel CDF Formulas</em></h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Goal</th>
+                    <th>Continuous (Normal)</th>
+                    <th>Discrete (Binomial / Poisson)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>At most k: P(X ≤ k)</td>
+                    <td><code>=CDF(k)</code></td>
+                    <td><code>=CDF(k)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Less than k: P(X &lt; k)</td>
+                    <td><code>=CDF(k)</code></td>
+                    <td><code>=CDF(k - 1)</code></td>
+                  </tr>
+                  <tr>
+                    <td>More than k: P(X &gt; k)</td>
+                    <td><code>=1 - CDF(k)</code></td>
+                    <td><code>=1 - CDF(k)</code></td>
+                  </tr>
+                  <tr>
+                    <td>At least k: P(X ≥ k)</td>
+                    <td><code>=1 - CDF(k)</code></td>
+                    <td><code>=1 - CDF(k - 1)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Between a and b: P(a ≤ X ≤ b)</td>
+                    <td><code>=CDF(b) - CDF(a)</code></td>
+                    <td><code>=CDF(b) - CDF(a - 1)</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Microsoft Support. (n.d.). <em>NORM.DIST function</em>. Microsoft Excel Documentation.</li>
+              <li>Microsoft Support. (n.d.). <em>BINOM.DIST function</em>. Microsoft Excel Documentation.</li>
+              <li>Microsoft Support. (n.d.). <em>POISSON.DIST function</em>. Microsoft Excel Documentation.</li>
+              <li>Levine, D. M., Stephan, D. F., &amp; Szabat, K. A. (2020). <em>Statistics for Managers Using Microsoft Excel</em> (9th ed.). Pearson.</li>
+              <li>Winston, W. L. (2021). <em>Microsoft Excel Data Analysis and Business Modeling</em> (7th ed.). Microsoft Press.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Learn Excel hands-on</p>
+        <h2>Master Data Analysis in <em>MS Excel</em></h2>
+        <p>Join our Excel workshop for Pivot Tables, automated formulas, demographic charts, and statistical modeling.</p>
+        <a href="workshop.html" class="btn btn-cream">Explore Skill Workshops →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
