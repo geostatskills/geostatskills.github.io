@@ -71,4 +71,23 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-expanded', String(isOpen));
     });
   });
+
+  // 5. Public Total Visitors Badge (Footer across all pages)
+  const footerInner = document.querySelector('.footer-inner');
+  if (footerInner && !footerInner.querySelector('.visitor-counter')) {
+    const counterWrap = document.createElement('div');
+    counterWrap.className = 'visitor-counter';
+    counterWrap.setAttribute('aria-label', 'Total website visitors');
+
+    const img = document.createElement('img');
+    img.src = 'https://hits.sh/geostatskills.github.io.svg?style=flat-square&label=Total%20Visitors&color=8E1B22&labelColor=2A0C0E';
+    img.alt = 'Total Visitors Counter';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      counterWrap.style.display = 'none';
+    });
+
+    counterWrap.appendChild(img);
+    footerInner.appendChild(counterWrap);
+  }
 });
