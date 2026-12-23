@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Thematic Mapping: Remote Sensing, GIS, LULC &amp; Basin Morphometry | GeoStat Institute of Skills</title>
+  <meta name="description" content="A comprehensive 5-unit guide to Digital Thematic Mapping: sensor selection, radiometric and atmospheric corrections, vectorization, interpolation, LULC classification, Kappa accuracy, DEM hydro-processing, hazard &amp; groundwater mapping, and basin morphometry.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Digital <em>Thematic Mapping</em></h1>
+        <p>From raw satellite imagery and Analysis-Ready Data to LULC classification, DEM hydro-processing, hazard modelling, and quantitative river basin morphometry.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
+            <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
+            <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#unit-1" style="color:var(--crimson);text-decoration:underline;">Sensor Selection, Raster Corrections, Rectification, and Reprojection</a></li>
+              <li><a href="#unit-2" style="color:var(--crimson);text-decoration:underline;">Image Interpretation, Vectorization, Spatial Interpolation, and Cartographic Layout</a></li>
+              <li><a href="#unit-3" style="color:var(--crimson);text-decoration:underline;">LULC Classification, Accuracy Assessment, Kappa Statistics, and Spectral/Topographic Indices</a></li>
+              <li><a href="#unit-4" style="color:var(--crimson);text-decoration:underline;">DEM Hydro-Processing, Hazard Mapping, Groundwater Potential, and Site Suitability</a></li>
+              <li><a href="#unit-5" style="color:var(--crimson);text-decoration:underline;">Quantitative Basin Morphometric Analysis</a></li>
+              <li><a href="#glossary" style="color:var(--crimson);text-decoration:underline;">Glossary of Key Terms</a></li>
+            </ol>
+          </div>
+
+          <!-- ==================== UNIT 1 ==================== -->
+          <section class="article-section" id="unit-1">
+            <h2>1. Sensor Selection, Raster Corrections, Rectification, and <em>Reprojection</em></h2>
+            <p>Raw satellite imagery cannot be fed directly into hydrological or morphometric models because sensor geometry, atmospheric scattering, and map projection distortions all corrupt spatial and spectral measurements. Unit I establishes the foundation of Analysis-Ready Data (ARD) by matching sensor resolutions to basin scale, removing radiometric and atmospheric artifacts, rectifying geometric distortions, and unifying coordinate reference frames.</p>
+
+            <h4 class="sub-heading">1.1 Choosing Sensors and Spatial Resolution for River Basin Mapping</h4>
+            <p>Selecting an Earth observation platform requires balancing four interdependent resolutions—spatial, spectral, temporal, and radiometric—against the physical scale of the watershed processes under study. Spatial resolution governs the smallest surface feature a sensor can resolve. Mapping micro-catchments and lower-order tributary networks (1st- to 3rd-order streams), narrow channel widths, bank erosion, or localized hydraulic engineering structures demands very high spatial resolution imagery such as WorldView-3 (0.31 m panchromatic, 1.24 m multispectral) or PlanetScope (3 m multispectral). By contrast, regional and macro-scale river basins exceeding 100,000 km² rely on medium-resolution constellations such as Landsat 8/9 Operational Land Imager (OLI) and Sentinel-2A/B MultiSpectral Instrument (MSI), which trade sub-meter detail for wide swaths (185 km and 290 km, respectively) and systematic revisit cycles.</p>
+            <p>Spectral resolution determines how effectively surface water, vegetation, and bare soil can be separated. Short-Wave Infrared (SWIR) bands—such as Sentinel-2 Bands 11 and 12 or Landsat OLI Bands 6 and 7—are essential for distinguishing open water from cloud cover and built-up urban surfaces, whereas Sentinel-2’s dedicated Red-Edge channels (Bands 5–7) capture subtle riparian canopy stress and liquid water absorption. Radiometric resolution (12-bit for Sentinel-2 and 14-bit for Landsat OLI) provides the high signal-to-noise ratio needed to detect turbidity, suspended sediment loads, and dissolved organic matter gradients in river channels. The table below summarizes the key satellite sensors used across river basin scales.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Satellite Sensor</th>
+                    <th>Spatial Resolution</th>
+                    <th>Spectral Bands</th>
+                    <th>Temporal Revisit</th>
+                    <th>Primary Basin Mapping Application</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>WorldView-3</td>
+                    <td>0.31 m Pan; 1.24 m MS</td>
+                    <td>8 VNIR + 8 SWIR + 12 CAVIS</td>
+                    <td>Under 1 day (off-nadir)</td>
+                    <td>Micro-channel bank erosion, hydraulic structures, riparian micro-habitats</td>
+                  </tr>
+                  <tr>
+                    <td>Sentinel-2A/B MSI</td>
+                    <td>10 m (VNIR); 20 m (Red-Edge/SWIR); 60 m (Atmospheric)</td>
+                    <td>13 Bands (VNIR, Red-Edge, SWIR)</td>
+                    <td>5 days (constellation)</td>
+                    <td>Floodplain mapping, MNDWI water extraction, canopy moisture dynamics</td>
+                  </tr>
+                  <tr>
+                    <td>Landsat 8/9 OLI</td>
+                    <td>15 m Pan; 30 m MS; 100 m Thermal</td>
+                    <td>11 Bands (VNIR, SWIR, TIRS)</td>
+                    <td>8 days (combined)</td>
+                    <td>Regional LULC classification, multi-decadal change detection, thermal monitoring</td>
+                  </tr>
+                  <tr>
+                    <td>MODIS Terra/Aqua</td>
+                    <td>250 m / 500 m / 1000 m</td>
+                    <td>36 Bands (Visible to Thermal)</td>
+                    <td>1–2 days</td>
+                    <td>Macro-basin snow cover tracking, regional evapotranspiration, seasonal dynamics</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Digital Elevation Model (DEM) selection is equally consequential for basin morphometry, because vertical accuracy and acquisition geometry alter extracted drainage networks even at identical nominal pixel sizes. Comparative evaluations in mountain watersheds demonstrate this sensitivity clearly: in the Lohawati Basin of the eastern Kumaon Himalaya, comparing three 30 m DEMs (ASTER GDEM v2, SRTM, and Cartosat-1) using identical D8 thresholding (200 cells) revealed a nearly four-fold difference in ruggedness number—from 0.562 (ASTER) to 2.176 (Cartosat-1)—and drainage densities ranging from 0.456 km/km² (ASTER) to 1.748 km/km² (Cartosat-1), with ASTER resolving 23.6% fewer stream segments and 18.2% less channel length than Cartosat-1 due to optical stereo precision. For finer basin delineation, radar-derived ALOS-PALSAR DEMs (12.5 m, used in the Upper Kiul River Basin and Darbandikhan Lake studies) and DEMNAS (8 m, used in the Krueng Raya watershed) capture headwater channels more precisely than 30 m global datasets.</p>
+
+            <h4 class="sub-heading">1.2 Raster Data Corrections: Radiometric and Atmospheric Corrections</h4>
+            <p>Satellite sensors record reflected solar radiation as quantized Digital Numbers (DN), which are distorted by sensor calibration drift, solar illumination geometry, atmospheric scattering, and gaseous absorption. Converting raw DNs into quantitative surface reflectance (ρ<sub>surface</sub>) requires a two-stage radiometric and atmospheric correction pipeline.</p>
+            <p>First, <strong>radiometric calibration</strong> converts raw DNs into Top-of-Atmosphere (TOA) spectral radiance (L<sub>λ</sub>, in W·m⁻²·sr⁻¹·μm⁻¹) using sensor-specific gain (G<sub>λ</sub>) and bias (B<sub>λ</sub>) coefficients from the image metadata:</p>
+            <div class="formula-box">
+              L<sub>λ</sub> = (DN<sub>λ</sub> × G<sub>λ</sub>) + B<sub>λ</sub>
+            </div>
+            <p>Next, TOA radiance is converted to dimensionless TOA reflectance (ρ<sub>TOA,λ</sub>) to normalize for solar zenith angle (θ<sub>s</sub>) and Earth-Sun distance in astronomical units (d):</p>
+            <div class="formula-box">
+              ρ<sub>TOA,λ</sub> = (π · L<sub>λ</sub> · d²) / (E<sub>SUN,λ</sub> · cos(θ<sub>s</sub>))
+            </div>
+            <p>where E<sub>SUN,λ</sub> is the mean solar exo-atmospheric irradiance for band λ.</p>
+            <p>Second, <strong>atmospheric correction</strong> removes atmospheric attenuation, which consists of Rayleigh scattering by air molecules (dominant at shorter blue wavelengths) and Mie scattering plus selective absorption by aerosols, water vapor, ozone, and carbon dioxide. Because path radiance disproportionately inflates shorter visible wavelengths relative to NIR and SWIR bands, skipping atmospheric correction introduces non-linear offsets in vegetation and water indices—contaminating NDVI by 50% or more over thin or broken vegetation cover—and prevents classifier generalization across multi-temporal scenes. Atmospheric correction methods fall into three operational categories, compared below.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Atmospheric Correction Approach</th>
+                    <th>Theoretical Basis</th>
+                    <th>Ancillary Data Requirements</th>
+                    <th>Primary Advantages</th>
+                    <th>Operational Limitations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dark Object Subtraction (DOS)</td>
+                    <td>Empirical image-based haze removal</td>
+                    <td>None (derived from scene statistics)</td>
+                    <td>Fast, self-contained, computationally lightweight</td>
+                    <td>Assumes spatially uniform atmosphere and presence of dark pixels</td>
+                  </tr>
+                  <tr>
+                    <td>Radiative Transfer Codes (6S / MODTRAN)</td>
+                    <td>Physical radiative transfer modeling</td>
+                    <td>Aerosol Optical Depth (AOD), water vapor, ozone profiles</td>
+                    <td>High physical accuracy; resolves directional surface reflectance</td>
+                    <td>Computationally intensive; requires contemporaneous atmospheric profiles</td>
+                  </tr>
+                  <tr>
+                    <td>Operational Level-2 Pipelines (LaSRC / Sen2Cor)</td>
+                    <td>Hybrid physics-based lookup table (LUT) inversion</td>
+                    <td>Integrated MODIS / ECMWF atmospheric reanalysis</td>
+                    <td>Standardized, automated generation of Analysis-Ready Data</td>
+                    <td>Algorithm-specific assumptions; constrained by LUT boundaries</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>In the <strong>Dark Object Subtraction (DOS)</strong> family, shadowed areas or deep, clear water bodies are assumed to have near-zero surface reflectance, so any non-zero radiance recorded over them represents additive path radiance (L<sub>path,λ</sub>). Surface reflectance under DOS is computed as:</p>
+            <div class="formula-box">
+              ρ<sub>surface,λ</sub> = [ π · (L<sub>λ</sub> − L<sub>path,λ</sub>) · d² ] / [ E<sub>SUN,λ</sub> · cos(θ<sub>s</sub>) · T<sub>down,λ</sub> · T<sub>up,λ</sub> ]
+            </div>
+            <p>where T<sub>down,λ</sub> and T<sub>up,λ</sub> are downward and upward atmospheric transmittances (approximated as cos(θ<sub>s</sub>) in Chavez’s COST model). Chavez’s improved DOS technique further links haze values across bands using a relative atmospheric scattering model rather than selecting each band independently. Empirical testing across seven Landsat 5 TM scenes (1988–1996) in the Pearl River Delta demonstrated that simple path-radiance corrections (DOS3, DOS1, and the Ridge method) consistently outperformed more complex aerosol-estimation variants (DOS4, DDV, MDDV, PARA) for multi-date classification and change detection generalization.</p>
+            <p>In contrast, <strong>physics-based Radiative Transfer Models (RTMs)</strong> such as 6S and MODTRAN invert the full radiative transfer equation using contemporaneous Aerosol Optical Depth (AOD at 550 nm), columnar water vapor, and ozone profiles:</p>
+            <div class="formula-box">
+              ρ<sub>TOA</sub> = ρ<sub>path</sub> + (T<sub>down</sub> · T<sub>up</sub> · ρ<sub>surface</sub>) / (1 − s · ρ<sub>surface</sub>)
+            </div>
+            <p>where s is the atmospheric spherical albedo. Automated Level-2 pipelines (LaSRC for Landsat, Sen2Cor for Sentinel-2) operationalize these physics via lookup tables to deliver Bottom-of-Atmosphere (BOA) reflectance directly.</p>
+
+            <h4 class="sub-heading">1.3 Image Rectification and Registration</h4>
+            <p>Raw satellite scenes exhibit geometric distortions caused by sensor tilt, platform velocity, Earth rotation, and terrain relief displacement. <strong>Image rectification</strong> transforms raw image coordinates (c, r) into a defined map coordinate system (X, Y) using ground references, whereas <strong>image-to-image registration</strong> aligns two or more spatial datasets to a common coordinate grid (for example, in the Gandheswari River Basin study, 1:50,000 Survey of India topographic sheets 73I/14, 73I/15, 73M/3, and 73M/4 and Landsat ETM+ imagery were subsetted and geo-referenced in ERDAS Imagine 9.2 prior to basin demarcation).</p>
+            <p>Geometric mapping relies on polynomial equations fitted to <strong>Ground Control Points (GCPs)</strong>—clearly identifiable features such as road intersections or river confluences with known ground coordinates. A first-order affine transformation corrects translation, scaling, rotation, and skew:</p>
+            <div class="formula-box">
+              X = a₀ + a₁c + a₂r &nbsp;&nbsp;|&nbsp;&nbsp; Y = b₀ + b₁c + b₂r
+            </div>
+            <p>Second- or third-order polynomials model non-linear distortions across large scenes or complex terrain:</p>
+            <div class="formula-box">
+              X = a₀ + a₁c + a₂r + a₃c² + a₄cr + a₅r²<br>
+              Y = b₀ + b₁c + b₂r + b₃c² + b₄cr + b₅r²
+            </div>
+            <p>Positional accuracy is evaluated using the Root Mean Square Error (RMSE) across <em>n</em> GCPs, comparing model-predicted coordinates (X<sub>calc</sub>, Y<sub>calc</sub>) against reference coordinates (X<sub>ref</sub>, Y<sub>ref</sub>):</p>
+            <div class="formula-box">
+              RMSE<sub>x</sub> = √[ (1/n) Σ (X<sub>calc,i</sub> − X<sub>ref,i</sub>)² ] &nbsp;&nbsp;|&nbsp;&nbsp; RMSE<sub>y</sub> = √[ (1/n) Σ (Y<sub>calc,i</sub> − Y<sub>ref,i</sub>)² ]<br>
+              RMSE<sub>total</sub> = √(RMSE<sub>x</sub>² + RMSE<sub>y</sub>²)
+            </div>
+            <p>Operational standards require RMSE<sub>total</sub> below 0.5 to 1.0 pixels (for example, the Pearl River Delta Landsat TM time series achieved co-registration RMSE &lt; 0.3 pixels).</p>
+            <p>Once coordinates are transformed, pixel brightness values must be interpolated onto the new regular output grid through <strong>resampling</strong>:</p>
+            <ul>
+              <li><strong>Nearest Neighbor:</strong> Assigns the value of the spatially closest input pixel. It preserves original radiometric values—making it mandatory for discrete classified maps—but can produce stair-stepped discontinuities along linear channels or roads.</li>
+              <li><strong>Bilinear Interpolation:</strong> Computes a distance-weighted average of the surrounding 2 × 2 pixel neighborhood. It smooths spatial jitter, though its low-pass filtering effect alters original spectral values.</li>
+              <li><strong>Cubic Convolution:</strong> Fits a smooth surface across a 4 × 4 pixel neighborhood using cubic splines. It produces visually sharp, seamless imagery and preserves edges better than bilinear interpolation, at the cost of higher computation and slight radiometric alteration.</li>
+            </ul>
+
+            <h4 class="sub-heading">1.4 Coordinate Transformation and Reprojection</h4>
+            <p>Integrating multi-source river basin datasets requires a unified spatial reference system. A <strong>Geographic Coordinate System (GCS)</strong> models the Earth as a three-dimensional reference ellipsoid (such as WGS84 or GRS80) using angular units of latitude (φ) and longitude (λ). A <strong>Projected Coordinate System (PCS)</strong> mathematically flattens that 3D ellipsoid onto a 2D plane using linear metric units (meters), such as the Universal Transverse Mercator (UTM) system.</p>
+            <p>Reprojecting rasters between coordinate systems combines inverse projection equations with datum transformation algorithms—most commonly the 3-parameter Molodensky or 7-parameter Helmert transformation—when shifting between ellipsoids. Because every map projection distorts at least one geometric property (area, shape, distance, or direction), projection choice directly affects hydrological and morphometric accuracy: <strong>Equal-Area projections</strong> (such as Albers Equal Area Conic) are preferred for basin-wide drainage area, LULC, and stream-length calculations, whereas <strong>Conformal projections</strong> (such as UTM) preserve local angles and shapes, making them ideal for localized flow-direction and slope modeling across narrow longitudinal zones.</p>
+            <p><em>With corrected, geometrically aligned, and properly projected imagery in place, the next analytical step is extracting thematic meaning and spatial geometries from those rasters—the focus of Unit II.</em></p>
+          </section>
+
+          <!-- ==================== UNIT 2 ==================== -->
+          <section class="article-section" id="unit-2">
+            <h2>2. Image Interpretation, Vectorization, Spatial Interpolation, and <em>Cartographic Layout</em></h2>
+            <p>Once satellite rasters are radiometrically and geometrically standardized, analysts extract basin features through visual and multi-band interpretation, digitize discrete vector layers with topological integrity, interpolate point observations into continuous isopleth surfaces, and communicate results through formal cartographic layouts.</p>
+
+            <h4 class="sub-heading">2.1 Digital Image Interpretation and the Multi-Band Concept</h4>
+            <p>Visual and digital image interpretation combines human pattern recognition with multispectral band physics. Analysts evaluate eight fundamental visual interpretation elements to identify landforms, land cover, and drainage features:</p>
+            <ul>
+              <li><strong>Tone/Color:</strong> Relative brightness or spectral hue across displayed bands (e.g., dark tones of clear water in infrared bands).</li>
+              <li><strong>Size:</strong> Absolute physical dimensions of features relative to image scale.</li>
+              <li><strong>Shape:</strong> Geometric outline, distinguishing sinuous natural river channels from rectangular agricultural plots.</li>
+              <li><strong>Texture:</strong> Frequency of tonal variation within a neighborhood (e.g., smooth water surfaces versus coarse forest canopies).</li>
+              <li><strong>Pattern:</strong> Spatial arrangement of features, such as dendritic, sub-parallel, or rectangular drainage networks.</li>
+              <li><strong>Shadow:</strong> Silhouette cast by relief or tall structures, providing height and slope-aspect cues.</li>
+              <li><strong>Site:</strong> Topographic or geographic position, such as wetlands occupying low-lying floodplains.</li>
+              <li><strong>Association:</strong> Co-occurrence of related features, such as oxbow lakes adjacent to meandering rivers.</li>
+            </ul>
+            <p>Because multispectral sensors record energy across visible, Near-Infrared (NIR), and Short-Wave Infrared (SWIR) wavelengths, assigning different spectral bands to the Red, Green, and Blue (RGB) display guns creates <strong>band composites</strong> tailored to specific hydrological targets:</p>
+            <ul>
+              <li><strong>True Color Composite (TCC):</strong> Maps Red → R, Green → G, and Blue → B, reproducing natural human vision for assessing water turbidity and sediment plumes.</li>
+              <li><strong>Standard False Color Composite (Standard Infrared FCC):</strong> Maps NIR → R, Red → G, and Green → B. Healthy vegetation reflects strongly in NIR and absorbs Red, appearing bright red; bare soil appears brownish-grey, and clear water appears deep blue to black due to strong NIR absorption.</li>
+              <li><strong>Short-Wave Infrared (SWIR) Composite:</strong> Maps SWIR → R, NIR → G, and Green → B (for instance, the Landsat 5 TM 4:5:3 composite used in the Siverskiy Donets floodplain study, where deciduous forests appear orange, coniferous forests brown, soil emerald-green, and water bodies dark blue). Strong SWIR absorption by water sharpens shoreline boundaries and highlights soil moisture gradients.</li>
+            </ul>
+
+            <h4 class="sub-heading">2.2 Vector Layer Creation and Attribute Computation</h4>
+            <p>Vector GIS models represent discrete geographic entities using three geometric primitives: <strong>points</strong> (zero-dimensional (x, y) coordinates for rain gauges, boreholes, or health centers), <strong>lines/polylines</strong> (one-dimensional ordered vertex sequences for river reaches, contours, or roads), and <strong>areas/polygons</strong> (two-dimensional closed vertex loops for watershed boundaries, LULC patches, or floodplains).</p>
+            <p>Reliable hydrological vector analysis depends on <strong>topology</strong>—the mathematical rules governing spatial relationships independently of coordinate projection:</p>
+            <ul>
+              <li><strong>Connectivity:</strong> Line segments meet exclusively at defined nodes, ensuring uninterrupted flow routing along stream networks.</li>
+              <li><strong>Adjacency:</strong> Neighboring polygons share coincident boundaries without slivers or gaps.</li>
+              <li><strong>Containment:</strong> Smaller vector features nest cleanly inside enclosing polygons (such as sub-watersheds within a parent river basin).</li>
+            </ul>
+            <p>GIS software computes geometric attributes directly from vertex coordinates. The length <em>L</em> of a polyline across <em>n</em> vertices is the sum of Euclidean segment distances:</p>
+            <div class="formula-box">
+              L = Σ<sub>i=1..n−1</sub> √[ (x<sub>i+1</sub> − x<sub>i</sub>)² + (y<sub>i+1</sub> − y<sub>i</sub>)² ]
+            </div>
+            <p>The area <em>A</em> of a closed polygon is computed using the Gauss Trapezoidal (Shoelace) formula:</p>
+            <div class="formula-box">
+              A = ½ | Σ<sub>i=1..n−1</sub> (x<sub>i</sub>y<sub>i+1</sub> − x<sub>i+1</sub>y<sub>i</sub>) |
+            </div>
+            <p>while polygon perimeter sums the Euclidean lengths of all outer boundary segments.</p>
+
+            <h4 class="sub-heading">2.3 Interpolation of Point Data and Creation of Isopleths</h4>
+            <p>Hydrological variables such as rainfall, groundwater piezometric head, and spot elevations are typically sampled at discrete point stations. <strong>Spatial interpolation</strong> estimates values at unsampled locations to build continuous raster surfaces, grounded in Tobler’s First Law of Geography—that nearby observations are more strongly correlated than distant ones. The three primary interpolation methods differ in their mathematical assumptions and operational behavior, as summarized below.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Interpolation Method</th>
+                    <th>Method Class</th>
+                    <th>Mathematical Formulation</th>
+                    <th>Key Strengths</th>
+                    <th>Operational Limitations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Inverse Distance Weighting (IDW)</td>
+                    <td>Deterministic non-exact</td>
+                    <td>Z(u) = Σw<sub>i</sub>Z<sub>i</sub> / Σw<sub>i</sub>, where w<sub>i</sub> = d<sub>i</sub><sup>−p</sup></td>
+                    <td>Simple, fast, intuitive</td>
+                    <td>Sensitive to clustered samples; creates localized “bullseye” artifacts</td>
+                  </tr>
+                  <tr>
+                    <td>Ordinary Kriging</td>
+                    <td>Geostatistical stochastic</td>
+                    <td>Z(u) = Σλ<sub>i</sub>Z<sub>i</sub> (unbiased minimum-variance estimator)</td>
+                    <td>Quantifies prediction error variance</td>
+                    <td>Requires spatial stationarity and semivariogram modeling</td>
+                  </tr>
+                  <tr>
+                    <td>Thin Plate Splines</td>
+                    <td>Deterministic exact</td>
+                    <td>Surface minimization with curvature penalty</td>
+                    <td>Smooth, continuous surface</td>
+                    <td>Can overshoot in areas of abrupt terrain relief change</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>In <strong>IDW</strong>, the estimated value Z(u) at an unsampled location is a distance-weighted average of neighboring observations Z<sub>i</sub>:</p>
+            <div class="formula-box">
+              Z(u) = Σ<sub>i=1..n</sub> w<sub>i</sub>(u) Z<sub>i</sub> / Σ<sub>i=1..n</sub> w<sub>i</sub>(u), &nbsp;&nbsp; w<sub>i</sub>(u) = 1 / d(u, u<sub>i</sub>)<sup>p</sup>
+            </div>
+            <p>where d(u, u<sub>i</sub>) is the Euclidean distance and <em>p</em> is the power parameter (commonly p = 2); larger <em>p</em> values localize influence and accentuate bullseye peaks around sample points.</p>
+            <p><strong>Ordinary Kriging</strong> models spatial autocorrelation explicitly through an experimental <strong>semivariogram</strong> γ(h):</p>
+            <div class="formula-box">
+              γ(h) = [ 1 / (2 N(h)) ] Σ<sub>i=1..N(h)</sub> [ Z(u<sub>i</sub>) − Z(u<sub>i</sub> + h) ]²
+            </div>
+            <p>where <em>h</em> is the lag distance and N(h) is the number of point pairs separated by <em>h</em>. Fitting a theoretical model (Spherical, Exponential, or Gaussian) yields three structural parameters: the <strong>Nugget Effect</strong> (micro-scale variance or measurement error at h → 0), the <strong>Sill</strong> (total variance plateau), and the <strong>Range</strong> (distance beyond which spatial correlation vanishes). Kriging weights λ<sub>i</sub> minimize estimation variance subject to unbiasedness (Σλ<sub>i</sub> = 1).</p>
+            <p>An <strong>isopleth</strong> is a line connecting points of equal attribute value—such as rainfall <strong>isohyets</strong>, elevation <strong>contours</strong>, or groundwater <strong>piezometric contours</strong>. Isopleths are generated by interpolating point samples onto a regular grid, linearly interpolating target threshold crossings along adjacent cell boundaries, connecting those crossings into continuous vector polylines, and applying spline smoothing.</p>
+
+            <h4 class="sub-heading">2.4 Making Layout and Map Annotation</h4>
+            <p>Cartographic layout transforms analytical outputs into standardized, readable maps. A complete map layout integrates eight essential elements:</p>
+            <ul>
+              <li><strong>Primary Map Body:</strong> The main spatial frame displaying thematic layers with clear visual hierarchy.</li>
+              <li><strong>Map Title:</strong> Concise heading specifying theme, geographic area, and time period.</li>
+              <li><strong>Legend:</strong> Key decoding all symbols, line weights, polygon fills, and raster color ramps.</li>
+              <li><strong>Scale Bar and Text Scale:</strong> Graphic and representative fraction (e.g., 1:50,000) conveying ground distance.</li>
+              <li><strong>North Arrow / Compass Rose:</strong> Directional reference relative to true north.</li>
+              <li><strong>Coordinate Grid / Graticule:</strong> Geographic (φ, λ) or projected metric (UTM Easting/Northing) reference ticks.</li>
+              <li><strong>Metadata Block:</strong> Source datasets, datum/projection, compilation date, and cartographer/institution attribution.</li>
+              <li><strong>Inset Map:</strong> Small-scale locator map situating the river basin within its broader regional context.</li>
+            </ul>
+            <p><em>With vector layers, interpolated surfaces, and cartographic standards established, Unit III turns to automated thematic classification, rigorous statistical accuracy validation, and hydro-environmental spectral indices.</em></p>
+          </section>
+
+          <!-- ==================== UNIT 3 ==================== -->
+          <section class="article-section" id="unit-3">
+            <h2>3. LULC Classification, Accuracy Assessment, Kappa Statistics, and <em>Spectral/Topographic Indices</em></h2>
+            <p>Land Cover refers to the physical and biological material covering the Earth’s surface (vegetation, water, bare soil), whereas Land Use describes human management and socio-economic activity on that land (residential, agriculture, industrial). Unit III covers how multispectral imagery is classified into Land Use/Land Cover (LULC) maps, validated via confusion matrices and Cohen’s Kappa, and analyzed through continuous environmental indices.</p>
+
+            <h4 class="sub-heading">3.1 Land Use and Land Cover (LULC) Classification and Thematic Mapping</h4>
+            <p>Supervised LULC classification assigns each pixel to a discrete class using spectral training samples (Regions of Interest). Three widely used algorithms illustrate the trade-off between parametric statistical assumptions and non-parametric machine learning:</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Supervised Classifier</th>
+                    <th>Decision Logic</th>
+                    <th>Core Assumption</th>
+                    <th>Strengths</th>
+                    <th>Limitations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Maximum Likelihood (MLC)</td>
+                    <td>Parametric Bayesian probability</td>
+                    <td>Multivariate normal distribution per class</td>
+                    <td>Statistically optimal when normality holds</td>
+                    <td>Degrades under multimodal or non-normal class spectra</td>
+                  </tr>
+                  <tr>
+                    <td>Support Vector Machine (SVM)</td>
+                    <td>Non-parametric optimal separating hyperplane</td>
+                    <td>None (distribution-free)</td>
+                    <td>Strong performance with small training sets and high-dimensional bands</td>
+                    <td>Sensitive to kernel choice and hyperparameter tuning</td>
+                  </tr>
+                  <tr>
+                    <td>Random Forest (RF)</td>
+                    <td>Non-parametric ensemble of bootstrapped decision trees</td>
+                    <td>None (distribution-free)</td>
+                    <td>Robust to noise and overfitting; outputs feature importance</td>
+                    <td>High memory demand on large raster stacks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Under <strong>MLC</strong>, the probability density that pixel vector <em>x</em> (across <em>n</em> bands) belongs to class <em>k</em> with mean vector μ<sub>k</sub> and covariance matrix Σ<sub>k</sub> is:</p>
+            <div class="formula-box">
+              P(x | k) = [ 1 / ((2π)<sup>n/2</sup> |Σ<sub>k</sub>|<sup>1/2</sup>) ] · exp[ −½ (x − μ<sub>k</sub>)<sup>T</sup> Σ<sub>k</sub><sup>−1</sup> (x − μ<sub>k</sub>) ]
+            </div>
+            <p>Deep learning segmentation architectures—including <strong>U-Net</strong>, <strong>DeepLab v3+</strong>, and <strong>Cross Pseudo Supervision (CPS)</strong> for sparsely labeled imagery—extend pixel-level classification to spatial context, though they still require atmospherically corrected BOA reflectance for reliable generalization. Empirical case studies confirm these patterns: in Aurangabad and Waluj (IRS-1C LISS III and PlanetScope), SVM achieved 93% (κ = 0.91) in 2008 and 94.4% (κ = 0.92) in 2018 compared to MLC’s 94.13% (κ = 0.92) and 85.65% (κ = 0.81); in Ukraine’s Polissia forests, Sentinel-2 Random Forest classification reached 90% overall accuracy; and in Google Earth Engine, automated DOS Sentinel-2A composites with Random Forest achieved 74.13%–81.03% accuracy, closely matching Level-2 BOA products.</p>
+
+            <h4 class="sub-heading">3.2 Confusion Table and Overall Percentage of Correct Classification</h4>
+            <p>Accuracy assessment compares the classified map against independent, co-registered ground truth reference data (collected via field GPS surveys, high-resolution imagery, or manual digitization) using the same classification scheme and minimum mapping unit. Required validation sample size <em>N</em> is estimated from the binomial probability formula:</p>
+            <div class="formula-box">
+              N = (Z² · p · q) / E²
+            </div>
+            <p>where Z = 2 (95% confidence level), <em>p</em> is expected percent accuracy, q = 100 − p, and <em>E</em> is allowable error, with an operational rule of thumb of 50 to 100 samples per LULC class.</p>
+            <p>A <strong>confusion matrix (error matrix)</strong> cross-tabulates map classes (rows <em>i</em>) against reference classes (columns <em>j</em>) across <em>r</em> classes, where diagonal cells x<sub>ii</sub> represent correctly classified samples, row totals are x<sub>i+</sub>, column totals are x<sub>+j</sub>, and total samples are <em>N</em>:</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Confusion Matrix Structure</th>
+                    <th>Ref. Class 1</th>
+                    <th>Ref. Class 2</th>
+                    <th>Ref. Class r</th>
+                    <th>Row Total (x<sub>i+</sub>)</th>
+                    <th>User’s Metrics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Map Class 1</td><td>x₁₁</td><td>x₁₂</td><td>x<sub>1r</sub></td><td>x₁₊</td><td>UA₁, CE₁</td></tr>
+                  <tr><td>Map Class 2</td><td>x₂₁</td><td>x₂₂</td><td>x<sub>2r</sub></td><td>x₂₊</td><td>UA₂, CE₂</td></tr>
+                  <tr><td>Map Class r</td><td>x<sub>r1</sub></td><td>x<sub>r2</sub></td><td>x<sub>rr</sub></td><td>x<sub>r+</sub></td><td>UA<sub>r</sub>, CE<sub>r</sub></td></tr>
+                  <tr><td>Column Total (x<sub>+j</sub>)</td><td>x₊₁</td><td>x₊₂</td><td>x<sub>+r</sub></td><td>N</td><td>—</td></tr>
+                  <tr><td>Producer’s Metrics</td><td>PA₁, OE₁</td><td>PA₂, OE₂</td><td>PA<sub>r</sub>, OE<sub>r</sub></td><td>—</td><td>Overall Accuracy (OA)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Four core metrics are derived from this matrix:</p>
+            <ul>
+              <li><strong>Overall Accuracy (OA, Percentage Correctly Classified):</strong></li>
+            </ul>
+            <div class="formula-box">OA = (Σ<sub>i=1..r</sub> x<sub>ii</sub>) / N</div>
+            <ul>
+              <li><strong>Producer’s Accuracy (PA<sub>i</sub>) and Omission Error (OE<sub>i</sub>):</strong> Probability that a ground-truth sample is correctly mapped; off-diagonal column cells represent reference samples omitted from their true class:</li>
+            </ul>
+            <div class="formula-box">PA<sub>i</sub> = x<sub>ii</sub> / x<sub>+i</sub> &nbsp;&nbsp;|&nbsp;&nbsp; OE<sub>i</sub> = 1 − PA<sub>i</sub> = (x<sub>+i</sub> − x<sub>ii</sub>) / x<sub>+i</sub></div>
+            <ul>
+              <li><strong>User’s Accuracy (UA<sub>i</sub>) and Commission Error (CE<sub>i</sub>):</strong> Probability that a pixel labeled as class <em>i</em> on the map truly belongs to class <em>i</em> on the ground; off-diagonal row cells represent pixels erroneously committed to class <em>i</em>:</li>
+            </ul>
+            <div class="formula-box">UA<sub>i</sub> = x<sub>ii</sub> / x<sub>i+</sub> &nbsp;&nbsp;|&nbsp;&nbsp; CE<sub>i</sub> = 1 − UA<sub>i</sub> = (x<sub>i+</sub> − x<sub>ii</sub>) / x<sub>i+</sub></div>
+            <div class="example-box">
+              <strong>Worked Example (50 North Reference Matrix):</strong> In a 3-class confusion matrix with N = 142 pixels and diagonal counts a<sub>A</sub> = 37, b<sub>B</sub> = 25, and c<sub>C</sub> = 43, Overall Accuracy is OA = (37 + 25 + 43) / 142 = 105 / 142 ≈ <strong>0.74 (74%)</strong>. For Class A with reference column total ΣA = 57 and off-diagonal counts 9 + 11 = 20, Producer’s Accuracy is 37 / 57 ≈ <strong>0.65 (65%)</strong> and the complementary error is 20 / 57 ≈ <strong>0.35 (35%)</strong>.
+            </div>
+
+            <h4 class="sub-heading">3.3 Computation of Kappa Statistics</h4>
+            <p>Overall accuracy ignores off-diagonal error distribution and can be inflated by chance agreement when one class dominates. <strong>Cohen’s Kappa coefficient (κ̂)</strong> measures agreement beyond random chance:</p>
+            <div class="formula-box">
+              κ̂ = (P<sub>o</sub> − P<sub>e</sub>) / (1 − P<sub>e</sub>)
+            </div>
+            <p>where observed agreement P<sub>o</sub> = OA = (1/N) Σ x<sub>ii</sub> and expected chance agreement P<sub>e</sub> = Σ (x<sub>i+</sub> · x<sub>+i</sub>) / N². Combining both terms yields the direct computational form:</p>
+            <div class="formula-box">
+              κ̂ = [ N Σ x<sub>ii</sub> − Σ (x<sub>i+</sub> · x<sub>+i</sub>) ] / [ N² − Σ (x<sub>i+</sub> · x<sub>+i</sub>) ]
+            </div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Cohen’s Kappa (κ̂) Range</th>
+                    <th>Agreement Beyond Chance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>≤ 0.00</td><td>Poor / No agreement (random classification)</td></tr>
+                  <tr><td>0.01 – 0.20</td><td>Slight agreement</td></tr>
+                  <tr><td>0.21 – 0.40</td><td>Fair agreement</td></tr>
+                  <tr><td>0.41 – 0.60</td><td>Moderate agreement</td></tr>
+                  <tr><td>0.61 – 0.80</td><td>Substantial agreement</td></tr>
+                  <tr><td>0.81 – 1.00</td><td>Almost perfect agreement</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">3.4 Analysis of Spectral and Topographic Indices (NDVI, NDWI, and TWI)</h4>
+            <p>Continuous spectral and topographic indices amplify diagnostic surface signals by combining reflectance bands or terrain derivatives. The table below summarizes the mathematical mechanics and hydrological roles of NDVI, the three NDWI/MNDWI variants, and TWI.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Index</th>
+                    <th>Mathematical Formula</th>
+                    <th>Key Inputs</th>
+                    <th>Hydro-Environmental Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>NDVI</td>
+                    <td>(ρ<sub>NIR</sub> − ρ<sub>Red</sub>) / (ρ<sub>NIR</sub> + ρ<sub>Red</sub>)</td>
+                    <td>NIR &amp; Visible Red</td>
+                    <td>Photosynthetic vigor; +0.6 to +0.9 dense vegetation, +0.1 to +0.2 bare soil, &lt;0 open water</td>
+                  </tr>
+                  <tr>
+                    <td>NDWI (McFeeters 1996)</td>
+                    <td>(ρ<sub>Green</sub> − ρ<sub>NIR</sub>) / (ρ<sub>Green</sub> + ρ<sub>NIR</sub>)</td>
+                    <td>Green &amp; NIR</td>
+                    <td>Open surface water extraction; can confuse built-up surfaces with water</td>
+                  </tr>
+                  <tr>
+                    <td>NDWI / NDMI (Gao 1996)</td>
+                    <td>(ρ<sub>NIR</sub> − ρ<sub>SWIR</sub>) / (ρ<sub>NIR</sub> + ρ<sub>SWIR</sub>)</td>
+                    <td>NIR &amp; SWIR</td>
+                    <td>Canopy liquid water content and vegetation moisture stress</td>
+                  </tr>
+                  <tr>
+                    <td>MNDWI (Xu 2006)</td>
+                    <td>(ρ<sub>Green</sub> − ρ<sub>SWIR</sub>) / (ρ<sub>Green</sub> + ρ<sub>SWIR</sub>)</td>
+                    <td>Green &amp; SWIR</td>
+                    <td>Surface water extraction with urban/built-up noise suppression</td>
+                  </tr>
+                  <tr>
+                    <td>TWI</td>
+                    <td>ln(a / tan β)</td>
+                    <td>Upslope area a &amp; slope β</td>
+                    <td>Steady-state soil saturation and groundwater accumulation potential</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><strong>NDVI</strong> exploits chlorophyll absorption in the Red band versus strong mesophyll reflectance in the NIR band, spanning −1.0 to +1.0. For surface water, <strong>McFeeters’ NDWI (1996)</strong> contrasts Green reflectance against NIR absorption; however, concrete and asphalt often reflect more Green than NIR light, producing false-positive water pixels in urban areas. <strong>Xu’s Modified NDWI (MNDWI, 2006)</strong> replaces NIR with SWIR: built-up surfaces reflect strongly in SWIR (yielding negative MNDWI), whereas water absorbs SWIR strongly (yielding high positive MNDWI), cleanly separating water from urban noise. <strong>Gao’s NDWI/NDMI (1996)</strong> instead pairs NIR and SWIR to track canopy liquid water. In lowland flood studies on Java Island (Bengawan Solo, Purworejo, and Citarum), McFeeters’ NDWI, MNDWI, and NWI effectively mapped inundated zones from Landsat TM/ETM+, though researchers noted that single-date water indices can confuse floodwater with standing water in irrigated rice paddies.</p>
+            <p>Unlike spectral indices, the <strong>Topographic Wetness Index (TWI)</strong> is derived from a DEM using specific upslope contributing area per unit contour length (a, in m²/m) and local slope angle in radians (β). High TWI values mark flat, low-lying valley bottoms and floodplains with large upslope catchments—such as depressed lower reaches in the Rayeng Basin of Darjeeling Himalaya—indicating high soil saturation and water accumulation potential.</p>
+          </section>
+
+          <!-- ==================== UNIT 4 ==================== -->
+          <section class="article-section" id="unit-4">
+            <h2>4. DEM Hydro-Processing, Hazard Mapping, Groundwater Potential, and <em>Site Suitability</em></h2>
+
+            <h4 class="sub-heading">4.1 Basin Delineation by DEM Hydro-Processing</h4>
+            <p>Automated watershed delineation extracts drainage networks and catchment divides directly from a DEM through a five-step sequential raster pipeline, applied across studies such as the Upper Kiul (ALOS-PALSAR 12.5 m), Sri Sathya Sai (SRTM 30 m), and Ramganga (ASTER 30 m) basins:</p>
+            <ol>
+              <li><strong>Sink and Pit Filling:</strong> Spurious local depressions (sinks) in raw DEMs trap simulated surface flow. Filling algorithms raise sink cell elevations to the level of the lowest surrounding pour point, creating a hydrologically continuous surface.</li>
+              <li><strong>Flow Direction Calculation:</strong> Evaluates elevation gradients across 3 × 3 cell neighborhoods. The standard <strong>D8 (Deterministic Eight-Neighbor)</strong> algorithm routes all flow into the single steepest downslope neighbor using directional codes (1, 2, 4, 8, 16, 32, 64, 128), whereas <strong>D-Infinity</strong> partitions flow across multiple downslope cells on complex slopes.</li>
+              <li><strong>Flow Accumulation Grid Generation:</strong> Sums the total number of upslope cells draining into each cell along the flow direction network, quantifying contributing drainage area.</li>
+              <li><strong>Stream Network Threshold Extraction:</strong> Applies a critical contributing area threshold (A<sub>thresh</sub>, e.g., 100 cells in Ramganga or 200 cells in Lohawati) to convert high-accumulation cells into a raster stream network. Lower thresholds yield denser channel networks.</li>
+              <li><strong>Pour Point Identification and Basin Delineation:</strong> Snaps outlet (pour) points to high-accumulation channel cells and traces all upslope contributing cells in the flow direction grid to delineate the watershed and sub-basin boundaries.</li>
+            </ol>
+
+            <h4 class="sub-heading">4.2 Forest Fire Mapping</h4>
+            <p>GIS-based forest fire mapping addresses both <strong>pre-fire vulnerability</strong> and <strong>post-fire burn severity</strong>. Pre-fire vulnerability models combine fuel moisture (from NDVI and NDMI), terrain slope (fire spreads faster upslope), slope aspect (south- and southwest-facing slopes receive greater solar radiation in the Northern Hemisphere), and proximity to roads or settlements.</p>
+            <p>Post-fire burn severity quantifies vegetation and soil damage using the <strong>Normalized Burn Ratio (NBR)</strong>, which contrasts healthy vegetation’s high NIR reflectance against burned soil/char’s high SWIR2 reflectance:</p>
+            <div class="formula-box">
+              NBR = (ρ<sub>NIR</sub> − ρ<sub>SWIR2</sub>) / (ρ<sub>NIR</sub> + ρ<sub>SWIR2</sub>)
+            </div>
+            <p>Differencing pre-fire and post-fire NBR rasters yields <strong>Delta NBR (ΔNBR)</strong>:</p>
+            <div class="formula-box">
+              ΔNBR = NBR<sub>pre-fire</sub> − NBR<sub>post-fire</sub>
+            </div>
+            <p>In Galicia, Spain (where October 2017 fires burned over 15,000 ha), Sentinel-2 ΔNBR achieved R² = 0.74 and 81% overall accuracy against 5-level in-situ soil burn severity measurements.</p>
+
+            <h4 class="sub-heading">4.3 Flood Hazard Zone Mapping</h4>
+            <p>Flood hazard zonation integrates topographic, hydrologic, and surface-resistance drivers within a <strong>Multi-Criteria Evaluation (MCE)</strong> framework. Key input layers include topographic wetness and drainage metrics (TWI, slope gradient, and Height Above the Nearest Drainage HAND), extreme rainfall surfaces (e.g., maximum 24-hour rainfall interpolated via Ordinary Kriging), and surface infiltration controls (soil drainage class and LULC roughness). Criteria are weighted via pairwise comparisons in the <strong>Analytical Hierarchy Process (AHP)</strong>, and the <strong>Flood Hazard Index (FHI)</strong> is computed using <strong>Weighted Linear Combination (WLC)</strong>:</p>
+            <div class="formula-box">
+              FHI = Σ<sub>i=1..m</sub> (w<sub>i</sub> · x<sub>i</sub>)
+            </div>
+            <p>where w<sub>i</sub> is the AHP weight and x<sub>i</sub> is the standardized criterion score. Complementary optical flood mapping (such as McFeeters’ NDWI and MNDWI in Java’s lowlands) validates inundation extents during active events.</p>
+
+            <h4 class="sub-heading">4.4 Groundwater Potential Mapping (GWPM)</h4>
+            <p>Groundwater potential mapping delineates recharge and storage zones by integrating subsurface lithology, structural permeability, topography, and land cover—as demonstrated in the Kufrah Basin (SE Libya), where flat, low-relief slopes slow surface runoff and maximize infiltration. A standard GWPM weighted overlay matrix assigns weights according to hydrological control:</p>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Spatial Factor</th>
+                    <th>Standard Weight</th>
+                    <th>Hydrological Rationale</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Lithology / Geology</td><td>25%</td><td>Governs primary matrix porosity, storage capacity, and intrinsic permeability</td></tr>
+                  <tr><td>Slope Gradient</td><td>20%</td><td>Controls surface runoff velocity versus infiltration residence time</td></tr>
+                  <tr><td>Lineament Density</td><td>15%</td><td>Represents secondary structural permeability along faults and fractures</td></tr>
+                  <tr><td>Drainage Density (D<sub>d</sub>)</td><td>15%</td><td>High channel density accelerates runoff and limits localized infiltration</td></tr>
+                  <tr><td>LULC Class</td><td>15%</td><td>Regulates infiltration, evapotranspiration, and runoff partitioning</td></tr>
+                  <tr><td>Soil Texture &amp; Permeability</td><td>10%</td><td>Controls vertical percolation through the unsaturated vadose zone</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">4.5 Site Suitability Mapping for Public Service Institutions</h4>
+            <p>Siting public facilities—such as primary health centers, bus stops, and elementary schools—applies <strong>Spatial Multi-Criteria Decision Analysis (S-MCDA)</strong> to balance accessibility demand against physical and environmental constraints:</p>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Public Facility</th>
+                    <th>Evaluation Criteria (Positive Factors)</th>
+                    <th>Mandatory Constraints (Exclusionary Masks)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Primary Health Center</td>
+                    <td>High population density; proximity to primary roads; distance from existing clinics</td>
+                    <td>100-year floodplains; steep slopes (&gt;15°); conservation or wetland zones</td>
+                  </tr>
+                  <tr>
+                    <td>Public Bus Stop</td>
+                    <td>Pedestrian catchment buffer (&lt;400 m); high residential density; commercial/retail nodes</td>
+                    <td>Congested road intersections; steep road grades (&gt;8°); restricted access zones</td>
+                  </tr>
+                  <tr>
+                    <td>Public Elementary School</td>
+                    <td>Proximity to residential neighborhoods; gentle terrain (&lt;5°); proximity to parks/open space</td>
+                    <td>High industrial noise (&gt;65 dB); proximity to arterial highways (&lt;100 m); hazardous storage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The S-MCDA workflow executes in four steps:</p>
+            <ol>
+              <li><strong>Buffer Analysis:</strong> Computes proximity zones using Euclidean distance: d(x, y) = √[(x₂ − x₁)² + (y₂ − y₁)²].</li>
+              <li><strong>Standardization:</strong> Rescales continuous factors onto a common utility scale (e.g., 0.0–1.0 or 1–9) using linear or fuzzy membership functions.</li>
+              <li><strong>Boolean Masking:</strong> Assigns binary masks (0 = Unsuitable, 1 = Suitable) to exclude hazardous or legally restricted areas.</li>
+              <li><strong>Weighted Overlay Synthesis:</strong> Combines factor weights (w<sub>i</sub>), standardized scores (x<sub>i</sub>), and Boolean constraints (c<sub>j</sub>):</li>
+            </ol>
+            <div class="formula-box">
+              S = [ Σ<sub>i=1..n</sub> (w<sub>i</sub> · x<sub>i</sub>) ] × Π<sub>j=1..m</sub> c<sub>j</sub>
+            </div>
+          </section>
+
+          <!-- ==================== UNIT 5 ==================== -->
+          <section class="article-section" id="unit-5">
+            <h2>5. Quantitative Basin <em>Morphometric Analysis</em></h2>
+            <p>Morphometry is the quantitative measurement and mathematical analysis of Earth surface geometry, drainage networks, and landform dimensions. Following the basin approach, morphometric parameters are grouped into <strong>linear</strong>, <strong>areal</strong>, and <strong>relief</strong> aspects, alongside longitudinal and cross-sectional channel profiles.</p>
+
+            <h4 class="sub-heading">5.1 Drainage Network and Stream Ordering</h4>
+            <ul>
+              <li><strong>Strahler System (1952/1957):</strong> Fingertip headwater channels with no tributaries are 1st-order. When two streams of equal order <em>u</em> join, they form a downstream segment of order <em>u + 1</em>. When streams of unequal order meet, the downstream segment retains the higher order (e.g., 1st + 2nd → 2nd).</li>
+              <li><strong>Horton System (1945):</strong> Uses Strahler’s junction rules initially, then renumbers the main stem continuously back to its headwaters, requiring subjective identification of the main channel.</li>
+              <li><strong>Shreve Magnitude System (1966):</strong> Assigns magnitude 1 to all exterior headwater links and sums magnitudes at every confluence (M<sub>down</sub> = M₁ + M₂), directly reflecting accumulated upstream headwater count and runoff volume.</li>
+            </ul>
+            <p>From the ordered network, linear parameters quantify branching and length scaling. The <strong>Bifurcation Ratio (R<sub>b</sub>)</strong> (Schumm, 1956) is the ratio of stream segments of order <em>u</em> (N<sub>u</sub>) to segments of the next higher order (N<sub>u+1</sub>):</p>
+            <div class="formula-box">R<sub>b</sub> = N<sub>u</sub> / N<sub>u+1</sub></div>
+            <p>Typical R<sub>b</sub> values of 3.0–5.0 indicate natural networks with minimal structural distortion (e.g., 2.915 in Dzikou, 3.8 in Darbandikhan, 4.31 in Pabbar, 4.58 in Baitarani). Values above 5.0 signal strong structural or tectonic control (e.g., 5.16 in Gilgel Abay, 5.0 in Torsaq). Hydrologically, low R<sub>b</sub> concentrates tributary inflow into a sharp, high flood peak, whereas high R<sub>b</sub> staggers arrival times and flattens the peak.</p>
+            <p>The <strong>Stream Length Ratio (R<sub>L</sub>)</strong> (Horton, 1945) compares mean stream length of order <em>u</em> (L̄<sub>u</sub> = L<sub>u</sub> / N<sub>u</sub>) to that of the next lower order (L̄<sub>u−1</sub>):</p>
+            <div class="formula-box">R<sub>L</sub> = L̄<sub>u</sub> / L̄<sub>u−1</sub></div>
+            <p>Variations in R<sub>L</sub> across orders (such as mean 2.6126 in Gandheswari and 2.9 in Baitarani) reflect local slope gradient changes and geomorphic development stages.</p>
+
+            <h4 class="sub-heading">5.2 Drainage Density, Stream Frequency, Texture, and Basin Shape</h4>
+            <p><strong>Drainage Density (D<sub>d</sub>)</strong> (Horton, 1945) is total stream length across all orders divided by basin area <em>A</em> (in km/km²):</p>
+            <div class="formula-box">D<sub>d</sub> = (Σ<sub>u=1..Ω</sub> L<sub>u</sub>) / A</div>
+            <p>Low D<sub>d</sub> (&lt;2.0 km/km², such as 0.60 in Gilgel Abay, 0.64 in Baitarani, 0.712 in Infranz, 1.16 in Auranga, 1.22 in Pabbar) indicates permeable subsoil, dense vegetation, and low relief, whereas high D<sub>d</sub> (&gt;5.0 km/km², such as 6.90 in Pavana or &gt;5.0 in Thana Dam) reflects impermeable rock, sparse vegetation, steep slopes, and high flash-flood and erosion potential.</p>
+            <p><strong>Stream Frequency (F<sub>s</sub>)</strong> (Horton, 1945) is the total number of stream segments per unit area (streams/km²):</p>
+            <div class="formula-box">F<sub>s</sub> = (Σ<sub>u=1..Ω</sub> N<sub>u</sub>) / A</div>
+            <p>F<sub>s</sub> correlates positively with D<sub>d</sub> and reflects lithology, permeability, and dissection (e.g., 0.13 in Baitarani, 0.257 in Infranz, 1.49 in Urpash, 9.17 in Pavana, 15.7 in Thana Dam).</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Formula</th>
+                    <th>Geomorphic &amp; Hydrological Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Texture Ratio (R<sub>t</sub> / D<sub>t</sub>)</td>
+                    <td>R<sub>t</sub> = D<sub>d</sub> × F<sub>s</sub> &nbsp;or&nbsp; D<sub>t</sub> = N<sub>u</sub> / P</td>
+                    <td>Channel spacing fineness (Smith 1950: &lt;2 very coarse, 2–4 coarse, 4–6 moderate, 6–8 fine, &gt;8 very fine)</td>
+                  </tr>
+                  <tr>
+                    <td>Length of Overland Flow (L<sub>g</sub>)</td>
+                    <td>L<sub>g</sub> = 1 / (2 D<sub>d</sub>)</td>
+                    <td>Distance sheet flow travels before concentrating in channels</td>
+                  </tr>
+                  <tr>
+                    <td>Form Factor (F<sub>f</sub>)</td>
+                    <td>F<sub>f</sub> = A / L<sub>b</sub>²</td>
+                    <td>Low values = elongated basin with attenuated flood peak; high = circular with sharp peak</td>
+                  </tr>
+                  <tr>
+                    <td>Circularity Ratio (R<sub>c</sub>)</td>
+                    <td>R<sub>c</sub> = 4πA / P²</td>
+                    <td>0 (elongated) to 1 (circle); low values indicate structural control</td>
+                  </tr>
+                  <tr>
+                    <td>Elongation Ratio (R<sub>e</sub>)</td>
+                    <td>R<sub>e</sub> = (2 / L<sub>b</sub>) √(A / π)</td>
+                    <td>&gt;0.9 circular, 0.8–0.9 oval, 0.7–0.8 less elongated, 0.5–0.7 elongated, &lt;0.5 more elongated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">5.3 Contouring, Relative Relief, and Dissection Index</h4>
+            <p><strong>Contouring</strong> derives lines of equal elevation from Survey of India topographic sheets (e.g., 1:50,000 in Gandheswari) or interpolated DEMs to visualize terrain configuration and build elevation surfaces.</p>
+            <p><strong>Absolute Relief (H<sub>max</sub>)</strong> is the maximum elevation above sea level within a unit. <strong>Relative Relief (H<sub>rel</sub>)</strong> (also termed Basin Relief <em>H</em> or <em>R</em>) is the elevation range within the basin:</p>
+            <div class="formula-box">H<sub>rel</sub> = H<sub>max</sub> − H<sub>min</sub></div>
+            <p><em>(Melton’s alternative perimeter-scaled form is R<sub>hp</sub> = (H × 100) / P.)</em> In the Kumari River Basin, relative relief is classified into six zones: Very Low (&lt;15 m), Moderately Low (15–30 m), Low (30–60 m), Moderate (60–120 m), High (120–240 m), and Very High (&gt;240 m).</p>
+            <p>The <strong>Dissection Index (DI)</strong> (Dov Nir, 1957) normalizes relative relief by absolute relief to measure the vertical proportion of a landscape eroded away:</p>
+            <div class="formula-box">DI = H<sub>rel</sub> / H<sub>max</sub></div>
+            <p>DI ranges from 0.0 (completely flat, undissected surface) to 1.0 (vertical cliffs and deep valleys). High values such as 0.82 in the Pabbar Basin and 0.873 in the Kufrah Basin signify active vertical dissection.</p>
+
+            <h4 class="sub-heading">5.4 Slope, Slope Aspect, and Ruggedness Index</h4>
+            <p><strong>Slope Gradient (θ)</strong> measures the maximum rate of elevation change across a 3 × 3 moving pixel window (as implemented in the Ramganga Basin using a second-order finite difference algorithm):</p>
+            <div class="formula-box">tan θ = √[ (∂Z/∂x)² + (∂Z/∂y)² ]</div>
+            <p>Steeper slopes accelerate overland runoff and soil erosion, whereas gentle slopes promote infiltration and groundwater recharge (as in Kufrah). In the Krueng Raya watershed, Van Zuidam’s slope classification distinguishes gentle (7–15%) from moderately steep (15–30%) and fault-controlled steep zones.</p>
+            <p><strong>Slope Aspect</strong> records the compass direction (0° to 360° clockwise: North = 0°, East = 90°, South = 180°, West = 270°) faced by the steepest downward slope, governing solar irradiance, microclimate, precipitation exposure, and vegetation distribution.</p>
+            <p>The <strong>Ruggedness Index (R<sub>n</sub>)</strong> (Strahler, 1957) combines drainage density and relative relief to quantify overall terrain roughness and erosion/landslide susceptibility:</p>
+            <div class="formula-box">R<sub>n</sub> = D<sub>d</sub> × H<sub>rel</sub> &nbsp;&nbsp;or&nbsp;&nbsp; R<sub>n</sub> = (D<sub>d</sub> × H<sub>rel</sub>) / 1000 (when H<sub>rel</sub> is in meters)</div>
+            <p>Low R<sub>n</sub> values (e.g., 0.221 in Infranz) reflect subdued topography and moderate energy, whereas high R<sub>n</sub> values (e.g., 2.9 in Urpash, 5.25 in Pabbar, 5.637 in Pavana) indicate steep, deeply dissected terrain prone to flash flooding, gullying, and landslides.</p>
+
+            <h4 class="sub-heading">5.5 Longitudinal and Cross Profiles</h4>
+            <p><strong>Longitudinal profiles</strong> plot channel elevation against downstream distance from headwaters to mouth. A smooth, concave-upward profile indicates a graded river in geomorphic equilibrium between tectonic uplift and fluvial erosion, whereas sharp knickpoints signal lithological resistance or active faulting.</p>
+            <p><strong>Cross-sectional profiles</strong> plot elevation against valley width perpendicular to the channel axis. Narrow, deep <strong>V-shaped</strong> cross-profiles reflect active vertical incision in youthful or tectonically uplifting headwaters, whereas broad, flat-floored <strong>U-shaped</strong> cross-profiles indicate lateral erosion and alluvial sediment deposition typical of mature downstream floodplains.</p>
+          </section>
+
+          <!-- ==================== GLOSSARY ==================== -->
+          <section class="article-section" id="glossary">
+            <h2>6. Glossary of <em>Key Terms</em></h2>
+            <ul>
+              <li><strong>Atmospheric Correction:</strong> Removal of Rayleigh scattering, Mie aerosol scattering, and gaseous absorption from TOA radiance/reflectance to retrieve Bottom-of-Atmosphere surface reflectance.</li>
+              <li><strong>Bifurcation Ratio (R<sub>b</sub>):</strong> Ratio of the number of stream segments of order <em>u</em> to the number of segments of order <em>u + 1</em>; indicates structural control and flood peak behavior.</li>
+              <li><strong>Cohen’s Kappa (κ̂):</strong> Chance-corrected measure of classification agreement derived from a confusion matrix, ranging up to 1.00.</li>
+              <li><strong>Confusion Matrix (Error Matrix):</strong> Cross-tabulation of classified map categories against ground-truth reference data used to compute OA, PA, UA, omission/commission errors, and κ̂.</li>
+              <li><strong>Dark Object Subtraction (DOS):</strong> Empirical atmospheric correction that subtracts path radiance estimated from dark pixels (shadows or deep clear water).</li>
+              <li><strong>Dissection Index (DI):</strong> Ratio of relative relief (H<sub>rel</sub>) to maximum absolute relief (H<sub>max</sub>), measuring vertical landscape dissection from 0.0 to 1.0.</li>
+              <li><strong>Drainage Density (D<sub>d</sub>):</strong> Total stream length across all orders divided by basin area (km/km²), reflecting permeability, vegetation, and runoff efficiency.</li>
+              <li><strong>Elongation Ratio (R<sub>e</sub>):</strong> Ratio of the diameter of a circle with the same area as the basin to maximum basin length.</li>
+              <li><strong>Ground Control Point (GCP):</strong> Identifiable ground location with known coordinates used to fit polynomial rectification models and evaluate RMSE.</li>
+              <li><strong>Isopleth:</strong> Line connecting points of equal value across a continuous interpolated surface (e.g., contours, isohyets).</li>
+              <li><strong>Modified NDWI (MNDWI):</strong> Water index using Green and SWIR bands ((ρ<sub>Green</sub> − ρ<sub>SWIR</sub>) / (ρ<sub>Green</sub> + ρ<sub>SWIR</sub>)) to suppress built-up urban noise.</li>
+              <li><strong>Normalized Burn Ratio (NBR):</strong> Spectral index using NIR and SWIR2 bands to assess fire-damaged vegetation and soil burn severity (ΔNBR).</li>
+              <li><strong>Normalized Difference Vegetation Index (NDVI):</strong> Spectral index ((ρ<sub>NIR</sub> − ρ<sub>Red</sub>) / (ρ<sub>NIR</sub> + ρ<sub>Red</sub>)) measuring photosynthetic capacity and canopy vigor.</li>
+              <li><strong>Ordinary Kriging:</strong> Geostatistical interpolation method using a semivariogram model to produce unbiased minimum-variance spatial predictions.</li>
+              <li><strong>Ruggedness Index (R<sub>n</sub>):</strong> Product of drainage density and relative relief (scaled by 1000 when relief is in meters), measuring terrain roughness and erosion potential.</li>
+              <li><strong>Stream Frequency (F<sub>s</sub>):</strong> Total number of stream segments per unit basin area (streams/km²).</li>
+              <li><strong>Topographic Wetness Index (TWI):</strong> Terrain index ln(a / tan β) modeling steady-state soil moisture and saturation potential.</li>
+              <li><strong>Weighted Linear Combination (WLC):</strong> Multi-criteria aggregation method summing standardized criterion scores multiplied by criterion weights.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Practice GIS hands-on</p>
+        <h2>Master QGIS, ArcGIS &amp; <em>Spatial Mapping</em></h2>
+        <p>Join our weekend GIS workshops for satellite processing, LULC classification, SAR flood hazard mapping, and cartography.</p>
+        <a href="workshop.html" class="btn btn-cream">Explore GIS Workshops →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
