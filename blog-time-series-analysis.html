@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Series Analysis: Semi-Average, Moving Average, and Least Squares Method | GeoStat Institute of Skills</title>
+  <meta name="description" content="Separate long-term geographical trends from short-term seasonal, cyclical, or irregular fluctuations using the Semi-Average, Moving Average, and Least Squares methods.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>Time Series Analysis:</em> Semi-Average, Moving Average, and Least Squares Method</h1>
+        <p>Separating long-term geographical trends from short-term seasonal, cyclical, or irregular fluctuations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            A scatter diagram becomes a time series graph when time (years, months, or decades) is placed on the horizontal axis (X) and a geographical variable—such as annual rainfall, mean temperature, population, or crop yield—is placed on the vertical axis (Y). Time series analysis helps geographers separate a long-term trend from short-term seasonal, cyclical, or irregular fluctuations.
+          </p>
+
+          <section class="article-section">
+            <h2>1. <em>Semi-Average</em> Method</h2>
+            <p>The simplest way to draw a straight-line trend. It divides the series into two equal halves, calculates the mean of each half, and connects them with a straight line.</p>
+            <ol>
+              <li>Arrange observations in chronological order.</li>
+              <li>If <em>n</em> is even, split into two equal halves. If <em>n</em> is odd, omit the middle year and split the rest equally.</li>
+              <li>Calculate the arithmetic mean of Y for each half and plot it against the middle year of its half.</li>
+              <li>Connect the two points with a straight line and extend it across the full time span.</li>
+            </ol>
+            <div class="example-box">
+              <em>Fast to compute for quick visual checks. Limitation: Sensitive to extreme values and relies on only two summary points.</em>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>2. <em>Moving Average</em> Method</h2>
+            <p>Smooths short-term swings by replacing each value with the average of its neighbours over a fixed window (typically 3-year, 5-year, or 7-year averages).</p>
+            <ol>
+              <li>For a 3-year moving average, average (Y₁, Y₂, Y₃) and place the result opposite the middle year (Year 2).</li>
+              <li>Drop Y₁, include Y₄, average (Y₂, Y₃, Y₄), and place opposite Year 3. Repeat to the end.</li>
+              <li><em>(For an even period like 4 years, apply centring by averaging consecutive pairs of moving averages so each value aligns with an actual year.)</em></li>
+            </ol>
+            <div class="example-box">
+              <em>Effectively removes regular cyclical fluctuations without assuming a straight line. Limitation: Values are lost at both ends, and it provides no equation for forecasting.</em>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Method of <em>Least Squares</em></h2>
+            <p>The most rigorous technique for fitting a straight-line trend <strong>Y<sub>c</sub> = a + bX</strong>, minimising the sum of squared vertical deviations Σ(Y − Y<sub>c</sub>)².</p>
+            <p>To simplify hand calculations, code time into deviation variable <strong>X</strong> from the middle year so that <strong>ΣX = 0</strong> (steps of …, −2, −1, 0, +1, +2, … when <em>n</em> is odd; steps of …, −3, −1, +1, +3, … in half-year units when <em>n</em> is even). The normal equations simplify to:</p>
+            <div class="formula-box">
+              a = ΣY / n &nbsp;&nbsp;&nbsp;and&nbsp;&nbsp;&nbsp; b = ΣXY / ΣX²
+            </div>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Anselin, L. (1996). The Moran scatterplot as an ESDA tool to assess local instability in spatial association. In M. Fischer, H. J. Scholten, &amp; D. Unwin (Eds.), <em>Spatial Analytical Perspectives on GIS</em> (pp. 111–125). London: Taylor &amp; Francis.</li>
+              <li>Carr, D. B., Littlefield, R. J., Nicholson, W. L., &amp; Littlefield, J. S. (1987). Scatterplot matrix techniques for large N. <em>Journal of the American Statistical Association</em>, 82(398), 424–436.</li>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. <em>American Sociological Review</em>, 15(3), 351–357.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Tobler, W. R. (1970). A computer movie simulating urban growth in the Detroit region. <em>Economic Geography</em>, 46(Supplement), 234–240.</li>
+              <li>Zipf, G. K. (1949). <em>Human Behavior and the Principle of Least Effort.</em> Cambridge, MA: Addison-Wesley.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Keep exploring</p>
+        <h2>Browse All <em>GeoStat</em> Research Guides</h2>
+        <p>Explore scatter diagrams, correlation, ANOVA, chi-square, regression, probability, and Excel tutorials.</p>
+        <a href="blogs.html" class="btn btn-cream">Back to All Blogs →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

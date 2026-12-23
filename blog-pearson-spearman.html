@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measuring the Relationship: Pearson’s and Spearman’s Correlation | GeoStat Institute of Skills</title>
+  <meta name="description" content="Formulas, properties, assumptions, and significance testing for Karl Pearson’s product-moment correlation (r) and Spearman’s rank correlation (rₛ).">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Measuring the Relationship: <em>Pearson’s and Spearman’s</em> Correlation</h1>
+        <p>Putting a clear number on linear and monotonic relationships between geographical variables.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            A scatter diagram shows a relationship; a correlation coefficient puts a number on it. Both coefficients below range from −1 (perfect negative) to +1 (perfect positive), with 0 indicating no relationship of the type measured.
+          </p>
+
+          <section class="article-section">
+            <h2>1. Karl Pearson’s Coefficient of Correlation (<em>r</em>)</h2>
+            <p>Pearson’s product-moment correlation coefficient (Pearson, 1895) measures the strength and direction of the <strong>linear</strong> relationship between two interval or ratio variables:</p>
+            <div class="formula-box">
+              r = Σ(x − x̄)(y − ȳ) / √[ Σ(x − x̄)² · Σ(y − ȳ)² ]
+            </div>
+            <p>For hand calculation, an equivalent form avoids computing means:</p>
+            <div class="formula-box">
+              r = [ nΣxy − ΣxΣy ] / √[ (nΣx² − (Σx)²)(nΣy² − (Σy)²) ]
+            </div>
+            <ul>
+              <li><strong>Properties:</strong> Unit-free, symmetric, and unchanged by positive linear rescaling (e.g., °C to °F). Its square, <strong>r²</strong>, is the coefficient of determination—the proportion of variance shared between the two variables (r = 0.7 ⇒ r² = 0.49, or ~49% shared variation).</li>
+              <li><strong>Assumptions:</strong> Interval/ratio scale, approximately linear relationship, no extreme outliers, roughly similar spread along X, and (for significance testing) bivariate normality and independent observations.</li>
+              <li><strong>Significance test:</strong> t = (r√(n − 2)) / √(1 − r²) with df = n − 2. If |t| exceeds the critical value (p &lt; 0.05), the correlation is significantly different from zero.</li>
+            </ul>
+            <div class="example-box">
+              <em>Pearson’s r detects only linear relationships, can be distorted by a single outlier (Anscombe, 1973), is lowered by a restricted range of X, and shows association—not causation.</em>
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Spearman’s Rank Correlation Coefficient (<em>ρ</em> or <em>r<sub>s</sub></em>)</h2>
+            <p>Spearman’s rank correlation (Spearman, 1904) measures the strength and direction of a <strong>monotonic</strong> relationship—where Y consistently rises or falls with X, though not necessarily in a straight line. It is ideal for ordinal data, non-normal distributions, small samples, or datasets containing outliers.</p>
+            <div class="formula-box">
+              r<sub>s</sub> = 1 − [ 6 Σd² ] / [ n(n² − 1) ]
+            </div>
+            <p>where <strong>d = rank(X) − rank(Y)</strong>. This shortcut is exact when there are no tied ranks; with many ties, calculate Pearson’s r on the ranks instead. For larger samples, significance can be approximated with:</p>
+            <div class="formula-box">
+              t = (r<sub>s</sub>√(n − 2)) / √(1 − r<sub>s</sub>²)
+            </div>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17–21.</li>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Kendall, M. G. (1938). A new measure of rank correlation. <em>Biometrika</em>, 30(1/2), 81–93.</li>
+              <li>Pearson, K. (1895). Notes on regression and inheritance in the case of two parents. <em>Proceedings of the Royal Society of London</em>, 58, 240–242.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Spearman, C. (1904). The proof and measurement of association between two things. <em>The American Journal of Psychology</em>, 15(1), 72–101.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Next step</p>
+        <h2>Track Trends Over Time with <em>Time Series Analysis</em></h2>
+        <p>Learn Semi-Average, Moving Average, and Least Squares trend fitting for geographical data.</p>
+        <a href="blog-time-series-analysis.html" class="btn btn-cream">Read Time Series Guide →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

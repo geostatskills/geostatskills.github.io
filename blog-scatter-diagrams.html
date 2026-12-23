@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatter Diagrams in Geographical Research | GeoStat Institute of Skills</title>
+  <meta name="description" content="Learn the concept, components, and types of scatter diagrams in geographical research — positive, negative, no correlation, linear, and non-linear relationships.">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>Scatter Diagrams</em> in Geographical Research</h1>
+        <p>Visually exploring direction, form, strength, clusters, and outliers before running correlation or regression.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Before calculating a correlation coefficient or fitting a regression line, a good geographer first looks at the data. The simplest and most revealing way to do this for two variables is the scatter diagram—also called a scatter plot, scattergram, or scatter graph. A single glance can show whether temperature falls with altitude, whether crop yield rises with rainfall, or whether one odd district is distorting the whole pattern.
+          </p>
+
+          <section class="article-section">
+            <h2>1. Concept of the <em>Scatter Diagram</em></h2>
+            <p>A scatter diagram is a graph in which each observation is plotted as a single point, positioned by its values on two numerical variables: one on the horizontal axis (X) and the other on the vertical axis (Y). The collection of points—the “scatter”—reveals the nature, direction, and strength of the relationship between the two variables.</p>
+            <p>The idea has deep roots in the history of statistics. Francis Galton used plots of this kind in his work on heredity in the 1880s, and Karl Pearson’s correlation coefficient grew out of it (Galton, 1886; Pearson, 1895; Friendly &amp; Denis, 2005).</p>
+
+            <h3>What a scatter diagram does</h3>
+            <ul>
+              <li>Shows whether two variables are related at all.</li>
+              <li>Shows direction, form, and strength: positive or negative, linear or curved, tight or loose.</li>
+              <li>Reveals outliers, clusters, and gaps in the data.</li>
+              <li>Guides statistical choice: helps decide between Pearson’s r, Spearman’s rank correlation, or linear vs. non-linear regression.</li>
+              <li>Provides a visual check on the assumptions of correlation and regression.</li>
+            </ul>
+
+            <h3>Why the picture comes first</h3>
+            <div class="example-box">
+              Different datasets can produce the same correlation coefficient and regression line yet look completely different. Anscombe (1973) famously demonstrated this with Anscombe’s quartet—four small datasets where one is a clean linear scatter, one is a smooth curve, one has a single outlier dragging the line, and one has a single high-leverage point creating a relationship that does not otherwise exist. Only the scatter diagram exposes these differences. A statistic without a plot can mislead.
+            </div>
+          </section>
+
+          <section class="article-section">
+            <h2>2. Components of a <em>Scatter Diagram</em></h2>
+            <ul>
+              <li><strong>Horizontal axis (X):</strong> The independent (explanatory) variable—the one assumed to influence the other (e.g., altitude, rainfall, or distance from the city centre).</li>
+              <li><strong>Vertical axis (Y):</strong> The dependent (response) variable—the one being explained (e.g., temperature, crop yield, or land value). When neither variable clearly depends on the other, the choice of axis is arbitrary.</li>
+              <li><strong>Points:</strong> One per observation (a weather station, district, plot, household, grid cell, or river reach).</li>
+              <li><strong>Optional additions:</strong> A line of best fit (trend line), the regression equation and R², point labels, colours or symbols for groups, and point size to represent a third variable.</li>
+            </ul>
+          </section>
+
+          <section class="article-section">
+            <h2>3. Types of <em>Scatter Diagrams</em></h2>
+            <ul>
+              <li><strong>Positive correlation:</strong> Points rise from lower left to upper right. As X increases, Y increases (e.g., rainfall and crop yield).</li>
+              <li><strong>Negative correlation:</strong> Points fall from upper left to lower right. As X increases, Y decreases (e.g., altitude and temperature).</li>
+              <li><strong>No correlation:</strong> Points are scattered randomly with no visible trend.</li>
+              <li><strong>Linear relationship:</strong> Points cluster around a straight line.</li>
+              <li><strong>Non-linear (curvilinear) relationship:</strong> Points follow a curve, such as the decline of population density with distance from the city centre.</li>
+            </ul>
+
+            <div style="margin:1.75rem 0;padding:1.25rem;border-radius:16px;background:#FFFCF6;border:1px solid rgba(62,18,21,0.14);">
+              <svg viewBox="0 0 600 480" width="100%" role="img" aria-label="Six types of scatter diagrams: Strong Positive, Weak Positive, No Correlation, Weak Negative, Strong Negative, and Non-Linear">
+                <g font-family="Manrope, sans-serif" font-weight="700" font-size="16" fill="#3E1215" text-anchor="middle">
+                  <!-- Strong Positive -->
+                  <g transform="translate(50,15)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <line x1="12" y1="108" x2="168" y2="8" stroke="#3E1215" stroke-width="2.2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="20" cy="100" r="4"/><circle cx="30" cy="96" r="4"/><circle cx="36" cy="86" r="4"/><circle cx="48" cy="82" r="4"/><circle cx="56" cy="72" r="4"/>
+                      <circle cx="68" cy="70" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="88" cy="56" r="4"/><circle cx="96" cy="46" r="4"/><circle cx="108" cy="44" r="4"/>
+                      <circle cx="116" cy="34" r="4"/><circle cx="128" cy="32" r="4"/><circle cx="136" cy="22" r="4"/><circle cx="148" cy="18" r="4"/><circle cx="158" cy="12" r="4"/>
+                      <circle cx="42" cy="92" r="4"/><circle cx="62" cy="78" r="4"/><circle cx="82" cy="64" r="4"/><circle cx="102" cy="52" r="4"/><circle cx="122" cy="40" r="4"/><circle cx="142" cy="28" r="4"/>
+                    </g>
+                    <text x="90" y="140">Strong Positive</text>
+                  </g>
+
+                  <!-- Weak Positive -->
+                  <g transform="translate(360,15)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="18" cy="96" r="4"/><circle cx="28" cy="76" r="4"/><circle cx="40" cy="98" r="4"/><circle cx="52" cy="62" r="4"/><circle cx="62" cy="84" r="4"/>
+                      <circle cx="74" cy="48" r="4"/><circle cx="84" cy="72" r="4"/><circle cx="98" cy="90" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="118" cy="24" r="4"/>
+                      <circle cx="130" cy="66" r="4"/><circle cx="142" cy="40" r="4"/><circle cx="152" cy="52" r="4"/><circle cx="164" cy="28" r="4"/><circle cx="148" cy="14" r="4"/>
+                      <circle cx="90" cy="36" r="4"/><circle cx="46" cy="78" r="4"/><circle cx="116" cy="78" r="4"/>
+                    </g>
+                    <text x="90" y="140">Weak Positive</text>
+                  </g>
+
+                  <!-- No Correlation -->
+                  <g transform="translate(50,175)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="22" cy="28" r="4"/><circle cx="44" cy="64" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="66" cy="20" r="4"/><circle cx="76" cy="52" r="4"/>
+                      <circle cx="58" cy="88" r="4"/><circle cx="98" cy="34" r="4"/><circle cx="108" cy="72" r="4"/><circle cx="88" cy="100" r="4"/><circle cx="130" cy="22" r="4"/>
+                      <circle cx="140" cy="56" r="4"/><circle cx="126" cy="92" r="4"/><circle cx="162" cy="38" r="4"/><circle cx="158" cy="80" r="4"/><circle cx="20" cy="62" r="4"/>
+                      <circle cx="82" cy="14" r="4"/><circle cx="118" cy="48" r="4"/><circle cx="148" cy="18" r="4"/>
+                    </g>
+                    <text x="90" y="140">No Correlation</text>
+                  </g>
+
+                  <!-- Weak Negative -->
+                  <g transform="translate(360,175)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="22" cy="24" r="4"/><circle cx="34" cy="46" r="4"/><circle cx="44" cy="16" r="4"/><circle cx="56" cy="58" r="4"/><circle cx="68" cy="30" r="4"/>
+                      <circle cx="78" cy="72" r="4"/><circle cx="92" cy="44" r="4"/><circle cx="104" cy="86" r="4"/><circle cx="114" cy="58" r="4"/><circle cx="128" cy="38" r="4"/>
+                      <circle cx="136" cy="78" r="4"/><circle cx="148" cy="98" r="4"/><circle cx="160" cy="66" r="4"/><circle cx="164" cy="92" r="4"/><circle cx="52" cy="38" r="4"/>
+                      <circle cx="88" cy="22" r="4"/><circle cx="118" cy="96" r="4"/><circle cx="30" cy="62" r="4"/>
+                    </g>
+                    <text x="90" y="140">Weak Negative</text>
+                  </g>
+
+                  <!-- Strong Negative -->
+                  <g transform="translate(50,335)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <line x1="12" y1="8" x2="168" y2="108" stroke="#3E1215" stroke-width="2.2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="20" cy="16" r="4"/><circle cx="30" cy="20" r="4"/><circle cx="36" cy="30" r="4"/><circle cx="48" cy="34" r="4"/><circle cx="56" cy="44" r="4"/>
+                      <circle cx="68" cy="46" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="88" cy="60" r="4"/><circle cx="96" cy="70" r="4"/><circle cx="108" cy="72" r="4"/>
+                      <circle cx="116" cy="82" r="4"/><circle cx="128" cy="84" r="4"/><circle cx="136" cy="94" r="4"/><circle cx="148" cy="98" r="4"/><circle cx="158" cy="104" r="4"/>
+                      <circle cx="42" cy="24" r="4"/><circle cx="62" cy="38" r="4"/><circle cx="82" cy="52" r="4"/><circle cx="102" cy="64" r="4"/><circle cx="122" cy="76" r="4"/><circle cx="142" cy="88" r="4"/>
+                    </g>
+                    <text x="90" y="140">Strong Negative</text>
+                  </g>
+
+                  <!-- Non-Linear -->
+                  <g transform="translate(360,335)">
+                    <polyline points="0,0 0,115 180,115" fill="none" stroke="rgba(62,18,21,0.35)" stroke-width="2"/>
+                    <g fill="#8E1B22">
+                      <circle cx="18" cy="24" r="4"/><circle cx="28" cy="42" r="4"/><circle cx="38" cy="58" r="4"/><circle cx="50" cy="74" r="4"/><circle cx="64" cy="88" r="4"/>
+                      <circle cx="78" cy="96" r="4"/><circle cx="92" cy="98" r="4"/><circle cx="106" cy="92" r="4"/><circle cx="120" cy="80" r="4"/><circle cx="132" cy="64" r="4"/>
+                      <circle cx="144" cy="46" r="4"/><circle cx="156" cy="28" r="4"/><circle cx="166" cy="16" r="4"/>
+                      <circle cx="28" cy="22" r="4"/><circle cx="46" cy="48" r="4"/><circle cx="68" cy="74" r="4"/><circle cx="90" cy="82" r="4"/><circle cx="114" cy="68" r="4"/><circle cx="136" cy="42" r="4"/><circle cx="150" cy="20" r="4"/>
+                    </g>
+                    <text x="90" y="140">Non-Linear</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17–21.</li>
+              <li>Chambers, J. M., Cleveland, W. S., Kleiner, B., &amp; Tukey, P. A. (1983). <em>Graphical Methods for Data Analysis.</em> Belmont, CA: Wadsworth.</li>
+              <li>Cleveland, W. S. (1985). <em>The Elements of Graphing Data.</em> Monterey, CA: Wadsworth.</li>
+              <li>Friendly, M., &amp; Denis, D. (2005). The early origins and development of the scatterplot. <em>Journal of the History of the Behavioral Sciences</em>, 41(2), 103–130.</li>
+              <li>Galton, F. (1886). Regression towards mediocrity in hereditary stature. <em>Journal of the Anthropological Institute of Great Britain and Ireland</em>, 15, 246–263.</li>
+              <li>Pearson, K. (1895). Notes on regression and inheritance in the case of two parents. <em>Proceedings of the Royal Society of London</em>, 58, 240–242.</li>
+              <li>Tufte, E. R. (1983). <em>The Visual Display of Quantitative Information.</em> Cheshire, CT: Graphics Press.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Next step</p>
+        <h2>Measure the Relationship with <em>Pearson’s &amp; Spearman’s</em></h2>
+        <p>Put a number on what your scatter diagram shows with our dedicated correlation guide.</p>
+        <a href="blog-pearson-spearman.html" class="btn btn-cream">Read Pearson &amp; Spearman Guide →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
