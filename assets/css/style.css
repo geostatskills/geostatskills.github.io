@@ -203,6 +203,197 @@ main {
   box-shadow: 0 8px 20px rgba(138, 28, 166, 0.24);
 }
 
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--crimson-line);
+  background: var(--card);
+  color: var(--maroon);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ==================== Dark Mode Palette ==================== */
+[data-theme="dark"] {
+  --paper: #0C1322;
+  --paper-2: #121C32;
+  --card: #18233C;
+  --maroon: #F1F5FF;
+  --maroon-900: #060A14;
+  --crimson: #C97EFF;
+  --crimson-600: #B35CF2;
+  --ochre: #6BA6FF;
+  --ochre-soft: #E5BBF5;
+  --ink: #E2E8F5;
+  --ink-soft: #A8B6D0;
+  --line: rgba(206, 219, 255, 0.14);
+  --line-strong: rgba(206, 219, 255, 0.26);
+  --crimson-line: rgba(201, 126, 255, 0.4);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 8% 14%, rgba(138, 28, 166, 0.16), transparent 34%),
+    radial-gradient(circle at 92% 28%, rgba(0, 74, 173, 0.18), transparent 34%);
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.08;
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(12, 19, 34, 0.92);
+}
+
+[data-theme="dark"] .brand {
+  padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+  border-radius: 10px;
+  background: rgba(246, 248, 252, 0.96);
+}
+
+[data-theme="dark"] .nav-cta {
+  background: rgba(24, 35, 60, 0.9);
+  color: var(--crimson);
+}
+
+[data-theme="dark"] .nav-cta:hover {
+  background: var(--crimson);
+  color: #0C1322;
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #8A1CA6 0%, #004AAD 100%);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, #9F2DC0 0%, #0058CE 100%);
+}
+
+[data-theme="dark"] .btn-cream {
+  background: #F6F8FC;
+  color: #003B9E;
+}
+
+[data-theme="dark"] .ticket {
+  box-shadow: 0 0 0 8px rgba(24, 35, 60, 0.65), 0 0 0 9px var(--line), var(--shadow-lg);
+}
+
+[data-theme="dark"] .explore-all-row {
+  background: linear-gradient(135deg, #003B9E 0%, #6B1A8A 100%);
+}
+
+[data-theme="dark"] .explore-all-row .pill {
+  background: #F6F8FC;
+  color: #003B9E;
+}
+
+[data-theme="dark"] .final-cta {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(138, 28, 166, 0.45) 0%, transparent 65%),
+    #081B4B;
+}
+
+[data-theme="dark"] .final-cta h2 {
+  color: #F6F8FC;
+}
+
+[data-theme="dark"] .skill-mini-card:hover {
+  background: #202E4F;
+}
+
+[data-theme="dark"] .filter-btn.active {
+  background: #8A1CA6;
+  border-color: #8A1CA6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .reaction-btn.active-like {
+  background: #8A1CA6;
+  border-color: #8A1CA6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .reaction-btn.active-dislike {
+  background: #004AAD;
+  border-color: #004AAD;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .comment-avatar {
+  background: #8A1CA6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .article-card code,
+[data-theme="dark"] .editorial-table code {
+  background: #0E1729;
+  color: #E5BBF5;
+  border-color: rgba(229, 187, 245, 0.25);
+}
+
+[data-theme="dark"] .code-block {
+  background: #060A14;
+  border-color: rgba(229, 187, 245, 0.28);
+}
+
+[data-theme="dark"] .resource-illustration {
+  background: #EBF0FA;
+}
+
+[data-theme="dark"] .footer-brand {
+  background: #F6F8FC;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: #8A1CA6;
+  border-color: #8A1CA6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .nav-links {
+  background: #0C1322;
+}
+
 .nav-toggle {
   display: none;
   background: var(--card);
