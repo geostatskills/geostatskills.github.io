@@ -68,6 +68,157 @@ document.addEventListener('DOMContentLoaded', () => {
       navInner.appendChild(toggleBtn);
     }
   }
+
+  // 0b. Global Search Button & Modal (searches Blogs, Courses, Workshops & Resources)
+  if (navInner && !document.querySelector('.search-toggle')) {
+    const SEARCH_INDEX = [
+      // Blogs (12)
+      { type: 'Blog', cat: 'GIS & Remote Sensing', title: 'Digital Thematic Mapping', desc: 'Sensor selection, raster corrections, vectorization, Kriging, LULC & Kappa, DEM hydro-processing, hazards, groundwater, and basin morphometry.', url: 'blog-digital-thematic-mapping.html', keywords: 'gis remote sensing dem ndvi ndwi mndwi twi lulc kappa kriging flood groundwater morphometry' },
+      { type: 'Blog', cat: 'Data Visualisation', title: 'Scatter Diagrams in Geographical Research', desc: 'Concept, components, and the 6 types of scatter diagrams — positive, negative, no correlation, linear, and non-linear.', url: 'blog-scatter-diagrams.html', keywords: 'scatter plot diagram graph visual anscombe correlation' },
+      { type: 'Blog', cat: 'Correlation Methods', title: "Measuring the Relationship: Pearson's and Spearman's Correlation", desc: "Formulas, hand-calculation shortcuts, properties, assumptions, and significance testing for Pearson's r and Spearman's rank correlation.", url: 'blog-pearson-spearman.html', keywords: 'pearson spearman rank correlation coefficient formula' },
+      { type: 'Blog', cat: 'Trend Analysis', title: 'Time Series Analysis: Semi-Average, Moving Average, and Least Squares Method', desc: 'Separate long-term geographical trends from short-term seasonal, cyclical, or irregular fluctuations.', url: 'blog-time-series-analysis.html', keywords: 'time series trend semi average moving average least squares forecast' },
+      { type: 'Blog', cat: 'Probability Theory', title: 'Relative Frequency Function vs. Probability Function (PMF, PDF, and CDF)', desc: 'Bridging empirical sample data and theoretical population models — PMF, PDF, CDF, and the Law of Large Numbers.', url: 'blog-relative-frequency-probability.html', keywords: 'pmf pdf cdf probability relative frequency distribution law of large numbers' },
+      { type: 'Blog', cat: 'MS Excel Guide', title: 'Computing Probabilities Using the CDF in MS Excel', desc: 'Step-by-step formulas for Normal (NORM.DIST), Binomial (BINOM.DIST), and Poisson (POISSON.DIST) distributions.', url: 'blog-excel-cdf.html', keywords: 'excel cdf norm.dist binom.dist poisson.dist probability formula' },
+      { type: 'Blog', cat: 'Statistical Inference', title: 'Concept of Sampling Distribution & Hypothesis Testing', desc: 'Standard error, Central Limit Theorem, null vs alternative hypotheses, Type I & II errors, p-values, and worked rainfall example.', url: 'blog-sampling-hypothesis-testing.html', keywords: 'sampling distribution central limit theorem clt standard error hypothesis testing p-value' },
+      { type: 'Blog', cat: 'Predictive Modelling', title: 'Regression in Geographical Research: OLS, Dummy Variable, Logistic and Other Models', desc: 'OLS, dummy variables, logistic regression, Poisson, spatial lag/error models, and GWR.', url: 'blog-regression.html', keywords: 'regression ols dummy logistic poisson gwr spatial prediction' },
+      { type: 'Blog', cat: 'Categorical Data', title: 'Chi-Square Test in Geographical Research: Concept, Assumptions, Types and Post Hoc Tests', desc: 'Pearson, Yates, Fisher exact, likelihood-ratio, CMH, effect sizes, measures of association, and 10 post hoc tests.', url: 'blog-chi-square.html', keywords: 'chi square categorical contingency yates fisher cramer phi post hoc' },
+      { type: 'Blog', cat: 'Spatial Statistics', title: 'Correlation in Geographical Research: Bivariate, Multivariate, Part, Partial, Auto and Spatial Autocorrelation', desc: "Bivariate, multivariate, part, partial, serial autocorrelation, Moran's I, Geary's C, and LISA.", url: 'blog-correlation.html', keywords: 'correlation partial part autocorrelation spatial moran geary lisa' },
+      { type: 'Blog', cat: 'Statistical Methods', title: 'ANOVA in Geographical Research: Concept, Assumptions, Types and Applications', desc: 'F-ratio, spatial autocorrelation, one-way, two-way, MANOVA, ANCOVA, post-hoc tests, and worked illustration.', url: 'blog-anova.html', keywords: 'anova variance f-ratio manova ancova tukey kruskal wallis' },
+      { type: 'Blog', cat: 'Hypothesis Testing', title: 'Application of t-Test: One-Sample, Two Independent & Related Samples', desc: 'Applications, examples, assumptions, and use cases for one-sample, unpaired, and paired t-tests.', url: 'blog-ttest.html', keywords: 't-test paired independent one sample means' },
+      // Courses (2)
+      { type: 'Course', cat: 'UGC NET Paper I', title: 'NTA UGC NET Paper I: Teaching & Research Aptitude', desc: 'All 10 units with focus on Data Interpretation, Mathematical Reasoning, Research Methodology, Logical Reasoning, and ICT.', url: 'courses.html', keywords: 'ugc net jrf paper 1 general code 00 teaching research di math ict' },
+      { type: 'Course', cat: 'UGC NET Paper II', title: 'NTA UGC NET Paper II: Comprehensive Geography', desc: 'All 10 units from Geomorphology and Climatology to Cartography, GIS, Remote Sensing, and Statistical Geography.', url: 'courses.html', keywords: 'ugc net jrf paper 2 geography code 80 geomorphology climatology gis pyq' },
+      // Workshops (4)
+      { type: 'Workshop', cat: 'GIS & Remote Sensing', title: 'Flood Hazard Assessment & Open-Source QGIS', desc: 'Sentinel-1 SAR imagery and QGIS spatial mapping for flood inundation, vulnerability modeling, and risk zoning.', url: 'workshop.html', keywords: 'qgis sar sentinel flood hazard snap google earth engine workshop' },
+      { type: 'Workshop', cat: 'GIS & Remote Sensing', title: 'ArcGIS Cartography, Forest Cover & LULC Dynamics', desc: 'Multi-temporal satellite image classification (1994–2026), NDVI change detection, and cartographic layout.', url: 'workshop.html', keywords: 'arcgis cartography forest cover lulc ndvi classification workshop' },
+      { type: 'Workshop', cat: 'Statistical & Data Skills', title: 'SPSS & Quantitative Methods for Researchers', desc: 'Hypothesis testing, PCA, correlation, regression modeling, non-parametric tests, and publication-grade reporting.', url: 'workshop.html', keywords: 'spss statistics pca regression correlation quantitative workshop' },
+      { type: 'Workshop', cat: 'Statistical & Data Skills', title: 'Advanced Excel for Spatial & Statistical Analysis', desc: 'Pivot tables, automated formulas, demographic & climatic charts, Lorenz curves, and quantitative representation.', url: 'workshop.html', keywords: 'excel data analysis pivot charts toolpak workshop' },
+      // Resources (1)
+      { type: 'Resource', cat: 'Free Mock Test', title: 'NTA NET Paper 1 Mock Test (Unit I: Teaching Aptitude)', desc: 'Free Google Forms MCQ practice quiz with instant score and feedback designed around the latest NTA exam pattern.', url: 'resources.html', keywords: 'mock test quiz free practice teaching aptitude unit 1 paper 1' },
+    ];
+
+    const searchBtn = document.createElement('button');
+    searchBtn.type = 'button';
+    searchBtn.className = 'search-toggle';
+    searchBtn.setAttribute('aria-label', 'Search blogs, courses, workshops and resources');
+    searchBtn.title = 'Search (Ctrl+K)';
+    searchBtn.innerHTML = `
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    `;
+
+    const actionsWrap = navInner.querySelector('.nav-actions');
+    if (actionsWrap) {
+      actionsWrap.insertBefore(searchBtn, actionsWrap.firstChild);
+    } else {
+      navInner.appendChild(searchBtn);
+    }
+
+    const modal = document.createElement('div');
+    modal.className = 'search-modal';
+    modal.id = 'geostat-search-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Search GeoStat Institute of Skills');
+    modal.innerHTML = `
+      <div class="search-dialog">
+        <div class="search-input-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="search-input" placeholder="Search blogs, courses, workshops & resources..." autocomplete="off" aria-label="Search query">
+          <button type="button" class="search-close" aria-label="Close search">ESC</button>
+        </div>
+        <div class="search-filters" role="group" aria-label="Filter search results">
+          <button type="button" class="search-chip active" data-search-type="All">All</button>
+          <button type="button" class="search-chip" data-search-type="Blog">Blogs</button>
+          <button type="button" class="search-chip" data-search-type="Course">Courses</button>
+          <button type="button" class="search-chip" data-search-type="Workshop">Workshops</button>
+          <button type="button" class="search-chip" data-search-type="Resource">Resources</button>
+        </div>
+        <div class="search-results"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const searchInput = modal.querySelector('.search-input');
+    const closeBtn = modal.querySelector('.search-close');
+    const chips = modal.querySelectorAll('.search-chip');
+    const resultsEl = modal.querySelector('.search-results');
+    let activeType = 'All';
+
+    const renderResults = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const matches = SEARCH_INDEX.filter((item) => {
+        if (activeType !== 'All' && item.type !== activeType) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.cat} ${item.desc} ${item.keywords} ${item.type}`.toLowerCase();
+        return q.split(/\s+/).every((term) => hay.includes(term));
+      });
+
+      resultsEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'search-empty';
+        empty.textContent = `No matches found for "${searchInput.value.trim()}". Try keywords like GIS, Excel, ANOVA, or UGC NET.`;
+        resultsEl.appendChild(empty);
+        return;
+      }
+
+      matches.forEach((item) => {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.className = 'search-result-item';
+        a.innerHTML = `
+          <div class="search-result-meta">
+            <span class="search-type-tag">${item.type}</span>
+            <span class="search-cat-tag">${item.cat}</span>
+          </div>
+          <strong>${item.title}</strong>
+          <p>${item.desc}</p>
+        `;
+        resultsEl.appendChild(a);
+      });
+    };
+
+    const openSearch = () => {
+      modal.classList.add('open');
+      renderResults();
+      setTimeout(() => searchInput.focus(), 30);
+    };
+
+    const closeSearch = () => {
+      modal.classList.remove('open');
+    };
+
+    searchBtn.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', closeSearch);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSearch();
+    });
+    searchInput.addEventListener('input', renderResults);
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeType = chip.getAttribute('data-search-type');
+        renderResults();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeSearch();
+      }
+    });
+  }
   // 1. Mobile Navigation Toggle
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
