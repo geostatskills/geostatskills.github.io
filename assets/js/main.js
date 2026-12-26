@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     counterWrap.setAttribute('aria-label', 'Total website visitors');
 
     const img = document.createElement('img');
-    img.src = 'https://hits.sh/geostatskills.github.io.svg?style=flat-square&label=Total%20Visitors&color=8E1B22&labelColor=2A0C0E';
+    img.src = 'https://hits.sh/geostatskills.github.io.svg?style=flat-square&label=Total%20Visitors&color=8A1CA6&labelColor=08286B';
     img.alt = 'Total Visitors Counter';
     img.loading = 'lazy';
     img.addEventListener('error', () => {
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       byline.className = 'article-byline';
       byline.setAttribute('aria-label', 'Article contributor, publication date, and total views');
 
-      const viewsUrl = `https://hits.sh/geostatskills.github.io/${encodeURIComponent(rawFile)}.svg?style=flat-square&label=Views&color=8E1B22&labelColor=3E1215`;
+      const viewsUrl = `https://hits.sh/geostatskills.github.io/${encodeURIComponent(rawFile)}.svg?style=flat-square&label=Views&color=8A1CA6&labelColor=003B9E`;
 
       byline.innerHTML = `
         <span class="byline-item">
