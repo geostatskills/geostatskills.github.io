@@ -91,10 +91,80 @@ document.addEventListener('DOMContentLoaded', () => {
     footerInner.appendChild(counterWrap);
   }
 
-  // 6. Like, Dislike & Comment Section on every blog article page
+  // 6. Blog Metadata (Contributor, Date, Views), Reactions, Share, Comments & Related Blogs
   const articleCard = document.querySelector('article.article-card');
   if (articleCard && !articleCard.querySelector('.blog-feedback')) {
-    const pageSlug = (window.location.pathname.split('/').pop() || 'blog').replace(/[^a-z0-9_-]/gi, '_');
+    const rawFile = window.location.pathname.split('/').pop() || 'index.html';
+    const pageSlug = rawFile.replace(/[^a-z0-9_.-]/gi, '_');
+
+    // Catalog of all published blogs (used for publication dates & related blogs)
+    const BLOG_CATALOG = [
+      { file: 'blog-digital-thematic-mapping.html', title: 'Digital Thematic Mapping', cat: 'GIS & Remote Sensing', date: '23 Dec 2026', tags: ['gis', 'mapping', 'stats'] },
+      { file: 'blog-scatter-diagrams.html', title: 'Scatter Diagrams in Geographical Research', cat: 'Data Visualisation', date: '23 Dec 2026', tags: ['correlation', 'visual', 'stats'] },
+      { file: 'blog-pearson-spearman.html', title: "Measuring the Relationship: Pearson's & Spearman's Correlation", cat: 'Correlation Methods', date: '23 Dec 2026', tags: ['correlation', 'stats', 'parametric'] },
+      { file: 'blog-time-series-analysis.html', title: 'Time Series Analysis: Semi-Average, Moving Average & Least Squares', cat: 'Trend Analysis', date: '23 Dec 2026', tags: ['trend', 'regression', 'stats'] },
+      { file: 'blog-relative-frequency-probability.html', title: 'Relative Frequency Function vs. Probability Function (PMF, PDF & CDF)', cat: 'Probability Theory', date: '21 Dec 2026', tags: ['probability', 'excel', 'inference'] },
+      { file: 'blog-excel-cdf.html', title: 'Computing Probabilities Using the CDF in MS Excel', cat: 'MS Excel Guide', date: '21 Dec 2026', tags: ['probability', 'excel', 'tools'] },
+      { file: 'blog-sampling-hypothesis-testing.html', title: 'Concept of Sampling Distribution & Hypothesis Testing', cat: 'Statistical Inference', date: '21 Dec 2026', tags: ['inference', 'parametric', 'stats'] },
+      { file: 'blog-regression.html', title: 'Regression in Geographical Research: OLS, Dummy Variable, Logistic & Other Models', cat: 'Predictive Modelling', date: '20 Dec 2026', tags: ['regression', 'correlation', 'stats'] },
+      { file: 'blog-chi-square.html', title: 'Chi-Square Test in Geographical Research: Concept, Assumptions, Types & Post Hoc Tests', cat: 'Categorical Data', date: '20 Dec 2026', tags: ['inference', 'categorical', 'stats'] },
+      { file: 'blog-correlation.html', title: 'Correlation in Geographical Research: Bivariate, Multivariate, Part, Partial & Spatial', cat: 'Spatial Statistics', date: '20 Dec 2026', tags: ['correlation', 'spatial', 'stats'] },
+      { file: 'blog-anova.html', title: 'ANOVA in Geographical Research: Concept, Assumptions, Types & Applications', cat: 'Statistical Methods', date: '20 Dec 2026', tags: ['parametric', 'inference', 'stats'] },
+      { file: 'blog-ttest.html', title: 'Application of t-Test: One-Sample, Two Independent & Related Samples', cat: 'Hypothesis Testing', date: '20 Dec 2026', tags: ['parametric', 'inference', 'stats'] },
+    ];
+
+    const currentEntry = BLOG_CATALOG.find((b) => b.file === rawFile);
+    const metaPubDate = document.querySelector('meta[name="publish-date"]')?.getAttribute('content');
+    const pubDate = currentEntry
+      ? currentEntry.date
+      : (metaPubDate || new Date(document.lastModified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
+
+    // 6a. Inject Contributor, Publication Date & Total Views badge just below hero heading
+    const pageHeroContainer = document.querySelector('.page-hero .container');
+    if (pageHeroContainer && !pageHeroContainer.querySelector('.article-byline')) {
+      const byline = document.createElement('div');
+      byline.className = 'article-byline';
+      byline.setAttribute('aria-label', 'Article contributor, publication date, and total views');
+
+      const viewsUrl = `https://hits.sh/geostatskills.github.io/${encodeURIComponent(rawFile)}.svg?style=flat-square&label=Views&color=8E1B22&labelColor=3E1215`;
+
+      byline.innerHTML = `
+        <span class="byline-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Contributor: <strong>Dr. Biswajit Paul</strong>
+        </span>
+        <span class="byline-sep" aria-hidden="true">•</span>
+        <span class="byline-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Published: <strong>${pubDate}</strong>
+        </span>
+        <span class="byline-sep" aria-hidden="true">•</span>
+        <span class="byline-item byline-views">
+          <img src="${viewsUrl}" alt="Total Views" loading="lazy">
+        </span>
+      `;
+
+      const heroImg = byline.querySelector('.byline-views img');
+      heroImg.addEventListener('error', () => {
+        heroImg.closest('.byline-views').style.display = 'none';
+      });
+
+      const heroHeading = pageHeroContainer.querySelector('h1');
+      if (heroHeading && heroHeading.nextSibling) {
+        pageHeroContainer.insertBefore(byline, heroHeading.nextSibling);
+      } else {
+        pageHeroContainer.appendChild(byline);
+      }
+    }
+
     const storageKeyReactions = `geostat_reactions_${pageSlug}`;
     const storageKeyComments = `geostat_comments_${pageSlug}`;
 
@@ -306,8 +376,91 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     renderComments();
+
+    // 6b. Share bar (WhatsApp, X, Facebook, Copy Link)
+    const shareBar = document.createElement('div');
+    shareBar.className = 'share-bar';
+    const shareUrl = window.location.href;
+    const shareTitle = document.querySelector('.page-hero h1')?.textContent.trim() || document.title;
+    const encodedUrl = encodeURIComponent(shareUrl);
+    const encodedText = encodeURIComponent(`${shareTitle} — GeoStat Institute of Skills`);
+
+    shareBar.innerHTML = `
+      <p class="share-label">Share this article</p>
+      <div class="share-actions">
+        <a href="https://wa.me/?text=${encodedText}%20${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn whatsapp" aria-label="Share on WhatsApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.65 15l-1.35 4.94 5.07-1.33A10 10 0 1 0 12 2z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn x-share" aria-label="Share on X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn facebook" aria-label="Share on Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
+          Facebook
+        </a>
+        <button type="button" class="share-btn" data-copy-link aria-label="Copy article link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Copy Link</span>
+        </button>
+      </div>
+    `;
+
+    const copyBtn = shareBar.querySelector('[data-copy-link]');
+    const copyLabel = copyBtn.querySelector('span');
+    copyBtn.addEventListener('click', () => {
+      const done = () => {
+        copyBtn.classList.add('copied');
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyLabel.textContent = 'Copy Link';
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(done).catch(() => {
+          window.prompt('Copy this article link:', shareUrl);
+        });
+      } else {
+        window.prompt('Copy this article link:', shareUrl);
+      }
+    });
+
+    // 6c. Related Blogs (5 articles, shown after comments)
+    const relatedSection = document.createElement('section');
+    relatedSection.className = 'related-blogs';
+    relatedSection.setAttribute('aria-label', 'Related blog articles');
+
+    const currentTags = currentEntry ? currentEntry.tags : [];
+    const relatedList = BLOG_CATALOG
+      .filter((b) => b.file !== rawFile)
+      .map((b) => ({
+        ...b,
+        score: b.tags.reduce((sum, t) => sum + (currentTags.includes(t) ? 1 : 0), 0),
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+
+    const cardsHtml = relatedList.map((b) => `
+      <a href="${b.file}" class="related-card">
+        <span class="related-cat">${b.cat}</span>
+        <strong>${b.title}</strong>
+        <span class="related-date">${b.date} · Read →</span>
+      </a>
+    `).join('');
+
+    relatedSection.innerHTML = `
+      <h2>Related Blogs</h2>
+      <p class="related-subtitle">Continue exploring our geography, GIS, and statistical research guides.</p>
+      <div class="related-grid">${cardsHtml}</div>
+    `;
+
     feedback.appendChild(reactionsBar);
+    feedback.appendChild(shareBar);
     feedback.appendChild(commentsWrap);
+    feedback.appendChild(relatedSection);
     articleCard.appendChild(feedback);
   }
 });
