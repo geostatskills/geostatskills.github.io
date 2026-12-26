@@ -602,6 +602,79 @@ main {
   margin: 0;
 }
 
+/* ==================== Featured Course Banner (Home) ==================== */
+.promo-banner-section {
+  padding: 0 0 clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.promo-banner-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.promo-banner-link {
+  display: block;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.promo-banner-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.promo-banner-link:hover img {
+  transform: scale(1.012);
+}
+
+.promo-banner-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.3rem 1.75rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.promo-tagline {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--maroon);
+  max-width: 520px;
+  line-height: 1.38;
+}
+
+.promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .promo-banner-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.15rem 1.2rem;
+  }
+
+  .promo-actions {
+    justify-content: center;
+  }
+}
+
 .nav-toggle {
   display: none;
   background: var(--card);
