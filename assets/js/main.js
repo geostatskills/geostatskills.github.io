@@ -1,6 +1,73 @@
 // GeoStat Institute of Skills - Shared interactions
 
+// Apply saved theme immediately to minimize flash
+(function () {
+  try {
+    if (localStorage.getItem('geostat_theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Dark Mode Toggle (icon-only Sun/Moon button beside "Admissions Open")
+  const navInner = document.querySelector('.nav-inner');
+  const navCta = document.querySelector('.nav-cta');
+  if (navInner && !document.querySelector('.theme-toggle')) {
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'theme-toggle';
+
+    const updateToggleLabel = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+      toggleBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+
+    toggleBtn.innerHTML = `
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    `;
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('geostat_theme', 'light'); } catch {}
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('geostat_theme', 'dark'); } catch {}
+      }
+      updateToggleLabel();
+    });
+
+    updateToggleLabel();
+
+    if (navCta && navCta.parentNode === navInner) {
+      const actions = document.createElement('div');
+      actions.className = 'nav-actions';
+      navInner.insertBefore(actions, navCta);
+      actions.appendChild(toggleBtn);
+      actions.appendChild(navCta);
+    } else {
+      navInner.appendChild(toggleBtn);
+    }
+  }
   // 1. Mobile Navigation Toggle
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
