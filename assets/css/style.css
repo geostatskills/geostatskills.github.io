@@ -1844,6 +1844,201 @@ h1 em, h2 em, h3 em {
   background: rgba(142, 27, 34, 0.08);
 }
 
+/* ==================== Article Byline (Contributor, Date, Views) ==================== */
+.article-byline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.2rem;
+  margin-top: 1.35rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.byline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-weight: 600;
+}
+
+.byline-item strong {
+  color: var(--maroon);
+  font-weight: 800;
+}
+
+.byline-item svg {
+  color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.byline-views img {
+  display: block;
+  height: 20px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.byline-sep {
+  color: var(--line-strong);
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .byline-sep {
+    display: none;
+  }
+  .article-byline {
+    border-radius: var(--r-md);
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* ==================== Share Bar ==================== */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+
+.share-label {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin: 0;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--maroon);
+  font-family: var(--f-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--crimson);
+  color: var(--crimson);
+  box-shadow: var(--shadow-sm);
+}
+
+.share-btn.whatsapp:hover {
+  background: #1DA851;
+  border-color: #1DA851;
+  color: #ffffff;
+}
+
+.share-btn.x-share:hover {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.share-btn.facebook:hover {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #ffffff;
+}
+
+.share-btn.copied {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+/* ==================== Related Blogs ==================== */
+.related-blogs {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.related-blogs h2 {
+  font-size: 1.45rem;
+  margin: 0 0 0.35rem;
+}
+
+.related-subtitle {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.25rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.related-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--crimson);
+  box-shadow: var(--shadow-sm);
+}
+
+.related-cat {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.related-card strong {
+  font-family: var(--f-display);
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--maroon);
+}
+
+.related-card span.related-date {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
 /* ==================== Responsive ==================== */
 @media (max-width: 980px) {
   .pillars-list,
