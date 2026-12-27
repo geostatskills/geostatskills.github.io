@@ -291,7 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Public Total Visitors Badge (Footer across all pages)
+  // 5. Public Total Visitors Badge & Student Portal link (Footer across all pages)
+  const footerLinks = document.querySelector('.footer-links');
+  if (footerLinks && !footerLinks.querySelector('a[href="portal.html"]')) {
+    const portalLink = document.createElement('a');
+    portalLink.href = 'portal.html';
+    portalLink.textContent = 'Student Portal';
+    footerLinks.appendChild(portalLink);
+  }
+
   const footerInner = document.querySelector('.footer-inner');
   if (footerInner && !footerInner.querySelector('.visitor-counter')) {
     const counterWrap = document.createElement('div');
