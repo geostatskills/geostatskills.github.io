@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'geostat.skills@gmail.com';
+    }
+
+    function isEnrolled(batchId) {
+      return isSignedIn() &&
+        request.auth.token.email in get(/databases/$(database)/documents/batches/$(batchId)).data.allowedEmails;
+    }
+
+    match /batches/{batchId} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.token.email in resource.data.allowedEmails);
+      allow write: if isAdmin();
+
+      match /materials/{materialId} {
+        allow read: if isAdmin() || isEnrolled(batchId);
+        allow write: if isAdmin();
+      }
+
+      match /announcements/{announcementId} {
+        allow read: if isAdmin() || isEnrolled(batchId);
+        allow write: if isAdmin();
+      }
+    }
+  }
+}
