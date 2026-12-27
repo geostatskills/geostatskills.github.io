@@ -12,6 +12,22 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0a. Ensure "Student Portal" tab appears at the beginning of the navbar on all pages
+  const primaryNav = document.getElementById('primary-nav');
+  if (primaryNav && !primaryNav.querySelector('a[href="portal.html"]')) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = 'portal.html';
+    a.textContent = 'Student Portal';
+    const currentFile = window.location.pathname.split('/').pop() || '';
+    if (currentFile === 'portal.html') {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    }
+    li.appendChild(a);
+    primaryNav.insertBefore(li, primaryNav.firstChild);
+  }
+
   // 0. Dark Mode Toggle (icon-only Sun/Moon button beside "Admissions Open")
   const navInner = document.querySelector('.nav-inner');
   const navCta = document.querySelector('.nav-cta');

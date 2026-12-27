@@ -74,6 +74,66 @@ const escapeHtml = (str) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+const ROMAN_MAP = {
+  I: 1, II: 2, III: 3, IV: 4, V: 5,
+  VI: 6, VII: 7, VIII: 8, IX: 9, X: 10,
+  XI: 11, XII: 12,
+};
+
+const DEFAULT_UNITS_PAPER_2 = [
+  'Important Books',
+  'Unit I: Geomorphology',
+  'Unit II: Climatology',
+  'Unit III: Oceanography',
+  'Unit IV: Geography of Environment',
+  'Unit V: Population and Settlement Geography',
+  'Unit VI: Geography of Economic Activities and Regional Development',
+  'Unit VII: Cultural, Social and Political Geography',
+  'Unit VIII: Geographic Thought',
+  'Unit IX: Geographical Techniques',
+  'Unit X: Geography of India',
+  'PYQs & Full-Length Mock Tests',
+];
+
+const DEFAULT_UNITS_PAPER_1 = [
+  'Important Books',
+  'Unit I: Teaching Aptitude',
+  'Unit II: Research Aptitude',
+  'Unit III: Comprehension',
+  'Unit IV: Communication',
+  'Unit V: Mathematical Reasoning and Aptitude',
+  'Unit VI: Logical Reasoning',
+  'Unit VII: Data Interpretation',
+  'Unit VIII: Information and Communication Technology (ICT)',
+  'Unit IX: People, Development and Environment',
+  'Unit X: Higher Education System',
+  'PYQs & Full-Length Mock Tests',
+];
+
+const getExpectedUnits = (batch) => {
+  if (Array.isArray(batch?.units) && batch.units.length > 0) return batch.units;
+  const hay = `${batch?.title || ''} ${batch?.category || ''}`.toLowerCase();
+  if (hay.includes('paper 2') || hay.includes('paper ii') || hay.includes('geography')) {
+    if (hay.includes('ugc net') || hay.includes('net')) return DEFAULT_UNITS_PAPER_2;
+  }
+  if (hay.includes('paper 1') || hay.includes('paper i')) {
+    if (hay.includes('ugc net') || hay.includes('net')) return DEFAULT_UNITS_PAPER_1;
+  }
+  return [];
+};
+
+const getUnitSortKey = (unitName) => {
+  const lower = (unitName || '').toLowerCase();
+  if (lower.includes('important book') || lower.includes('syllabus') || lower.includes('reference book')) return 0;
+  const romanMatch = unitName.match(/\bunit\s+(XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\b/i);
+  if (romanMatch) return 10 + (ROMAN_MAP[romanMatch[1].toUpperCase()] || 50);
+  const numMatch = unitName.match(/\bunit\s+(\d+)\b/i);
+  if (numMatch) return 10 + parseInt(numMatch[1], 10);
+  if (lower.includes('pyq') || lower.includes('mock') || lower.includes('test')) return 900;
+  if (lower.includes('other') || lower.includes('general')) return 950;
+  return 500;
+};
+
 const formatDate = (ts) => {
   if (!ts) return 'Just now';
   const d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -241,27 +301,69 @@ if (!isConfigured) {
             .join('')
         : `<p class="portal-muted">No announcements posted yet.</p>`;
 
-      const matHtml = materials.length
-        ? materials
-            .map(
-              (m) => `
-              <div class="portal-item">
-                <div class="portal-item-top">
-                  <div>
-                    <span class="pill">${escapeHtml(m.type || 'Material')}</span>
-                    ${m.unit ? `<span class="portal-unit">${escapeHtml(m.unit)}</span>` : ''}
-                    <h4>${escapeHtml(m.title)}</h4>
+      const grouped = new Map();
+      getExpectedUnits(batch).forEach((u) => {
+        if (!grouped.has(u)) grouped.set(u, []);
+      });
+      materials.forEach((m) => {
+        const key = (m.unit || '').trim() || 'General Materials';
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(m);
+      });
+
+      const sortedUnits = Array.from(grouped.keys()).sort((a, b) => {
+        const ka = getUnitSortKey(a);
+        const kb = getUnitSortKey(b);
+        if (ka !== kb) return ka - kb;
+        return a.localeCompare(b);
+      });
+
+      const renderMaterialCard = (m) => `
+        <div class="portal-item">
+          <div class="portal-item-top">
+            <div>
+              <span class="pill">${escapeHtml(m.type || 'Material')}</span>
+              <h4>${escapeHtml(m.title)}</h4>
+            </div>
+            <span class="portal-date">${formatDate(m.createdAt)}</span>
+          </div>
+          ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
+          <div class="portal-item-actions">
+            <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
+            ${isAdmin ? `<button type="button" class="comment-delete" data-del-mat="${escapeHtml(m.id)}">Delete</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      const matHtml = sortedUnits.length
+        ? sortedUnits
+            .map((unitName) => {
+              const items = grouped.get(unitName) || [];
+              items.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+              const adminAddBtn = isAdmin
+                ? `<button type="button" class="btn btn-secondary btn-sm unit-upload-btn" data-upload-unit="${escapeHtml(unitName)}">+ Upload Material</button>`
+                : '';
+
+              const bodyHtml = items.length
+                ? items.map(renderMaterialCard).join('')
+                : `<div class="unit-empty-box">
+                    <span>No materials uploaded for this unit yet.${isAdmin ? ' Click "+ Upload Material" to add notes, videos, or tests.' : ' Check back soon!'}</span>
+                    ${adminAddBtn}
+                  </div>`;
+
+              return `
+                <section class="unit-group">
+                  <div class="unit-group-header">
+                    <h4 class="unit-group-title">
+                      ${escapeHtml(unitName)}
+                      <span class="unit-count-pill">${items.length}</span>
+                    </h4>
+                    ${items.length && isAdmin ? adminAddBtn : ''}
                   </div>
-                  <span class="portal-date">${formatDate(m.createdAt)}</span>
-                </div>
-                ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
-                <div class="portal-item-actions">
-                  <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
-                  ${isAdmin ? `<button type="button" class="comment-delete" data-del-mat="${escapeHtml(m.id)}">Delete</button>` : ''}
-                </div>
-              </div>
-            `
-            )
+                  <div class="unit-group-body">${bodyHtml}</div>
+                </section>
+              `;
+            })
             .join('')
         : `<p class="portal-muted">No study materials added yet.</p>`;
 
@@ -342,6 +444,22 @@ if (!isConfigured) {
             await deleteDoc(doc(db, 'batches', batchId, 'materials', btn.dataset.delMat));
             setToast('Material removed.');
             await loadBatchContent(batchId);
+          });
+        });
+
+        area.querySelectorAll('[data-upload-unit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const unitName = btn.getAttribute('data-upload-unit');
+            const batchSel = el('admin-mat-batch');
+            const unitInput = el('admin-mat-unit');
+            const titleInput = el('admin-mat-title');
+            const matForm = el('admin-mat-form');
+            if (batchSel) batchSel.value = batchId;
+            if (unitInput) unitInput.value = unitName;
+            if (matForm) {
+              matForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            setTimeout(() => titleInput?.focus(), 250);
           });
         });
 
