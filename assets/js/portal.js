@@ -32,12 +32,13 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const FIREBASE_CONFIG = {
-  apiKey: 'REPLACE_WITH_API_KEY',
-  authDomain: 'REPLACE_WITH_PROJECT_ID.firebaseapp.com',
-  projectId: 'REPLACE_WITH_PROJECT_ID',
-  storageBucket: 'REPLACE_WITH_PROJECT_ID.appspot.com',
-  messagingSenderId: 'REPLACE_WITH_SENDER_ID',
-  appId: 'REPLACE_WITH_APP_ID',
+  apiKey: 'AIzaSyD38G6wKD2KLSGnJa_0eOuXMiknmbyHgxQ',
+  authDomain: 'geostat-26.firebaseapp.com',
+  projectId: 'geostat-26',
+  storageBucket: 'geostat-26.firebasestorage.app',
+  messagingSenderId: '332480127505',
+  appId: '1:332480127505:web:c48718b158593321b007b0',
+  measurementId: 'G-65RNMXD1R7',
 };
 
 const ADMIN_EMAILS = ['geostat.skills@gmail.com'];
