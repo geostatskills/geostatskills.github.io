@@ -2514,6 +2514,435 @@ h1 em, h2 em, h3 em {
   padding-top: 0.35rem;
 }
 
+/* ==================== Student Portal & Admin Panel ==================== */
+.portal-card,
+.portal-main-card,
+.portal-sidebar,
+.admin-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-center-card {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.25rem 2rem;
+}
+
+.portal-center-card h2 {
+  font-size: 1.85rem;
+  margin: 0.85rem 0 0.65rem;
+}
+
+.portal-center-card p {
+  color: var(--ink-soft);
+  margin: 0 auto 1.35rem;
+  max-width: 520px;
+}
+
+.portal-setup-steps {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 1.15rem 1.35rem 1.15rem 2.2rem;
+  margin: 1rem 0 1.4rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.portal-setup-steps li {
+  margin-bottom: 0.55rem;
+}
+
+.portal-setup-steps a {
+  color: var(--crimson);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.google-btn {
+  gap: 0.65rem;
+  padding: 0.85rem 1.75rem;
+}
+
+.portal-note {
+  margin-top: 1.15rem !important;
+  font-size: 0.88rem;
+}
+
+.portal-note a {
+  color: var(--crimson);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.portal-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.portal-user {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.portal-user img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line-strong);
+}
+
+.portal-user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.portal-user-name-row strong {
+  color: var(--maroon);
+  font-size: 1rem;
+}
+
+.portal-muted {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.portal-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.portal-sidebar h3 {
+  font-size: 1.12rem;
+  margin: 0 0 0.85rem;
+}
+
+.batch-nav-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.batch-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--maroon);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.batch-nav-btn:hover {
+  border-color: var(--crimson);
+}
+
+.batch-nav-btn.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #ffffff;
+}
+
+.batch-nav-cat {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.batch-nav-btn.active .batch-nav-cat,
+.batch-nav-btn.active small {
+  color: var(--ochre-soft);
+}
+
+.batch-nav-btn strong {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.batch-nav-btn small {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.batch-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.batch-detail-header h2 {
+  font-size: 1.65rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.batch-detail-header p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.batch-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.portal-section {
+  margin-bottom: 1.75rem;
+}
+
+.portal-section:last-child {
+  margin-bottom: 0;
+}
+
+.portal-section h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.85rem;
+}
+
+.portal-items-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.portal-item {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.portal-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.portal-item h4 {
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  color: var(--maroon);
+  margin: 0.45rem 0 0.3rem;
+}
+
+.portal-item p {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.portal-unit {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-left: 0.4rem;
+}
+
+.portal-date {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.portal-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.student-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.student-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.student-chip button {
+  background: transparent;
+  border: none;
+  color: var(--crimson);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.15rem;
+}
+
+.portal-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.portal-empty h3 {
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.portal-empty p {
+  color: var(--ink-soft);
+  margin: 0 auto 1rem;
+  max-width: 480px;
+}
+
+/* Admin panel */
+.admin-panel {
+  margin-top: 2rem;
+}
+
+.admin-header h2 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0 0.35rem;
+}
+
+.admin-header p {
+  margin: 0 0 1.35rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.portal-form {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.25rem;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.portal-form h3 {
+  font-size: 1.08rem;
+  margin: 0 0 0.25rem;
+}
+
+.portal-form label {
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.portal-form input,
+.portal-form select,
+.portal-form textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.portal-form input:focus,
+.portal-form select:focus,
+.portal-form textarea:focus {
+  outline: none;
+  border-color: var(--crimson);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.portal-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3000;
+  padding: 0.78rem 1.2rem;
+  border-radius: 12px;
+  background: var(--maroon);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.22s ease;
+}
+
+.portal-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portal-toast.is-error {
+  background: #B91C1C;
+}
+
+@media (max-width: 900px) {
+  .portal-layout,
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== Exam Scope Overview (Courses Hero) ==================== */
 .exam-scope-grid {
   display: grid;
