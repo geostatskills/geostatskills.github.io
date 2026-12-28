@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETCCDI Climate Extreme Indices: Complete Guide &amp; Interpretation | GeoStat Institute of Skills</title>
+  <meta name="description" content="A comprehensive guide to all 27 core ETCCDI (Expert Team on Climate Change Detection and Indices) temperature and precipitation extreme indices with formulas, units, and geographical interpretation.">
+  <meta name="publish-date" content="28 Dec 2026">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1><em>ETCCDI</em> Climate Indices: Complete Guide &amp; Interpretation</h1>
+        <p>Understanding all 27 core temperature and precipitation extreme indices recommended by the WMO Expert Team on Climate Change Detection and Indices.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Changes in average temperature or annual rainfall tell only half the story of climate change. The greatest impacts on agriculture, hydrology, ecosystems, and human health come from <strong>climate extremes</strong>—heatwaves, cold snaps, cloudbursts, and prolonged droughts. To measure those extremes consistently across the globe, the <strong>Expert Team on Climate Change Detection and Indices (ETCCDI)</strong> defined a standardized suite of <strong>27 core indices</strong> (16 for temperature and 11 for precipitation).
+          </p>
+
+          <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
+            <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
+            <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#background" style="color:var(--crimson);text-decoration:underline;">Concept &amp; Background of ETCCDI Indices</a></li>
+              <li><a href="#categories" style="color:var(--crimson);text-decoration:underline;">Visual Overview: Four Families of ETCCDI Indices</a></li>
+              <li><a href="#temp-indices" style="color:var(--crimson);text-decoration:underline;">All 16 Temperature Indices (Definition, Unit &amp; Interpretation)</a></li>
+              <li><a href="#precip-indices" style="color:var(--crimson);text-decoration:underline;">All 11 Precipitation Indices (Definition, Unit &amp; Interpretation)</a></li>
+              <li><a href="#qc-trends" style="color:var(--crimson);text-decoration:underline;">Data Requirements, Quality Control &amp; Trend Analysis</a></li>
+              <li><a href="#applications" style="color:var(--crimson);text-decoration:underline;">Applications in Geography &amp; Free GeoStat Tools</a></li>
+            </ol>
+          </div>
+
+          <!-- ==================== SECTION 1 ==================== -->
+          <section class="article-section" id="background">
+            <h2>1. Concept &amp; Background of <em>ETCCDI</em></h2>
+            <p>The <strong>Expert Team on Climate Change Detection and Indices (ETCCDI)</strong> was jointly established by the World Meteorological Organization’s Commission for Climatology (CCl), the World Climate Research Programme (WCRP) CLIVAR project, and JCOMM. Its mission was to create a common, statistically robust set of indices derived solely from <strong>daily maximum temperature (TX)</strong>, <strong>daily minimum temperature (TN)</strong>, and <strong>daily precipitation (PR)</strong>.</p>
+            <ul>
+              <li><strong>Why standardized indices?</strong> Before ETCCDI, different countries defined “heatwave,” “heavy rainfall,” or “dry spell” differently—making regional and global comparisons nearly impossible.</li>
+              <li><strong>Moderate extremes focus:</strong> Rather than rare 1-in-100-year events (too few observations to measure reliable trends), ETCCDI focuses on extremes that occur several times a year or decade so trends are statistically detectable.</li>
+              <li><strong>Reference base period:</strong> Percentile-based indices (such as TX90p or R95pTOT) are typically calculated relative to a 30-year baseline (historically <strong>1961–1990</strong>, though <strong>1981–2010</strong> or <strong>1991–2020</strong> are also widely used in regional studies).</li>
+              <li><strong>Bootstrap procedure:</strong> To prevent artificial jumps inside the base period when computing percentile exceedances, ETCCDI applies the Zhang et al. (2005) bootstrapping method.</li>
+            </ul>
+          </section>
+
+          <!-- ==================== SECTION 2 ==================== -->
+          <section class="article-section" id="categories">
+            <h2>2. Four Families of <em>ETCCDI Indices</em></h2>
+            <p>The 27 core indices fall into four complementary analytical families:</p>
+            <div style="margin:1.25rem 0 0.5rem;padding:1.25rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);">
+              <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="Four families of ETCCDI indices: Absolute Extremes, Fixed Thresholds, Percentile-Based, and Duration & Intensity">
+                <rect x="8" y="14" width="156" height="156" rx="14" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="86" y="42" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#003B9E" text-anchor="middle">1. Absolute</text>
+                <text x="86" y="59" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A1CA6" text-anchor="middle">Peak Records</text>
+                <text x="86" y="92" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">TXx, TNx, TXn, TNn</text>
+                <text x="86" y="110" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">DTR, RX1day, RX5day</text>
+                <text x="86" y="142" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#003B9E" text-anchor="middle">Hottest/coldest day</text>
+                <text x="86" y="155" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#003B9E" text-anchor="middle">&amp; wettest 1/5-day events</text>
+
+                <rect x="178" y="14" width="156" height="156" rx="14" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="2"/>
+                <text x="256" y="42" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#8A1CA6" text-anchor="middle">2. Fixed Threshold</text>
+                <text x="256" y="59" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#003B9E" text-anchor="middle">Day Counts</text>
+                <text x="256" y="92" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">FD, SU, ID, TR</text>
+                <text x="256" y="110" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">R10mm, R20mm, Rnnmm</text>
+                <text x="256" y="142" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#8A1CA6" text-anchor="middle">Physical impacts:</text>
+                <text x="256" y="155" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#8A1CA6" text-anchor="middle">frost, heat &amp; heavy rain</text>
+
+                <rect x="348" y="14" width="156" height="156" rx="14" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="426" y="42" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#003B9E" text-anchor="middle">3. Percentile</text>
+                <text x="426" y="59" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A1CA6" text-anchor="middle">Relative Extremes</text>
+                <text x="426" y="92" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">TN10p, TX10p</text>
+                <text x="426" y="110" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">TN90p, TX90p</text>
+                <text x="426" y="128" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">R95pTOT, R99pTOT</text>
+                <text x="426" y="155" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#003B9E" text-anchor="middle">Comparable across climates</text>
+
+                <rect x="518" y="14" width="154" height="156" rx="14" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="2"/>
+                <text x="595" y="42" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#8A1CA6" text-anchor="middle">4. Duration &amp; Totals</text>
+                <text x="595" y="59" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#003B9E" text-anchor="middle">Spells &amp; Intensity</text>
+                <text x="595" y="92" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">WSDI, CSDI, GSL</text>
+                <text x="595" y="110" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">CDD, CWD</text>
+                <text x="595" y="128" font-family="Manrope, sans-serif" font-size="10.5" fill="#4A566B" text-anchor="middle">SDII, PRCPTOT</text>
+                <text x="595" y="155" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" fill="#8A1CA6" text-anchor="middle">Persistence &amp; wetness</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 3: 16 TEMPERATURE INDICES ==================== -->
+          <section class="article-section" id="temp-indices">
+            <h2>3. All 16 <em>Temperature</em> Indices &amp; Interpretation</h2>
+            <p>All temperature indices are derived from daily maximum temperature (<strong>TX</strong>) and daily minimum temperature (<strong>TN</strong>). Below is the complete reference table with exact definitions, units, and geographical/climate interpretation.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Index Name</th>
+                    <th>Definition (ETCCDI)</th>
+                    <th>Unit</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>TXx</td>
+                    <td>Max Tmax</td>
+                    <td>Monthly or annual maximum value of daily maximum temperature.</td>
+                    <td>°C</td>
+                    <td>Tracks the single hottest daytime peak. Rising TXx signals intensifying daytime heat extremes, heat-stress risk, and peak electricity/cooling demand.</td>
+                  </tr>
+                  <tr>
+                    <td>TNx</td>
+                    <td>Max Tmin</td>
+                    <td>Monthly or annual maximum value of daily minimum temperature.</td>
+                    <td>°C</td>
+                    <td>Tracks the warmest night of the period. Rising TNx means reduced nighttime relief during heatwaves and stronger urban heat island persistence.</td>
+                  </tr>
+                  <tr>
+                    <td>TXn</td>
+                    <td>Min Tmax</td>
+                    <td>Monthly or annual minimum value of daily maximum temperature.</td>
+                    <td>°C</td>
+                    <td>Measures the coldest daytime high. An upward trend indicates milder peak winter days and less severe daytime cold waves.</td>
+                  </tr>
+                  <tr>
+                    <td>TNn</td>
+                    <td>Min Tmin</td>
+                    <td>Monthly or annual minimum value of daily minimum temperature.</td>
+                    <td>°C</td>
+                    <td>Tracks the coldest night of the period. A rising TNn reflects rapid warming of winter nights and reduced extreme frost risk.</td>
+                  </tr>
+                  <tr>
+                    <td>DTR</td>
+                    <td>Diurnal Temperature Range</td>
+                    <td>Monthly or annual mean difference between daily TX and TN (TX − TN).</td>
+                    <td>°C</td>
+                    <td>Indicates day–night thermal swing. A <em>decreasing</em> DTR typically means nights (TN) are warming faster than days (TX)—a hallmark of cloud cover, irrigation, or urbanization.</td>
+                  </tr>
+                  <tr>
+                    <td>FD</td>
+                    <td>Frost Days</td>
+                    <td>Annual count of days when TN &lt; 0°C.</td>
+                    <td>days</td>
+                    <td>Measures freezing-night frequency. Fewer frost days affect mountain snowpack, apple/temperate horticulture chill hours, and pest survival.</td>
+                  </tr>
+                  <tr>
+                    <td>SU</td>
+                    <td>Summer Days</td>
+                    <td>Annual count of days when TX &gt; 25°C.</td>
+                    <td>days</td>
+                    <td>Counts warm days. Useful for monitoring lengthening warm seasons in temperate, sub-tropical, and Himalayan hill stations.</td>
+                  </tr>
+                  <tr>
+                    <td>ID</td>
+                    <td>Icing Days</td>
+                    <td>Annual count of days when TX &lt; 0°C.</td>
+                    <td>days</td>
+                    <td>Counts days remaining frozen all day. Declining ID signals glacier melt acceleration and altered winter hydrology in high-altitude/latitude basins.</td>
+                  </tr>
+                  <tr>
+                    <td>TR</td>
+                    <td>Tropical Nights</td>
+                    <td>Annual count of days when TN &gt; 20°C.</td>
+                    <td>days</td>
+                    <td>Measures warm, uncomfortable nights. Rapidly rising TR across Indian cities highlights elevated human heat-mortality risk and declining night recovery.</td>
+                  </tr>
+                  <tr>
+                    <td>GSL</td>
+                    <td>Growing Season Length</td>
+                    <td>Annual count between the first span of ≥6 days with TG &gt; 5°C and first span after 1 July (NH) of ≥6 days with TG &lt; 5°C.</td>
+                    <td>days</td>
+                    <td>Tracks thermal length of the agricultural growing window (mainly applicable to mid/high latitudes and mountain regions).</td>
+                  </tr>
+                  <tr>
+                    <td>TN10p</td>
+                    <td>Cold Nights</td>
+                    <td>Percentage of days when TN &lt; 10th percentile of the base period.</td>
+                    <td>% days</td>
+                    <td>Relative measure of cold-night frequency. A <em>negative</em> trend confirms fewer unusually cold nights compared to historical norms.</td>
+                  </tr>
+                  <tr>
+                    <td>TX10p</td>
+                    <td>Cold Days</td>
+                    <td>Percentage of days when TX &lt; 10th percentile of the base period.</td>
+                    <td>% days</td>
+                    <td>Relative measure of cold daytime highs. Declining TX10p shows cold snaps are becoming less frequent across the region.</td>
+                  </tr>
+                  <tr>
+                    <td>TN90p</td>
+                    <td>Warm Nights</td>
+                    <td>Percentage of days when TN &gt; 90th percentile of the base period.</td>
+                    <td>% days</td>
+                    <td>Strong global fingerprint of anthropogenic warming. Rising TN90p means unusually warm nights occur far more often than in the baseline period.</td>
+                  </tr>
+                  <tr>
+                    <td>TX90p</td>
+                    <td>Warm Days</td>
+                    <td>Percentage of days when TX &gt; 90th percentile of the base period.</td>
+                    <td>% days</td>
+                    <td>Relative frequency of hot days. Rising TX90p signals heightened daytime heat stress for outdoor workers, crops, and ecosystems.</td>
+                  </tr>
+                  <tr>
+                    <td>WSDI</td>
+                    <td>Warm Spell Duration Index</td>
+                    <td>Annual count of days with at least 6 consecutive days when TX &gt; 90th percentile.</td>
+                    <td>days</td>
+                    <td>Captures <strong>prolonged heatwaves</strong>. High WSDI drives drought stress, wildfire risk, crop failure, and public-health emergencies.</td>
+                  </tr>
+                  <tr>
+                    <td>CSDI</td>
+                    <td>Cold Spell Duration Index</td>
+                    <td>Annual count of days with at least 6 consecutive days when TN &lt; 10th percentile.</td>
+                    <td>days</td>
+                    <td>Captures <strong>prolonged cold waves</strong>. Decreasing CSDI indicates shorter and rarer multi-night cold spells.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="example-box">
+              <strong>Key Climate Note:</strong> Globally and across most of India, <strong>TN90p</strong> and <strong>TR</strong> are increasing <em>faster</em> than TX90p—causing a widespread decline in <strong>DTR</strong> and confirming asymmetric day–night warming.
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 4: 11 PRECIPITATION INDICES ==================== -->
+          <section class="article-section" id="precip-indices">
+            <h2>4. All 11 <em>Precipitation</em> Indices &amp; Interpretation</h2>
+            <p>Precipitation indices are computed from daily rainfall (<strong>PR</strong> or <strong>RR</strong>), where a <strong>wet day</strong> is defined as <strong>PR ≥ 1.0 mm</strong> and a <strong>dry day</strong> as <strong>PR &lt; 1.0 mm</strong>.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Index Name</th>
+                    <th>Definition (ETCCDI)</th>
+                    <th>Unit</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>RX1day</td>
+                    <td>Max 1-Day Precipitation</td>
+                    <td>Monthly or annual maximum 1-day precipitation total.</td>
+                    <td>mm</td>
+                    <td>Measures peak daily cloudburst / extreme downpour magnitude. Crucial for urban drainage design, flash-flood risk, and landslide triggers.</td>
+                  </tr>
+                  <tr>
+                    <td>RX5day</td>
+                    <td>Max 5-Day Precipitation</td>
+                    <td>Monthly or annual maximum consecutive 5-day precipitation total.</td>
+                    <td>mm</td>
+                    <td>Captures prolonged multi-day storm events that saturate soils and trigger riverine flooding and reservoir overflow.</td>
+                  </tr>
+                  <tr>
+                    <td>SDII</td>
+                    <td>Simple Daily Intensity Index</td>
+                    <td>Annual total precipitation on wet days (PR ≥ 1 mm) divided by the number of wet days.</td>
+                    <td>mm/day</td>
+                    <td>Measures average rainfall <em>intensity</em> when it rains. Rising SDII with flat PRCPTOT means rain is concentrating into fewer, heavier bursts.</td>
+                  </tr>
+                  <tr>
+                    <td>R10mm</td>
+                    <td>Heavy Precipitation Days</td>
+                    <td>Annual count of days when PR ≥ 10 mm.</td>
+                    <td>days</td>
+                    <td>Frequency of moderately heavy rain days—relevant for soil erosion, groundwater recharge, and kharif crop water availability.</td>
+                  </tr>
+                  <tr>
+                    <td>R20mm</td>
+                    <td>Very Heavy Precipitation Days</td>
+                    <td>Annual count of days when PR ≥ 20 mm.</td>
+                    <td>days</td>
+                    <td>Tracks frequent intense rainfall days capable of generating high surface runoff and localized waterlogging.</td>
+                  </tr>
+                  <tr>
+                    <td>Rnnmm</td>
+                    <td>User-Defined Threshold Days</td>
+                    <td>Annual count of days when PR ≥ <em>nn</em> mm (user chooses <em>nn</em>, e.g., 50, 64.5, or 100 mm).</td>
+                    <td>days</td>
+                    <td>Flexible regional index! In India, researchers often set <strong>R64.5mm</strong> (IMD “heavy rain”) or <strong>R115.6mm</strong> (“very heavy rain”).</td>
+                  </tr>
+                  <tr>
+                    <td>CDD</td>
+                    <td>Consecutive Dry Days</td>
+                    <td>Maximum length of consecutive days with PR &lt; 1 mm.</td>
+                    <td>days</td>
+                    <td>Primary meteorological drought / dry-spell indicator. Longer CDD increases soil moisture deficit, irrigation demand, and forest fire risk.</td>
+                  </tr>
+                  <tr>
+                    <td>CWD</td>
+                    <td>Consecutive Wet Days</td>
+                    <td>Maximum length of consecutive days with PR ≥ 1 mm.</td>
+                    <td>days</td>
+                    <td>Measures persistence of wet spells. Extended CWD raises risks of waterlogged fields, fungal crop diseases, and sustained river high-flows.</td>
+                  </tr>
+                  <tr>
+                    <td>R95pTOT</td>
+                    <td>Very Wet Days Total</td>
+                    <td>Annual total precipitation from wet days exceeding the 95th percentile of the base period.</td>
+                    <td>mm</td>
+                    <td>Quantifies how much rain comes from very extreme storms. An increasing share of R95pTOT signals heavier, more skewed rainfall regimes.</td>
+                  </tr>
+                  <tr>
+                    <td>R99pTOT</td>
+                    <td>Extremely Wet Days Total</td>
+                    <td>Annual total precipitation from wet days exceeding the 99th percentile of the base period.</td>
+                    <td>mm</td>
+                    <td>Captures the rarest, most destructive 1% downpours—closely linked to catastrophic floods and infrastructure damage.</td>
+                  </tr>
+                  <tr>
+                    <td>PRCPTOT</td>
+                    <td>Annual Total Wet-Day Precipitation</td>
+                    <td>Annual sum of precipitation on all wet days (PR ≥ 1 mm).</td>
+                    <td>mm</td>
+                    <td>Baseline indicator of overall annual wetness or water supply. Interpreted alongside CDD, SDII, and R95pTOT to distinguish total change from intensity change.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 5 ==================== -->
+          <section class="article-section" id="qc-trends">
+            <h2>5. Data Requirements, Quality Control &amp; <em>Trend Testing</em></h2>
+            <p>Before computing ETCCDI indices from daily station records or gridded datasets (such as IMD 0.25° rainfall and 1° temperature grids), researchers must follow standard quality-control (QC) and homogeneity checks:</p>
+            <ol>
+              <li><strong>Missing data rules:</strong> ETCCDI generally excludes a month if more than <strong>3 days</strong> are missing and excludes a year if more than <strong>15 days</strong> are missing (and no month should be missing for annual totals).</li>
+              <li><strong>Physical consistency checks:</strong> Flag impossible values such as negative rainfall (<code>PR &lt; 0</code>), missing sentinels (e.g., IMD <code>−999</code>), or days where minimum temperature exceeds maximum temperature (<code>TN &gt; TX</code>).</li>
+              <li><strong>Outlier &amp; homogeneity screening:</strong> Check for artificial jumps caused by station relocation, instrument changes, or urbanization (e.g., using <code>RHtestsV4</code> or Pettitt’s test).</li>
+              <li><strong>Statistical trend detection:</strong> Because extreme indices are often non-normal and skewed, researchers typically apply the non-parametric <strong>Mann–Kendall (MK) test</strong> (or Modified MK when autocorrelation is present) together with <strong>Sen’s slope estimator</strong> to measure both trend direction/significance and rate of change per decade.</li>
+            </ol>
+          </section>
+
+          <!-- ==================== SECTION 6 ==================== -->
+          <section class="article-section" id="applications">
+            <h2>6. Applications in Geography &amp; <em>Free GeoStat Tools</em></h2>
+            <ul>
+              <li><strong>Hydrology &amp; Flood Studies:</strong> Pair <strong>RX1day</strong>, <strong>RX5day</strong>, and <strong>R95pTOT</strong> with DEM hydro-processing and basin morphometry to assess flash-flood susceptibility.</li>
+              <li><strong>Drought &amp; Agriculture:</strong> Combine <strong>CDD</strong>, <strong>WSDI</strong>, <strong>TXx</strong>, and <strong>TN90p</strong> to identify moisture- and heat-stress hotspots affecting kharif and rabi crops.</li>
+              <li><strong>Urban Heat Island Analysis:</strong> Track <strong>TR</strong>, <strong>TNx</strong>, <strong>TN90p</strong>, and <strong>DTR</strong> to compare dense urban cores against peri-urban and rural surroundings.</li>
+              <li><strong>Himalayan &amp; Cold-Region Studies:</strong> Monitor declining <strong>FD</strong>, <strong>ID</strong>, and <strong>CSDI</strong> alongside rising <strong>TNn</strong> to understand cryosphere retreat and changing seasonality.</li>
+            </ul>
+
+            <div class="example-box">
+              <strong>Compute All Indices Without Coding:</strong><br>
+              1. Download real daily IMD gridded Rainfall, Tmax, or Tmin in wide <code>.csv</code> format using <a href="resources.html#imd-windows-app" style="color:var(--crimson);text-decoration:underline;font-weight:700;">GeoStat IMD Gridded Data Downloader (.exe)</a>.<br>
+              2. Load the CSV straight into <a href="resources.html#etccdi-studio-app" style="color:var(--crimson);text-decoration:underline;font-weight:700;">ETCCDI Climate Indices Studio (.exe)</a> on our Resources tab to compute and export all ETCCDI climate extreme indices automatically!
+            </div>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Alexander, L. V., et al. (2006). Global observed changes in daily climate extremes of temperature and precipitation. <em>Journal of Geophysical Research: Atmospheres</em>, 111(D5), D05109.</li>
+              <li>Karl, T. R., Nicholls, N., &amp; Ghazi, A. (1999). CLIVAR/GCOS/WMO workshop on indices and indicators for climate extremes: Workshop summary. <em>Climatic Change</em>, 42(1), 3–7.</li>
+              <li>Klein Tank, A. M. G., Zwiers, F. W., &amp; Zhang, X. (2009). <em>Guidelines on Analysis of Extremes in a Changing Climate in Support of Informed Decisions for Adaptation.</em> WCDMP-72, WMO-TD No. 1500.</li>
+              <li>Peterson, T. C., et al. (2001). <em>Report on the Activities of the Working Group on Climate Change Detection and Related Rapporteurs 1998–2001.</em> WMO, Rep. WCDMP-47.</li>
+              <li>Zhang, X., Hegerl, G., Zwiers, F. W., &amp; Kenyon, J. (2005). Avoiding inhomogeneity in percentile-based indices of temperature extremes. <em>Journal of Climate</em>, 18(11), 1641–1651.</li>
+              <li>Zhang, X., Alexander, L., Hegerl, G. C., Jones, P., Tank, A. K., Peterson, T. C., Trewin, B., &amp; Zwiers, F. W. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. <em>Wiley Interdisciplinary Reviews: Climate Change</em>, 2(6), 851–870.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Run the analysis yourself</p>
+        <h2>Try <em>ETCCDI</em> Climate Indices Studio</h2>
+        <p>Download our standalone Windows desktop apps for IMD gridded climate data and ETCCDI extreme indices calculation.</p>
+        <a href="resources.html" class="btn btn-cream">Open Resources &amp; Downloads →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="./" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
