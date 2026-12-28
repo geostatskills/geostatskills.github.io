@@ -30,7 +30,7 @@
         </ul>
       </nav>
 
-      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <a href="#inquiry-form" class="nav-cta">
         Admissions Open ↗
       </a>
 
@@ -146,7 +146,7 @@
                 How do I join the Google Classroom after registering?
               </button>
               <div class="faq-answer">
-                Once you submit the enrollment Google Form, you will receive an official classroom invitation link via email for Paper 1 and Paper 2 (Geography).
+                Once you submit the enrollment or inquiry form, you will receive an official classroom invitation link via email for Paper 1 and Paper 2 (Geography).
               </div>
             </div>
 
@@ -170,17 +170,54 @@
           </div>
         </div>
 
-        <div class="form-panel">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
-            <div>
-              <h2>Send an Inquiry (Google Form)</h2>
-              <p class="sub" style="margin-bottom:0;">Fill out the inquiry form below and our team will respond via email.</p>
+        <div class="form-panel" id="inquiry-form">
+          <div style="margin-bottom:1rem;">
+            <h2>Send an Inquiry or Enroll</h2>
+            <p class="sub" style="margin-bottom:0;">Submit your question, course admission request, or workshop registration directly below. Our team will respond via email or WhatsApp.</p>
+          </div>
+          <form class="geostat-inquiry-form" novalidate>
+            <div class="inquiry-hp" aria-hidden="true">
+              <label for="c-website">Leave blank</label>
+              <input type="text" id="c-website" name="website_url" tabindex="-1" autocomplete="off">
             </div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdjnyPUrYJy9bo7H2RGESR9Wz7S95plBx5_n0FGhNrUlYYf_Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Form ↗</a>
-          </div>
-          <div class="form-frame-wrap">
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdjnyPUrYJy9bo7H2RGESR9Wz7S95plBx5_n0FGhNrUlYYf_Q/viewform" title="GeoStat Contact Inquiry Form" loading="lazy">Loading Contact Form...</iframe>
-          </div>
+            <div class="inquiry-row-2">
+              <div class="inquiry-field">
+                <label for="c-name">Full Name *</label>
+                <input type="text" id="c-name" name="name" placeholder="Your full name" maxlength="120" required>
+              </div>
+              <div class="inquiry-field">
+                <label for="c-email">Email Address *</label>
+                <input type="email" id="c-email" name="email" placeholder="you@example.com" maxlength="180" required>
+              </div>
+            </div>
+            <div class="inquiry-row-2">
+              <div class="inquiry-field">
+                <label for="c-phone">Phone / WhatsApp</label>
+                <input type="tel" id="c-phone" name="phone" placeholder="+91 XXXXX XXXXX" maxlength="30">
+              </div>
+              <div class="inquiry-field">
+                <label for="c-topic">Course / Workshop / Inquiry Type *</label>
+                <select id="c-topic" name="topic" required>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="WBPSC Geography">WBPSC Geography Recruitment Batch</option>
+                  <option value="NTA UGC NET Paper I">NTA UGC NET / JRF — Paper I</option>
+                  <option value="NTA UGC NET Paper II (Geography)">NTA UGC NET / JRF — Paper II (Geography)</option>
+                  <option value="WB TET / CTET / Teaching Exams">WB TET / CTET / WBSSC SLST / KVS / NVS</option>
+                  <option value="QGIS Workshop">QGIS Geospatial Workshop</option>
+                  <option value="ArcGIS Workshop">ArcGIS Workshop</option>
+                  <option value="SPSS Workshop">SPSS Statistical Workshop</option>
+                  <option value="Excel Workshop">MS Excel Data Analysis Workshop</option>
+                  <option value="Free Demo Class">Book Free Demo Class</option>
+                </select>
+              </div>
+            </div>
+            <div class="inquiry-field">
+              <label for="c-message">Message / Query</label>
+              <textarea id="c-message" name="message" rows="4" maxlength="2000" placeholder="Tell us which batch, exam, or skill workshop you are interested in..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-self:start;">Submit Inquiry →</button>
+            <div class="inquiry-status" hidden role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -207,5 +244,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/inquiry.js"></script>
 </body>
 </html>
