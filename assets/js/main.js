@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { type: 'Workshop', cat: 'Statistical & Data Skills', title: 'SPSS & Quantitative Methods for Researchers', desc: 'Hypothesis testing, PCA, correlation, regression modeling, non-parametric tests, and publication-grade reporting.', url: 'workshop.html', keywords: 'spss statistics pca regression correlation quantitative workshop' },
       { type: 'Workshop', cat: 'Statistical & Data Skills', title: 'Advanced Excel for Spatial & Statistical Analysis', desc: 'Pivot tables, automated formulas, demographic & climatic charts, Lorenz curves, and quantitative representation.', url: 'workshop.html', keywords: 'excel data analysis pivot charts toolpak workshop' },
       // Resources (1)
+      { type: 'Resource', cat: 'Pinned Tool', title: 'IMD Gridded Rainfall & Temperature CSV Downloader (Python imdlib)', desc: 'Interactive GUI to select year range, variable (rain, tmax, tmin), and lat/lon (point or box) to download real IMD data as .csv via Python or Google Colab.', url: 'resources.html#imd-downloader', keywords: 'imd gridded rainfall temperature tmax tmin csv python imdlib colab download climate data' },
       { type: 'Resource', cat: 'Free Mock Test', title: 'NTA NET Paper 1 Mock Test (Unit I: Teaching Aptitude)', desc: 'Free Google Forms MCQ practice quiz with instant score and feedback designed around the latest NTA exam pattern.', url: 'resources.html', keywords: 'mock test quiz free practice teaching aptitude unit 1 paper 1' },
     ];
 
