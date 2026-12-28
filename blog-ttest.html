@@ -69,18 +69,150 @@
           <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
             <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
             <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#one-sample" style="color:var(--crimson);text-decoration:underline;">One-Sample t-Test (SPSS Output + Geography Example)</a></li>
+              <li><a href="#independent" style="color:var(--crimson);text-decoration:underline;">Two Independent Samples t-Test (SPSS Output + Levene�s Test + Geography Example)</a></li>
+              <li><a href="#paired" style="color:var(--crimson);text-decoration:underline;">Two Related Samples / Paired t-Test (SPSS Output + Geography Example)</a></li>
               <li><a href="#key-terms" style="color:var(--crimson);text-decoration:underline;">Important Terms in t-Test &amp; SPSS Output (Use &amp; Significance)</a></li>
               <li><a href="#diagrams" style="color:var(--crimson);text-decoration:underline;">Visual Diagrams: t-Distribution &amp; Choosing the Right t-Test</a></li>
-              <li><a href="#one-sample" style="color:var(--crimson);text-decoration:underline;">One-Sample t-Test (SPSS Output + Geography Example)</a></li>
-              <li><a href="#independent" style="color:var(--crimson);text-decoration:underline;">Two Independent Samples t-Test (SPSS Output + Levene’s Test + Geography Example)</a></li>
-              <li><a href="#paired" style="color:var(--crimson);text-decoration:underline;">Two Related Samples / Paired t-Test (SPSS Output + Geography Example)</a></li>
-              <li><a href="#summary" style="color:var(--crimson);text-decoration:underline;">Quick Comparison Table &amp; Effect Size Benchmarks</a></li>
+              <li><a href="#summary" style="color:var(--crimson);text-decoration:underline;">Quick Summary Table &amp; Effect Size Benchmarks</a></li>
             </ol>
           </div>
 
+          <!-- ==================== SECTION 3: ONE-SAMPLE t-TEST ==================== -->
+          <section class="article-section" id="one-sample">
+            <h2>1. One-Sample <em>t-Test</em></h2>
+            <p>The one-sample t-test compares the mean of a single sample to a known population mean or benchmark value (μ₀).</p>
+            <div class="formula-box">
+              t = (x̄ − μ₀) / (s / √N), &nbsp;&nbsp; df = N − 1
+            </div>
+            <h3>Assumptions</h3>
+            <ul>
+              <li>The sample is randomly selected and observations are independent.</li>
+              <li>The variable is measured on an interval or ratio scale.</li>
+              <li>Data are approximately normally distributed (especially important when N &lt; 30).</li>
+            </ul>
+
+            <h3>Real SPSS Output Example (One-Sample t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-one-sample-spss.png" alt="SPSS One-Sample t-Test output table showing Statistics, Test Value 0, t = 22.024, df = 10, p less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>N / Mean / SD / SE</td><td>11 / 67.73 / 10.199 / 3.075</td><td>Average Math Score is 67.73 across 11 students, with an expected sampling error (SE) of 3.075.</td></tr>
+                  <tr><td>Test Value</td><td>0</td><td>Benchmark mean tested against (H₀: μ = 0). Always enter a meaningful real-world benchmark in SPSS!</td></tr>
+                  <tr><td>t &amp; df</td><td>t = 22.024, df = 10</td><td>Sample mean sits 22.024 standard errors above 0 (67.727 ÷ 3.075 ≈ 22.024) with df = 11 − 1 = 10.</td></tr>
+                  <tr><td>Sig. (2-tailed)</td><td>&lt; .001</td><td>Well below 0.05 → reject H₀; mean score differs significantly from 0.</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[60.88, 74.58]</td><td>Does not contain 0, confirming statistical significance.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g</td><td>6.641 / 6.128</td><td>Standardizer = sample SD (10.199). Hedges’ correction adjusts for the small sample (N = 11).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Rainfall Normal Check:</strong> A climatologist records annual rainfall at <strong>N = 15</strong> stations in a river basin and obtains a mean of <strong>x̄ = 1285 mm</strong> (SD = 120 mm, SE = 30.98 mm). Comparing against the 30-year climatological normal <strong>μ₀ = 1200 mm</strong> gives <em>t(14) = (1285 − 1200) / 30.98 = 2.74, p = 0.016</em>. Since <em>p &lt; 0.05</em>, the basin’s recent mean rainfall differs significantly from the long-term normal (Cohen’s <em>d</em> = 85 / 120 = <strong>0.71</strong>, a medium-to-large shift). <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 4: INDEPENDENT SAMPLES t-TEST ==================== -->
+          <section class="article-section" id="independent">
+            <h2>2. Two Independent Samples <em>t-Test</em></h2>
+            <p>The independent samples (unpaired) t-test compares the means of two <strong>unrelated, separate groups</strong>. When variances are equal, it uses the pooled-variance t-test; when unequal, it uses <strong>Welch’s t-test</strong>.</p>
+            <div class="formula-box">
+              t = (x̄₁ − x̄₂) / SE<sub>diff</sub>, &nbsp;&nbsp; df = N₁ + N₂ − 2 (equal variances)
+            </div>
+            <h3>Assumptions</h3>
+            <ul>
+              <li>The two groups are completely independent (no overlapping cases).</li>
+              <li>Dependent variable is continuous (interval/ratio) and roughly normal within each group.</li>
+              <li><strong>Homogeneity of variances</strong> checked via <strong>Levene’s Test</strong> (if <em>Sig. &gt; 0.05</em>, equal variances assumed; if <em>Sig. ≤ 0.05</em>, use Welch’s row).</li>
+            </ul>
+
+            <h3>Real SPSS Output Example (Independent Samples t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-independent-spss.jpg" alt="SPSS Independent Samples t-Test output showing Group Statistics, Levene's Test F=1.463 Sig=.241, t=-2.268, df=20, Sig=.035, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Group Means (N = 11 each)</td><td>55.73 vs. 67.73</td><td>Second Batch scored 12.00 points higher on average than First Batch (55.73 − 67.73 = −12.000).</td></tr>
+                  <tr><td>Levene’s Test (F, Sig.)</td><td>F = 1.463, Sig. = .241</td><td>Since <strong>.241 &gt; 0.05</strong>, variances are approximately equal → read the top row (<em>Equal variances assumed</em>).</td></tr>
+                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −2.268, df = 20, p = .035</td><td>Since <strong>.035 &lt; 0.05</strong>, reject H₀ — the two batches differ significantly in Math Score. (Welch’s row gives nearly identical p = .036, df = 18.093.)</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[−23.039, −0.961]</td><td>Both bounds are negative (does not cross 0), confirming Second Batch scored significantly higher.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g / Glass’s Δ</td><td>−0.967 / −0.930 / −1.177</td><td>|d| &gt; 0.8 indicates a <strong>large</strong> practical effect! Hedges’ g (−0.930) is ideal here because N = 11 per group (&lt; 20).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Land-Use &amp; Soil Carbon:</strong> A soil geographer measures soil organic carbon (%) at <strong>12 forested plots</strong> (mean = 2.85%, SD = 0.42) and <strong>12 cultivated plots</strong> (mean = 1.72%, SD = 0.38). Levene’s test is non-significant (<em>p</em> = 0.62), so equal variances are assumed: <em>t(22) = 6.91, p &lt; 0.001</em>. Forest soils hold significantly more organic carbon than cultivated plots, with a very large effect size. <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 5: PAIRED SAMPLES t-TEST ==================== -->
+          <section class="article-section" id="paired">
+            <h2>3. Two Related Samples (<em>Paired</em>) t-Test</h2>
+            <p>The paired-samples t-test compares two measurements taken on the <strong>same subjects, sites, or matched pairs</strong> (such as before-and-after monitoring or seasonal observations).</p>
+            <div class="formula-box">
+              t = d̄ / (s<sub>d</sub> / √n), &nbsp;&nbsp; df = n − 1
+            </div>
+            <p>where <strong>d̄</strong> is the mean of the paired differences, <strong>s<sub>d</sub></strong> is the SD of the differences, and <strong>n</strong> is the number of pairs.</p>
+
+            <h3>Real SPSS Output Example (Paired Samples t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-paired-spss.jpg" alt="SPSS Paired Samples t-Test output showing Pre-test 54.93 vs Final Exam 75.43, Correlation .258, Mean Difference -20.500, t=-5.870, df=13, Sig. less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Pre-test vs. Final (N = 14)</td><td>54.93 vs. 75.43</td><td>Students improved by an average of <strong>+20.50 points</strong> (Pre − Final = −20.500).</td></tr>
+                  <tr><td>Paired Correlation (r, Sig.)</td><td>r = .258, Sig. = .374</td><td>Weak positive, non-significant correlation between pre-test and final scores.</td></tr>
+                  <tr><td>Paired Diff. SD &amp; SE</td><td>SD = 13.066, SE = 3.492</td><td>Spread of the individual score changes around −20.500 (13.066 ÷ √14 = 3.492).</td></tr>
+                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −5.870, df = 13, p &lt; .001</td><td>Highly significant improvement (p &lt; 0.001) after the intervention/course.</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[−28.044, −12.956]</td><td>Entirely below 0 — true mean gain lies between 12.96 and 28.04 points.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g</td><td>−1.569 / −1.523</td><td>|d| &gt; 0.8 indicates a <strong>very large</strong> practical effect of the teaching programme.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Seasonal Groundwater Monitoring:</strong> A hydrogeologist measures water-table depth (metres below ground level) at the <strong>same 14 observation wells</strong> during pre-monsoon (mean = 11.4 m) and post-monsoon (mean = 6.9 m). The mean paired change is <strong>−4.5 m</strong> (s<sub>d</sub> = 2.1 m, SE = 0.56 m), giving <em>t(13) = 8.02, p &lt; 0.001</em>. Monsoon recharge significantly raised the groundwater table across the basin. <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
           <!-- ==================== SECTION 1: IMPORTANT TERMS ==================== -->
           <section class="article-section" id="key-terms">
-            <h2>1. Important Terms in <em>t-Test</em> &amp; SPSS Output</h2>
+            <h2>4. Important Terms in <em>t-Test</em> &amp; SPSS Output</h2>
             <p>When you run any t-test in IBM SPSS Statistics, R, or Python, the output tables include several key statistical terms. Understanding each term—what it measures, how it is used, and why it matters—is essential for accurate interpretation and thesis/paper writing.</p>
 
             <div class="table-wrap">
@@ -185,7 +317,7 @@
 
           <!-- ==================== SECTION 2: VISUAL DIAGRAMS ==================== -->
           <section class="article-section" id="diagrams">
-            <h2>2. Visual <em>Diagrams</em></h2>
+            <h2>5. Visual <em>Diagrams</em></h2>
 
             <h4 class="sub-heading">Diagram A: Two-Tailed t-Distribution &amp; Rejection Regions (α = 0.05)</h4>
             <p>The t-distribution is symmetric and bell-shaped around <strong>t = 0</strong> (the null hypothesis of no difference). When the calculated |<em>t</em>| falls inside the shaded rejection tails beyond ±t<sub>critical</sub>, the p-value drops below 0.05 and we reject H₀.</p>
@@ -257,138 +389,6 @@
                 <text x="567" y="130" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#4A566B" text-anchor="middle">df = n pairs − 1</text>
                 <text x="567" y="148" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Same sites/subjects measured twice</text>
               </svg>
-            </div>
-          </section>
-
-          <!-- ==================== SECTION 3: ONE-SAMPLE t-TEST ==================== -->
-          <section class="article-section" id="one-sample">
-            <h2>3. One-Sample <em>t-Test</em></h2>
-            <p>The one-sample t-test compares the mean of a single sample to a known population mean or benchmark value (μ₀).</p>
-            <div class="formula-box">
-              t = (x̄ − μ₀) / (s / √N), &nbsp;&nbsp; df = N − 1
-            </div>
-            <h3>Assumptions</h3>
-            <ul>
-              <li>The sample is randomly selected and observations are independent.</li>
-              <li>The variable is measured on an interval or ratio scale.</li>
-              <li>Data are approximately normally distributed (especially important when N &lt; 30).</li>
-            </ul>
-
-            <h3>Real SPSS Output Example (One-Sample t-Test)</h3>
-            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
-              <img src="assets/img/ttest-one-sample-spss.png" alt="SPSS One-Sample t-Test output table showing Statistics, Test Value 0, t = 22.024, df = 10, p less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
-            </div>
-
-            <h3>How to Read Every Key Value in the Output</h3>
-            <div class="table-wrap">
-              <table class="editorial-table">
-                <thead>
-                  <tr>
-                    <th>SPSS Statistic</th>
-                    <th>Output Value</th>
-                    <th>Interpretation &amp; Significance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>N / Mean / SD / SE</td><td>11 / 67.73 / 10.199 / 3.075</td><td>Average Math Score is 67.73 across 11 students, with an expected sampling error (SE) of 3.075.</td></tr>
-                  <tr><td>Test Value</td><td>0</td><td>Benchmark mean tested against (H₀: μ = 0). Always enter a meaningful real-world benchmark in SPSS!</td></tr>
-                  <tr><td>t &amp; df</td><td>t = 22.024, df = 10</td><td>Sample mean sits 22.024 standard errors above 0 (67.727 ÷ 3.075 ≈ 22.024) with df = 11 − 1 = 10.</td></tr>
-                  <tr><td>Sig. (2-tailed)</td><td>&lt; .001</td><td>Well below 0.05 → reject H₀; mean score differs significantly from 0.</td></tr>
-                  <tr><td>95% CI of Difference</td><td>[60.88, 74.58]</td><td>Does not contain 0, confirming statistical significance.</td></tr>
-                  <tr><td>Cohen’s d / Hedges’ g</td><td>6.641 / 6.128</td><td>Standardizer = sample SD (10.199). Hedges’ correction adjusts for the small sample (N = 11).</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>Geography Research Example</h3>
-            <div class="example-box">
-              <strong>Rainfall Normal Check:</strong> A climatologist records annual rainfall at <strong>N = 15</strong> stations in a river basin and obtains a mean of <strong>x̄ = 1285 mm</strong> (SD = 120 mm, SE = 30.98 mm). Comparing against the 30-year climatological normal <strong>μ₀ = 1200 mm</strong> gives <em>t(14) = (1285 − 1200) / 30.98 = 2.74, p = 0.016</em>. Since <em>p &lt; 0.05</em>, the basin’s recent mean rainfall differs significantly from the long-term normal (Cohen’s <em>d</em> = 85 / 120 = <strong>0.71</strong>, a medium-to-large shift). <em>(Illustrative geographical values.)</em>
-            </div>
-          </section>
-
-          <!-- ==================== SECTION 4: INDEPENDENT SAMPLES t-TEST ==================== -->
-          <section class="article-section" id="independent">
-            <h2>4. Two Independent Samples <em>t-Test</em></h2>
-            <p>The independent samples (unpaired) t-test compares the means of two <strong>unrelated, separate groups</strong>. When variances are equal, it uses the pooled-variance t-test; when unequal, it uses <strong>Welch’s t-test</strong>.</p>
-            <div class="formula-box">
-              t = (x̄₁ − x̄₂) / SE<sub>diff</sub>, &nbsp;&nbsp; df = N₁ + N₂ − 2 (equal variances)
-            </div>
-            <h3>Assumptions</h3>
-            <ul>
-              <li>The two groups are completely independent (no overlapping cases).</li>
-              <li>Dependent variable is continuous (interval/ratio) and roughly normal within each group.</li>
-              <li><strong>Homogeneity of variances</strong> checked via <strong>Levene’s Test</strong> (if <em>Sig. &gt; 0.05</em>, equal variances assumed; if <em>Sig. ≤ 0.05</em>, use Welch’s row).</li>
-            </ul>
-
-            <h3>Real SPSS Output Example (Independent Samples t-Test)</h3>
-            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
-              <img src="assets/img/ttest-independent-spss.jpg" alt="SPSS Independent Samples t-Test output showing Group Statistics, Levene's Test F=1.463 Sig=.241, t=-2.268, df=20, Sig=.035, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
-            </div>
-
-            <h3>How to Read Every Key Value in the Output</h3>
-            <div class="table-wrap">
-              <table class="editorial-table">
-                <thead>
-                  <tr>
-                    <th>SPSS Statistic</th>
-                    <th>Output Value</th>
-                    <th>Interpretation &amp; Significance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Group Means (N = 11 each)</td><td>55.73 vs. 67.73</td><td>Second Batch scored 12.00 points higher on average than First Batch (55.73 − 67.73 = −12.000).</td></tr>
-                  <tr><td>Levene’s Test (F, Sig.)</td><td>F = 1.463, Sig. = .241</td><td>Since <strong>.241 &gt; 0.05</strong>, variances are approximately equal → read the top row (<em>Equal variances assumed</em>).</td></tr>
-                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −2.268, df = 20, p = .035</td><td>Since <strong>.035 &lt; 0.05</strong>, reject H₀ — the two batches differ significantly in Math Score. (Welch’s row gives nearly identical p = .036, df = 18.093.)</td></tr>
-                  <tr><td>95% CI of Difference</td><td>[−23.039, −0.961]</td><td>Both bounds are negative (does not cross 0), confirming Second Batch scored significantly higher.</td></tr>
-                  <tr><td>Cohen’s d / Hedges’ g / Glass’s Δ</td><td>−0.967 / −0.930 / −1.177</td><td>|d| &gt; 0.8 indicates a <strong>large</strong> practical effect! Hedges’ g (−0.930) is ideal here because N = 11 per group (&lt; 20).</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>Geography Research Example</h3>
-            <div class="example-box">
-              <strong>Land-Use &amp; Soil Carbon:</strong> A soil geographer measures soil organic carbon (%) at <strong>12 forested plots</strong> (mean = 2.85%, SD = 0.42) and <strong>12 cultivated plots</strong> (mean = 1.72%, SD = 0.38). Levene’s test is non-significant (<em>p</em> = 0.62), so equal variances are assumed: <em>t(22) = 6.91, p &lt; 0.001</em>. Forest soils hold significantly more organic carbon than cultivated plots, with a very large effect size. <em>(Illustrative geographical values.)</em>
-            </div>
-          </section>
-
-          <!-- ==================== SECTION 5: PAIRED SAMPLES t-TEST ==================== -->
-          <section class="article-section" id="paired">
-            <h2>5. Two Related Samples (<em>Paired</em>) t-Test</h2>
-            <p>The paired-samples t-test compares two measurements taken on the <strong>same subjects, sites, or matched pairs</strong> (such as before-and-after monitoring or seasonal observations).</p>
-            <div class="formula-box">
-              t = d̄ / (s<sub>d</sub> / √n), &nbsp;&nbsp; df = n − 1
-            </div>
-            <p>where <strong>d̄</strong> is the mean of the paired differences, <strong>s<sub>d</sub></strong> is the SD of the differences, and <strong>n</strong> is the number of pairs.</p>
-
-            <h3>Real SPSS Output Example (Paired Samples t-Test)</h3>
-            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
-              <img src="assets/img/ttest-paired-spss.jpg" alt="SPSS Paired Samples t-Test output showing Pre-test 54.93 vs Final Exam 75.43, Correlation .258, Mean Difference -20.500, t=-5.870, df=13, Sig. less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
-            </div>
-
-            <h3>How to Read Every Key Value in the Output</h3>
-            <div class="table-wrap">
-              <table class="editorial-table">
-                <thead>
-                  <tr>
-                    <th>SPSS Statistic</th>
-                    <th>Output Value</th>
-                    <th>Interpretation &amp; Significance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Pre-test vs. Final (N = 14)</td><td>54.93 vs. 75.43</td><td>Students improved by an average of <strong>+20.50 points</strong> (Pre − Final = −20.500).</td></tr>
-                  <tr><td>Paired Correlation (r, Sig.)</td><td>r = .258, Sig. = .374</td><td>Weak positive, non-significant correlation between pre-test and final scores.</td></tr>
-                  <tr><td>Paired Diff. SD &amp; SE</td><td>SD = 13.066, SE = 3.492</td><td>Spread of the individual score changes around −20.500 (13.066 ÷ √14 = 3.492).</td></tr>
-                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −5.870, df = 13, p &lt; .001</td><td>Highly significant improvement (p &lt; 0.001) after the intervention/course.</td></tr>
-                  <tr><td>95% CI of Difference</td><td>[−28.044, −12.956]</td><td>Entirely below 0 — true mean gain lies between 12.96 and 28.04 points.</td></tr>
-                  <tr><td>Cohen’s d / Hedges’ g</td><td>−1.569 / −1.523</td><td>|d| &gt; 0.8 indicates a <strong>very large</strong> practical effect of the teaching programme.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>Geography Research Example</h3>
-            <div class="example-box">
-              <strong>Seasonal Groundwater Monitoring:</strong> A hydrogeologist measures water-table depth (metres below ground level) at the <strong>same 14 observation wells</strong> during pre-monsoon (mean = 11.4 m) and post-monsoon (mean = 6.9 m). The mean paired change is <strong>−4.5 m</strong> (s<sub>d</sub> = 2.1 m, SE = 0.56 m), giving <em>t(13) = 8.02, p &lt; 0.001</em>. Monsoon recharge significantly raised the groundwater table across the basin. <em>(Illustrative geographical values.)</em>
             </div>
           </section>
 
