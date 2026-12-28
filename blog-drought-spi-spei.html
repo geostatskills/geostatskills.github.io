@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drought Assessment Using SPI and SPEI: Concept, Calculation &amp; Interpretation | GeoStat Institute of Skills</title>
+  <meta name="description" content="Complete geographical guide to drought assessment using the Standardized Precipitation Index (SPI) and Standardized Precipitation Evapotranspiration Index (SPEI) — multi-scalar timescales, calculation steps, PET methods, drought severity classes, and worked examples.">
+  <meta name="publish-date" content="28 Dec 2026">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Drought Assessment Using <em>SPI &amp; SPEI</em></h1>
+        <p>Multi-scalar monitoring of meteorological, agricultural, and hydrological droughts — comparing precipitation-only SPI with warming-sensitive SPEI.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            Unlike floods or cyclones, drought is a <strong>creeping hazard</strong>: it has no sudden onset, affects vast geographical regions simultaneously, and impacts soil moisture, reservoirs, groundwater, and livelihoods differently depending on how long the deficit lasts. To quantify drought objectively across climates and seasons, the World Meteorological Organization (WMO) recommends the <strong>Standardized Precipitation Index (SPI)</strong>—and, in a warming climate, its temperature-sensitive counterpart, the <strong>Standardized Precipitation Evapotranspiration Index (SPEI)</strong>.
+          </p>
+
+          <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
+            <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
+            <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#types-timescales" style="color:var(--crimson);text-decoration:underline;">Types of Drought &amp; Multi-Scalar Timescales</a></li>
+              <li><a href="#spi" style="color:var(--crimson);text-decoration:underline;">Standardized Precipitation Index (SPI): Concept &amp; Calculation</a></li>
+              <li><a href="#spei" style="color:var(--crimson);text-decoration:underline;">Standardized Precipitation Evapotranspiration Index (SPEI)</a></li>
+              <li><a href="#classification" style="color:var(--crimson);text-decoration:underline;">Drought Severity Classification &amp; Event Characteristics</a></li>
+              <li><a href="#comparison" style="color:var(--crimson);text-decoration:underline;">SPI vs. SPEI: When to Choose Which?</a></li>
+              <li><a href="#workflow" style="color:var(--crimson);text-decoration:underline;">Worked Geography Example &amp; Software Workflow</a></li>
+            </ol>
+          </div>
+
+          <!-- ==================== SECTION 1 ==================== -->
+          <section class="article-section" id="types-timescales">
+            <h2>1. Types of Drought &amp; <em>Multi-Scalar Timescales</em></h2>
+            <p>Both SPI and SPEI are <strong>multi-scalar</strong>: they can be accumulated over 1, 3, 6, 9, 12, or 24 months. Selecting the right accumulation window connects the statistical index to the physical drought type you want to study:</p>
+
+            <div style="margin:1.25rem 0 1rem;padding:1.25rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);">
+              <svg viewBox="0 0 680 180" width="100%" role="img" aria-label="Multi-scalar drought timescales mapping from 1-month meteorological drought to 24-month groundwater drought">
+                <line x1="36" y1="128" x2="644" y2="128" stroke="#003B9E" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="644,121 658,128 644,135" fill="#003B9E"/>
+
+                <rect x="28" y="20" width="142" height="86" rx="12" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="99" y="45" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#003B9E" text-anchor="middle">1–2 Months</text>
+                <text x="99" y="64" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" fill="#8A1CA6" text-anchor="middle">Meteorological</text>
+                <text x="99" y="82" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">Short-term rainfall deficit</text>
+                <text x="99" y="96" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">&amp; early dry spells</text>
+                <circle cx="99" cy="128" r="6" fill="#003B9E"/>
+
+                <rect x="188" y="20" width="142" height="86" rx="12" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="2"/>
+                <text x="259" y="45" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#8A1CA6" text-anchor="middle">3–6 Months</text>
+                <text x="259" y="64" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" fill="#003B9E" text-anchor="middle">Agricultural</text>
+                <text x="259" y="82" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">Root-zone soil moisture</text>
+                <text x="259" y="96" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">&amp; kharif/rabi crop stress</text>
+                <circle cx="259" cy="128" r="6" fill="#8A1CA6"/>
+
+                <rect x="348" y="20" width="142" height="86" rx="12" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="419" y="45" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#003B9E" text-anchor="middle">9–12 Months</text>
+                <text x="419" y="64" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" fill="#8A1CA6" text-anchor="middle">Hydrological</text>
+                <text x="419" y="82" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">Streamflow, river runoff</text>
+                <text x="419" y="96" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">&amp; reservoir storage</text>
+                <circle cx="419" cy="128" r="6" fill="#003B9E"/>
+
+                <rect x="508" y="20" width="142" height="86" rx="12" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="2"/>
+                <text x="579" y="45" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#8A1CA6" text-anchor="middle">12–24+ Months</text>
+                <text x="579" y="64" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" fill="#003B9E" text-anchor="middle">Groundwater</text>
+                <text x="579" y="82" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">Deep aquifer depletion</text>
+                <text x="579" y="96" font-family="Manrope, sans-serif" font-size="9.5" fill="#4A566B" text-anchor="middle">&amp; socioeconomic impact</text>
+                <circle cx="579" cy="128" r="6" fill="#8A1CA6"/>
+
+                <text x="340" y="160" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#4A566B" text-anchor="middle">Increasing accumulation window → Longer memory &amp; slower response to single rain events</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 2 ==================== -->
+          <section class="article-section" id="spi">
+            <h2>2. Standardized Precipitation Index (<em>SPI</em>)</h2>
+            <p>Developed by <strong>McKee, Doesken, and Kleist (1993)</strong> at Colorado State University, SPI measures how unusual the observed precipitation for a given accumulation period is compared to its long-term historical record (ideally <strong>at least 30 years</strong> of continuous monthly rainfall data).</p>
+
+            <h3>Step-by-Step Calculation Logic</h3>
+            <ol>
+              <li><strong>Accumulate monthly precipitation:</strong> For timescale <em>k</em> (e.g., SPI-3), sum rainfall over the current month and the preceding <em>k − 1</em> months using a moving window.</li>
+              <li><strong>Fit a probability distribution:</strong> Because rainfall is positively skewed and bounded at zero, SPI fits a <strong>two-parameter Gamma distribution</strong> to each calendar month’s accumulated series:
+                <div class="example-box">
+                  <strong>Gamma Probability Density Function:</strong><br>
+                  g(x) = [ 1 / (β<sup>α</sup> · Γ(α)) ] · x<sup>α−1</sup> · e<sup>−x/β</sup> &nbsp;&nbsp;(for x &gt; 0)<br>
+                  where <strong>α &gt; 0</strong> is the shape parameter, <strong>β &gt; 0</strong> is the scale parameter, and <strong>Γ(α)</strong> is the Gamma function.
+                </div>
+              </li>
+              <li><strong>Handle zero-rainfall months:</strong> Since the Gamma distribution is undefined at <em>x = 0</em>, the cumulative probability <em>H(x)</em> incorporates the proportion of zeros <em>q = m / n</em>:
+                <div class="example-box">
+                  H(x) = q + (1 − q) · G(x)
+                </div>
+              </li>
+              <li><strong>Transform to the Standard Normal (Z) distribution:</strong> Convert <em>H(x)</em> into a standardized normal score (mean = 0, standard deviation = 1) using the inverse normal cumulative distribution function:
+                <div class="example-box">
+                  SPI = Φ<sup>−1</sup>(H(x))
+                </div>
+                Positive SPI values indicate <strong>wetter-than-normal</strong> conditions; negative values indicate <strong>drier-than-normal</strong> conditions.
+              </li>
+            </ol>
+
+            <h3>Key Strengths &amp; Limitation of SPI</h3>
+            <ul>
+              <li><strong>Strengths:</strong> Requires <em>only</em> monthly precipitation; dimensionless and spatially comparable between arid Rajasthan and humid Meghalaya; endorsed as the global meteorological drought standard by WMO (2012).</li>
+              <li><strong>Limitation:</strong> Completely ignores <strong>temperature and evaporative demand</strong>. If two decades receive identical rainfall but the second decade is 1.5°C hotter, SPI sees no difference—even though soil dries out much faster!</li>
+            </ul>
+          </section>
+
+          <!-- ==================== SECTION 3 ==================== -->
+          <section class="article-section" id="spei">
+            <h2>3. Standardized Precipitation Evapotranspiration Index (<em>SPEI</em>)</h2>
+            <p>To address SPI’s blindness to rising temperatures, <strong>Vicente-Serrano, Beguería, and López-Moreno (2010)</strong> introduced <strong>SPEI</strong>. It keeps the exact multi-scalar, standardized philosophy of SPI but replaces raw precipitation (<em>P</em>) with the <strong>climatic water balance (<em>D</em>)</strong>:</p>
+            <div class="example-box">
+              <strong>Climatic Water Balance:</strong><br>
+              D<sub>i</sub> = P<sub>i</sub> − PET<sub>i</sub><br>
+              where <strong>P<sub>i</sub></strong> is monthly precipitation (mm) and <strong>PET<sub>i</sub></strong> is monthly Potential Evapotranspiration (mm).
+            </div>
+
+            <h3>Common Methods to Estimate PET</h3>
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PET Method</th>
+                    <th>Data Required</th>
+                    <th>Strengths &amp; Best Use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Thornthwaite (1948)</strong></td>
+                    <td>Mean monthly temperature (T<sub>mean</sub>) &amp; latitude</td>
+                    <td>Simplest; ideal when only temperature &amp; rainfall exist, though it can overestimate PET in very hot arid summers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hargreaves–Samani (1985)</strong></td>
+                    <td>T<sub>max</sub>, T<sub>min</sub>, T<sub>mean</sub> &amp; extraterrestrial radiation (latitude)</td>
+                    <td>Better diurnal range capture than Thornthwaite; strongly recommended for IMD/gridded datasets lacking wind &amp; humidity.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FAO-56 Penman–Monteith</strong></td>
+                    <td>T<sub>max</sub>, T<sub>min</sub>, solar radiation, wind speed, relative humidity</td>
+                    <td>Gold standard physically based equation; preferred when complete weather-station or reanalysis (ERA5) variables are available.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Why SPEI Uses the Log-Logistic Distribution</h3>
+            <p>Unlike rainfall (always ≥ 0), the water balance <em>D = P − PET</em> frequently takes <strong>negative values</strong> whenever evaporation exceeds rainfall. Because the two-parameter Gamma distribution cannot accept negative numbers, SPEI fits a <strong>three-parameter Log-Logistic distribution</strong> to the accumulated <em>D</em> series, then transforms the cumulative probability <em>F(D)</em> to a standard normal score <em>Z</em> (mean = 0, SD = 1).</p>
+          </section>
+
+          <!-- ==================== SECTION 4 ==================== -->
+          <section class="article-section" id="classification">
+            <h2>4. Drought Severity Classification &amp; <em>Run Theory</em></h2>
+            <p>Both SPI and SPEI share the same symmetric standard-normal scale, allowing direct comparison across regions and climate zones:</p>
+
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SPI / SPEI Value</th>
+                    <th>Moisture Category</th>
+                    <th>Approx. Probability</th>
+                    <th>Typical Geographical Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>≥ +2.00</strong></td>
+                    <td>Extremely Wet</td>
+                    <td>2.3%</td>
+                    <td>Severe flooding, waterlogging, saturated soils</td>
+                  </tr>
+                  <tr>
+                    <td><strong>+1.50 to +1.99</strong></td>
+                    <td>Very Wet</td>
+                    <td>4.4%</td>
+                    <td>High runoff, reservoir overflow</td>
+                  </tr>
+                  <tr>
+                    <td><strong>+1.00 to +1.49</strong></td>
+                    <td>Moderately Wet</td>
+                    <td>9.2%</td>
+                    <td>Above-average moisture &amp; groundwater recharge</td>
+                  </tr>
+                  <tr>
+                    <td><strong>−0.99 to +0.99</strong></td>
+                    <td>Near Normal</td>
+                    <td>68.2%</td>
+                    <td>Typical seasonal hydro-climatic conditions</td>
+                  </tr>
+                  <tr>
+                    <td><strong>−1.00 to −1.49</strong></td>
+                    <td>Moderate Drought</td>
+                    <td>9.2%</td>
+                    <td>Minor crop stress; localized moisture deficit</td>
+                  </tr>
+                  <tr>
+                    <td><strong>−1.50 to −1.99</strong></td>
+                    <td>Severe Drought</td>
+                    <td>4.4%</td>
+                    <td>Significant yield losses; falling lake/tank levels</td>
+                  </tr>
+                  <tr>
+                    <td><strong>≤ −2.00</strong></td>
+                    <td>Extreme Drought</td>
+                    <td>2.3%</td>
+                    <td>Widespread crop failure, water scarcity, ecological stress</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Extracting Drought Characteristics (Run Theory)</h3>
+            <p>Using Yevjevich’s (1967) <strong>Run Theory</strong>, researchers define a drought event whenever SPI or SPEI stays continuously below a threshold (commonly <strong>−1.0</strong>) and measure four core metrics:</p>
+            <ul>
+              <li><strong>Duration (D):</strong> Number of consecutive months the index stays below the threshold.</li>
+              <li><strong>Severity (S):</strong> Sum of absolute index values during the drought event (<code>S = Σ |Index|</code>).</li>
+              <li><strong>Intensity (I):</strong> Average severity per month (<code>I = S / D</code>).</li>
+              <li><strong>Peak (P):</strong> The single most negative value recorded during the event (e.g., −2.38).</li>
+            </ul>
+          </section>
+
+          <!-- ==================== SECTION 5 ==================== -->
+          <section class="article-section" id="comparison">
+            <h2>5. SPI vs. SPEI: <em>When to Choose Which?</em></h2>
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>SPI</th>
+                    <th>SPEI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Input Variables</strong></td>
+                    <td>Precipitation (P) only</td>
+                    <td>Precipitation (P) &amp; Temperature / PET</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Core Variable</strong></td>
+                    <td>Accumulated Rainfall (P)</td>
+                    <td>Climatic Water Balance (P − PET)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Distribution Fitted</strong></td>
+                    <td>2-parameter Gamma (plus zero probability)</td>
+                    <td>3-parameter Log-Logistic</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Captures Global Warming?</strong></td>
+                    <td>No (ignores heat-driven drying)</td>
+                    <td>Yes (detects “hot droughts” &amp; higher evaporation)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best Application</strong></td>
+                    <td>Long historical series where only rain gauges exist; purely meteorological deficit</td>
+                    <td>Climate-change impact studies, agriculture, semi-arid regions, future CMIP6 projections</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 6 ==================== -->
+          <section class="article-section" id="workflow">
+            <h2>6. Worked Example &amp; <em>Geography Research Workflow</em></h2>
+            <div class="example-box">
+              <strong>Illustrative Example — Bankura &amp; Purulia (Western West Bengal):</strong><br>
+              Suppose a researcher analyzes 40 years (1985–2024) of IMD 0.25° rainfall and 1° temperature data for a lateritic district during the monsoon-to-post-monsoon transition.<br>
+              • <strong>SPI-3 (September):</strong> Gives <strong>−1.28</strong> (Moderate Drought) because rainfall was slightly below average.<br>
+              • <strong>SPEI-3 (September):</strong> Gives <strong>−1.76</strong> (Severe Drought) because maximum temperatures were 2.4°C above normal, sharply boosting evaporative demand (PET).<br>
+              <em>Geographical conclusion:</em> Relying only on SPI would underestimate agricultural moisture stress for rain-fed paddy. Computing <strong>both SPI and SPEI</strong> reveals how warming amplifies rainfall deficits into severe drought.
+            </div>
+            <p><strong>Recommended tools:</strong> Download daily IMD gridded rainfall and temperature using our <a href="resources.html#imd-windows-app" style="color:var(--crimson);text-decoration:underline;font-weight:700;">GeoStat IMD Gridded Data Downloader (.exe)</a>, aggregate to monthly totals/means, and compute SPI/SPEI using the R package <code>SPEI</code>, Python package <code>climate-indices</code>, or global gridded SPEIbase datasets.</p>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Hargreaves, G. H., &amp; Samani, Z. A. (1985). Reference crop evapotranspiration from temperature. <em>Applied Engineering in Agriculture</em>, 1(2), 96–99.</li>
+              <li>McKee, T. B., Doesken, N. J., &amp; Kleist, J. (1993). The relationship of drought frequency and duration to time scales. <em>Proceedings of the 8th Conference on Applied Climatology</em>, Anaheim, CA, 179–184.</li>
+              <li>Thornthwaite, C. W. (1948). An approach toward a rational classification of climate. <em>Geographical Review</em>, 38(1), 55–94.</li>
+              <li>Vicente-Serrano, S. M., Beguería, S., &amp; López-Moreno, J. I. (2010). A multiscalar drought index sensitive to global warming: The Standardized Precipitation Evapotranspiration Index. <em>Journal of Climate</em>, 23(7), 1696–1718.</li>
+              <li>World Meteorological Organization (WMO). (2012). <em>Standardized Precipitation Index User Guide</em> (WMO-No. 1090). Geneva: WMO.</li>
+              <li>Yevjevich, V. (1967). <em>An Objective Approach to Definitions and Investigations of Continental Hydrologic Droughts.</em> Hydrology Paper No. 23, Colorado State University.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Ready for your own basin study?</p>
+        <h2>Download <em>IMD</em> Gridded Climate Data</h2>
+        <p>Use our standalone Windows desktop app to extract daily rainfall, Tmax, and Tmin in analysis-ready CSV format.</p>
+        <a href="resources.html" class="btn btn-cream">Open Resources &amp; Downloads →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="./" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

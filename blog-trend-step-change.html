@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trend &amp; Step Change Analysis: MK, Modified MK, Seasonal MK, Buishand U &amp; Pettitt’s Test | GeoStat Institute of Skills</title>
+  <meta name="description" content="Complete guide to detecting monotonic trends and abrupt change points in geographical and hydro-climatic time series using Mann-Kendall (MK), Modified MK, Seasonal MK, Correlated Seasonal MK, Buishand U, and Pettitt's tests.">
+  <meta name="publish-date" content="28 Dec 2026">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="GeoStat Institute of Skills - Home">
+        <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="38" height="38">
+        <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills - Bridging Maps and Numbers for Smarter Learning" class="brand-wordmark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./">Home</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="blogs.html" class="active" aria-current="page">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Admissions Open ↗
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="badge-dot" aria-hidden="true"></span>
+          GEOSTAT INSTITUTE BLOGS
+        </div>
+        <h1>Trend &amp; <em>Step Change</em> Analysis</h1>
+        <p>A practical guide to Mann–Kendall (MK), Modified MK, Seasonal MK, Correlated Seasonal MK, Buishand U, and Pettitt’s tests for climate and hydrological series.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <a href="blogs.html" class="back-link">← Back to All Blogs</a>
+
+        <article class="article-card">
+          <p class="intro">
+            When analyzing multi-decade rainfall, temperature, river discharge, or groundwater records, geographers ask two distinct questions: <strong>(1) Is there a gradual upward or downward trend over time?</strong> and <strong>(2) Did the series undergo a sudden jump or regime shift in a specific year?</strong> Answering both accurately requires choosing the right <strong>trend test</strong> and <strong>change-point (step change) test</strong>—especially when seasonality and autocorrelation are present.
+          </p>
+
+          <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
+            <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
+            <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#trend-vs-step" style="color:var(--crimson);text-decoration:underline;">Visual Guide: Monotonic Trend vs. Step Change</a></li>
+              <li><a href="#mk-test" style="color:var(--crimson);text-decoration:underline;">Mann–Kendall (MK) Test &amp; Sen’s Slope Estimator</a></li>
+              <li><a href="#mmk-test" style="color:var(--crimson);text-decoration:underline;">Modified Mann–Kendall (MMK) Test for Autocorrelated Data</a></li>
+              <li><a href="#seasonal-mk" style="color:var(--crimson);text-decoration:underline;">Seasonal MK &amp; Correlated Seasonal MK Tests</a></li>
+              <li><a href="#step-change" style="color:var(--crimson);text-decoration:underline;">Step Change Tests: Buishand U &amp; Pettitt’s Test</a></li>
+              <li><a href="#decision-table" style="color:var(--crimson);text-decoration:underline;">Comparison &amp; Decision Guide for Researchers</a></li>
+            </ol>
+          </div>
+
+          <!-- ==================== SECTION 1 ==================== -->
+          <section class="article-section" id="trend-vs-step">
+            <h2>1. Monotonic Trend vs. <em>Step Change</em></h2>
+            <p>A <strong>monotonic trend</strong> moves steadily upward or downward without reversing direction (e.g., gradual urban warming over 40 years). A <strong>step change (abrupt shift)</strong> stays around one mean level, then jumps sharply to a new mean level (e.g., river discharge after dam construction, or a station relocated to a cooler ridge).</p>
+
+            <div style="margin:1.25rem 0 0.75rem;padding:1.25rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);">
+              <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="Comparison diagram of a gradual monotonic trend versus an abrupt step change">
+                <!-- Left: Monotonic Trend -->
+                <rect x="12" y="12" width="318" height="160" rx="12" fill="#FFFFFF" stroke="#003B9E" stroke-width="1.8"/>
+                <text x="171" y="34" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#003B9E" text-anchor="middle">Monotonic Trend (Gradual)</text>
+                <line x1="40" y1="142" x2="305" y2="142" stroke="#9AA5B8" stroke-width="1.2"/>
+                <line x1="40" y1="50" x2="40" y2="142" stroke="#9AA5B8" stroke-width="1.2"/>
+                <polyline points="48,124 72,118 96,122 120,108 144,104 168,109 192,94 216,88 240,84 264,73 288,62" fill="none" stroke="#8A1CA6" stroke-width="2.2"/>
+                <line x1="48" y1="126" x2="292" y2="62" stroke="#003B9E" stroke-width="2.2" stroke-dasharray="6,4"/>
+                <text x="171" y="159" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Test with: MK, Modified MK, Seasonal MK</text>
+
+                <!-- Right: Step Change -->
+                <rect x="350" y="12" width="318" height="160" rx="12" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="1.8"/>
+                <text x="509" y="34" font-family="Manrope, sans-serif" font-size="12.5" font-weight="800" fill="#8A1CA6" text-anchor="middle">Step Change (Abrupt Shift)</text>
+                <line x1="378" y1="142" x2="643" y2="142" stroke="#9AA5B8" stroke-width="1.2"/>
+                <line x1="378" y1="50" x2="378" y2="142" stroke="#9AA5B8" stroke-width="1.2"/>
+                <line x1="508" y1="48" x2="508" y2="142" stroke="#C53030" stroke-width="1.6" stroke-dasharray="4,4"/>
+                <polyline points="386,120 408,112 430,124 452,115 474,119 496,113 518,74 540,68 562,78 584,70 606,75 628,66" fill="none" stroke="#003B9E" stroke-width="2.2"/>
+                <line x1="386" y1="117" x2="504" y2="117" stroke="#8A1CA6" stroke-width="2.2" stroke-dasharray="6,4"/>
+                <line x1="512" y1="72" x2="632" y2="72" stroke="#8A1CA6" stroke-width="2.2" stroke-dasharray="6,4"/>
+                <text x="508" y="45" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#C53030" text-anchor="middle">Change point (K)</text>
+                <text x="509" y="159" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Test with: Buishand U, Pettitt’s Test</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 2 ==================== -->
+          <section class="article-section" id="mk-test">
+            <h2>2. Mann–Kendall (<em>MK</em>) Test &amp; Sen’s Slope</h2>
+            <p>The <strong>Mann–Kendall (MK) test</strong> (Mann, 1945; Kendall, 1975) is the most widely used <strong>non-parametric</strong> test for detecting monotonic trends in environmental and climate data. It requires no normality assumption and handles missing values and outliers robustly.</p>
+            <div class="example-box">
+              <strong>MK Statistic (S):</strong><br>
+              S = Σ<sub>i=1 to n−1</sub> Σ<sub>j=i+1 to n</sub> sgn(x<sub>j</sub> − x<sub>i</sub>)<br>
+              where <code>sgn(x<sub>j</sub> − x<sub>i</sub>) = +1</code> if positive, <code>0</code> if tied, and <code>−1</code> if negative.
+            </div>
+            <p>For sample sizes <em>n ≥ 10</em>, the variance <strong>Var(S)</strong> is computed (with a tie-correction term when repeated values occur), and the standardized test statistic <strong>Z</strong> is:</p>
+            <div class="example-box">
+              Z = (S − 1) / √Var(S) &nbsp;if S &gt; 0 &nbsp;|&nbsp; 0 &nbsp;if S = 0 &nbsp;|&nbsp; (S + 1) / √Var(S) &nbsp;if S &lt; 0
+            </div>
+            <ul>
+              <li><strong>Interpretation:</strong> Positive <em>Z</em> indicates an <strong>increasing trend</strong>; negative <em>Z</em> indicates a <strong>decreasing trend</strong>. At the 5% significance level (α = 0.05), if <strong>|Z| &gt; 1.96</strong> (or <em>p &lt; 0.05</em>), reject the null hypothesis of no trend.</li>
+              <li><strong>Sen’s Slope Estimator (Q):</strong> The MK test reveals <em>direction and significance</em>, not magnitude. Pair it with Sen’s slope—the median of all pairwise slopes <code>(x<sub>j</sub> − x<sub>i</sub>) / (j − i)</code>—to report rate of change (e.g., <strong>+0.24°C / decade</strong> or <strong>−12.5 mm / decade</strong>).</li>
+            </ul>
+          </section>
+
+          <!-- ==================== SECTION 3 ==================== -->
+          <section class="article-section" id="mmk-test">
+            <h2>3. Modified Mann–Kendall (<em>MMK</em>) Test</h2>
+            <p>The classic MK test assumes observations are <strong>serially independent</strong>. However, temperature, groundwater depth, and annual river discharge often exhibit <strong>positive autocorrelation</strong> (a warm or wet year tends to follow another). Positive autocorrelation shrinks the effective sample size and artificially inflates <em>Z</em>—causing the classic MK test to falsely report “significant” trends!</p>
+            <h3>Hamed &amp; Rao (1998) Variance Correction</h3>
+            <p>Instead of altering the raw data (as pre-whitening does), the <strong>Modified Mann–Kendall (MMK) test</strong> keeps <em>S</em> unchanged and multiplies the variance by an empirical autocorrelation correction factor <strong>n / n*</strong>:</p>
+            <div class="example-box">
+              Var*(S) = Var(S) · (n / n*)<br>
+              where <strong>n*</strong> is the effective sample size computed from the statistically significant lag-<em>k</em> autocorrelation coefficients of the <em>detrended</em> rank series.
+            </div>
+            <p><strong>Other widely used autocorrelation-resistant variants:</strong> Yue &amp; Wang (2004) variance correction, Trend-Free Pre-Whitening (TFPW-MK), and pre-whitening by von Storch (1995). Whenever lag-1 autocorrelation <em>r<sub>1</sub></em> is significant at 95%, always report <strong>MMK</strong> instead of ordinary MK.</p>
+          </section>
+
+          <!-- ==================== SECTION 4 ==================== -->
+          <section class="article-section" id="seasonal-mk">
+            <h2>4. Seasonal MK &amp; <em>Correlated Seasonal MK</em> Tests</h2>
+            <p>Monthly rainfall, streamflow, or temperature records naturally cycle every year (e.g., monsoon vs. winter). Running ordinary MK on raw monthly values confuses seasonality with trend. <strong>Hirsch, Slack, and Smith (1982)</strong> solved this with the <strong>Seasonal Mann–Kendall (SMK) test</strong>.</p>
+            <h3>How Seasonal MK Works</h3>
+            <ul>
+              <li>It calculates a separate MK statistic <strong>S<sub>g</sub></strong> and variance <strong>Var(S<sub>g</sub>)</strong> for each season/month <em>g = 1, 2, …, m</em> (comparing January only with past Januarys, July only with past Julys).</li>
+              <li>It sums them across all seasons: <strong>S′ = Σ S<sub>g</sub></strong> and <strong>Var(S′) = Σ Var(S<sub>g</sub>)</strong>, then computes the overall standardized <em>Z′</em>.</li>
+              <li><strong>Caveat:</strong> If January increases strongly while July decreases strongly, they can cancel each other out! Always inspect individual monthly <em>S<sub>g</sub></em> values alongside the overall SMK result.</li>
+            </ul>
+            <h3>Correlated Seasonal MK Test (Hirsch &amp; Slack, 1984)</h3>
+            <p>Standard SMK assumes that the seasons are <strong>independent of one another</strong>. In real climate systems, that is often false: a hot May is frequently followed by a hot June, and a wet July influences August groundwater baseflow. When cross-season correlation exists, standard SMK underestimates variance and produces too many false positives.</p>
+            <p>The <strong>Correlated Seasonal MK (CSMK) test</strong> adds the <strong>covariance term</strong> between every pair of seasons <em>g</em> and <em>h</em>:</p>
+            <div class="example-box">
+              Var(S′) = Σ<sub>g=1 to m</sub> Var(S<sub>g</sub>) + <strong>2 · Σ<sub>g&lt;h</sub> Cov(S<sub>g</sub>, S<sub>h</sub>)</strong>
+            </div>
+            <p>Use <strong>CSMK</strong> whenever working with monthly/seasonal hydro-climatic series where adjacent months are correlated (which is almost always true for temperature, soil moisture, and river flow).</p>
+          </section>
+
+          <!-- ==================== SECTION 5 ==================== -->
+          <section class="article-section" id="step-change">
+            <h2>5. Step Change Tests: <em>Buishand U</em> &amp; <em>Pettitt’s Test</em></h2>
+            <p>Change-point (homogeneity) tests pinpoint the <strong>exact year (<em>K</em>)</strong> when the mean of a time series shifted abruptly. Testing for step changes is essential both for climate regime-shift detection and for data quality control (detecting instrument changes or station relocations).</p>
+
+            <h3>5.1 Pettitt’s Test (Non-Parametric)</h3>
+            <p>Introduced by <strong>Pettitt (1979)</strong>, this rank-based test is completely distribution-free and works well even on skewed rainfall data or series with outliers. For every split point <em>t</em> between year 1 and year <em>n</em>, it computes a Mann–Whitney-style statistic <strong>U<sub>t,n</sub></strong> comparing observations before <em>t</em> with observations after <em>t</em>:</p>
+            <div class="example-box">
+              U<sub>t,n</sub> = Σ<sub>i=1 to t</sub> Σ<sub>j=t+1 to n</sub> sgn(x<sub>i</sub> − x<sub>j</sub>)<br>
+              K<sub>n</sub> = max |U<sub>t,n</sub>| &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; Approx. p ≈ 2 · exp[ −6 · K<sub>n</sub>² / (n³ + n²) ]
+            </div>
+            <ul>
+              <li><strong>Change-point year:</strong> The year <em>t</em> where <strong>|U<sub>t,n</sub>|</strong> reaches its maximum is the most likely abrupt shift year.</li>
+              <li><strong>Interpretation:</strong> If <em>p &lt; 0.05</em>, reject homogeneity—the shift before and after year <em>t</em> is statistically significant.</li>
+            </ul>
+
+            <h3>5.2 Buishand U (and Range) Test (Parametric)</h3>
+            <p>Proposed by <strong>Buishand (1982)</strong>, this test is built on <strong>rescaled adjusted partial sums (S<sub>k</sub>*)</strong> of deviations from the overall mean <em>x̄</em>:</p>
+            <div class="example-box">
+              S<sub>k</sub>* = Σ<sub>i=1 to k</sub> (x<sub>i</sub> − x̄) &nbsp;&nbsp;&nbsp;(for k = 1, 2, …, n; with S<sub>0</sub>* = 0 and S<sub>n</sub>* = 0)<br>
+              <strong>Buishand U statistic:</strong> U = [ n · (n + 1) ]<sup>−1</sup> · Σ<sub>k=1 to n−1</sub> (S<sub>k</sub>* / D<sub>x</sub>)²
+            </div>
+            <p>where <strong>D<sub>x</sub></strong> is the sample standard deviation. (The closely related <strong>Buishand Range test</strong> uses <code>Q / √n</code> and <code>R / √n</code>.) It is especially sensitive to a single step change occurring near the <strong>middle</strong> of the record, and assumes data are approximately normally distributed (independent, identically distributed under H<sub>0</sub>).</p>
+          </section>
+
+          <!-- ==================== SECTION 6 ==================== -->
+          <section class="article-section" id="decision-table">
+            <h2>6. Quick Comparison &amp; <em>Decision Guide</em></h2>
+            <div class="data-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Test Name</th>
+                    <th>Detects</th>
+                    <th>Distribution</th>
+                    <th>Handles Seasonality?</th>
+                    <th>Handles Autocorrelation?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mann–Kendall (MK)</strong></td>
+                    <td>Monotonic trend</td>
+                    <td>Non-parametric</td>
+                    <td>No (annual/single season)</td>
+                    <td>No</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Modified MK (MMK)</strong></td>
+                    <td>Monotonic trend</td>
+                    <td>Non-parametric</td>
+                    <td>No (annual/single season)</td>
+                    <td>Yes (variance correction)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seasonal MK (SMK)</strong></td>
+                    <td>Monotonic trend</td>
+                    <td>Non-parametric</td>
+                    <td>Yes</td>
+                    <td>No (assumes independent seasons)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Correlated SMK</strong></td>
+                    <td>Monotonic trend</td>
+                    <td>Non-parametric</td>
+                    <td>Yes</td>
+                    <td>Yes (cross-season covariance)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pettitt’s Test</strong></td>
+                    <td>Single step change</td>
+                    <td>Non-parametric</td>
+                    <td>No (annual/deseasonalized)</td>
+                    <td>Sensitive if strong</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Buishand U Test</strong></td>
+                    <td>Single step change</td>
+                    <td>Parametric (Normal)</td>
+                    <td>No (annual/deseasonalized)</td>
+                    <td>Sensitive if strong</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="example-box">
+              <strong>Worked Geography Example — Damodar River Pre-Monsoon Flow (1960–2020):</strong><br>
+              1. Check lag-1 autocorrelation → <em>r<sub>1</sub> = 0.41</em> (significant at 95%). Therefore, use <strong>Modified MK</strong> (not ordinary MK) on annual flow.<br>
+              2. Apply <strong>Correlated Seasonal MK</strong> on monthly flows to detect trends across all 12 months while accounting for month-to-month persistence.<br>
+              3. Run <strong>Pettitt’s test</strong> (and cross-check with <strong>Buishand U</strong>) → both identify a significant downward shift in <strong>1991</strong> (<em>p &lt; 0.01</em>), which matches the commissioning of an upstream diversion/regulation project!
+            </div>
+            <p><strong>Software tip:</strong> In Python, install <code>pymannkendall</code> (includes MK, Hamed–Rao MMK, Seasonal MK, and Correlated Seasonal MK) and <code>pyhomogeneity</code> (includes Pettitt’s and Buishand U tests). In R, use <code>modifiedmk</code> and <code>trend</code>.</p>
+          </section>
+
+          <div class="references-box">
+            <h2>References</h2>
+            <ol>
+              <li>Buishand, T. A. (1982). Some methods for testing the homogeneity of rainfall records. <em>Journal of Hydrology</em>, 58(1–2), 11–27.</li>
+              <li>Hamed, K. H., &amp; Rao, A. R. (1998). A modified Mann–Kendall trend test for autocorrelated data. <em>Journal of Hydrology</em>, 204(1–4), 182–196.</li>
+              <li>Hirsch, R. M., Slack, J. R., &amp; Smith, R. A. (1982). Techniques of trend analysis for monthly water quality data. <em>Water Resources Research</em>, 18(1), 107–121.</li>
+              <li>Hirsch, R. M., &amp; Slack, J. R. (1984). A nonparametric trend test for seasonal data with serial dependence. <em>Water Resources Research</em>, 20(6), 727–732.</li>
+              <li>Kendall, M. G. (1975). <em>Rank Correlation Methods</em> (4th ed.). London: Charles Griffin.</li>
+              <li>Mann, H. B. (1945). Nonparametric tests against trend. <em>Econometrica</em>, 13(3), 245–259.</li>
+              <li>Pettitt, A. N. (1979). A non-parametric approach to the change-point problem. <em>Journal of the Royal Statistical Society: Series C</em>, 28(2), 126–135.</li>
+              <li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall’s tau. <em>Journal of the American Statistical Association</em>, 63(324), 1379–1389.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">Explore more quantitative geography</p>
+        <h2>Browse All <em>GeoStat</em> Research Guides</h2>
+        <p>From climate extremes and correlation to chi-square and t-tests — structured for students and researchers.</p>
+        <a href="blogs.html" class="btn btn-cream">Explore All Blogs →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <a href="./" class="footer-brand" aria-label="GeoStat Institute of Skills - Home">
+          <img src="assets/img/logo-icon.png" alt="" class="brand-icon" width="26" height="26">
+          <img src="assets/img/logo-wordmark.png" alt="GeoStat Institute of Skills" class="brand-wordmark">
+        </a>
+        <p>Copyright © 2026 GeoStat Institute of Skills, All rights are reserved</p>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="courses.html">Courses</a>
+        <a href="resources.html">Resources</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
