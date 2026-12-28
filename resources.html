@@ -62,6 +62,120 @@
 
     <section class="section">
       <div class="container">
+        <!-- Pinned Tool: IMD Gridded Rainfall & Temperature CSV Downloader -->
+        <article class="imd-tool-card" id="imd-downloader" aria-label="IMD Gridded Rainfall and Temperature CSV Downloader">
+          <div class="imd-header">
+            <div>
+              <span class="pill pill-crimson">Pinned Tool · Python (imdlib)</span>
+              <h2>IMD Gridded Rainfall &amp; <em>Temperature</em> CSV Downloader</h2>
+              <p>Select a variable, multi-year range, and Latitude/Longitude (single point or bounding box) to generate a ready-to-run Python downloader (<code>.py</code>) or Google Colab notebook (<code>.ipynb</code>) that fetches real IMD Pune gridded data and exports a clean <code>.csv</code>.</p>
+            </div>
+          </div>
+
+          <div class="imd-grid">
+            <div class="imd-group">
+              <h3>1. Variable &amp; Year Range</h3>
+              <div class="imd-var-options" role="radiogroup" aria-label="Select IMD variable">
+                <label class="imd-var-option active">
+                  <input type="radio" name="imd-var" value="rain" checked>
+                  <strong>Rainfall</strong>
+                  <span>0.25° × 0.25° (1901+)</span>
+                </label>
+                <label class="imd-var-option">
+                  <input type="radio" name="imd-var" value="tmax">
+                  <strong>Tmax</strong>
+                  <span>1° × 1° (1951+)</span>
+                </label>
+                <label class="imd-var-option">
+                  <input type="radio" name="imd-var" value="tmin">
+                  <strong>Tmin</strong>
+                  <span>1° × 1° (1951+)</span>
+                </label>
+              </div>
+
+              <div class="form-row-2">
+                <div class="imd-field">
+                  <label for="imd-start-year">Start Year</label>
+                  <input type="number" id="imd-start-year" min="1901" max="2026" value="2020">
+                </div>
+                <div class="imd-field">
+                  <label for="imd-end-year">End Year</label>
+                  <input type="number" id="imd-end-year" min="1901" max="2026" value="2023">
+                </div>
+              </div>
+
+              <div class="imd-field">
+                <label for="imd-preset">Quick Region Preset</label>
+                <select id="imd-preset">
+                  <option value="west_bengal" selected>West Bengal</option>
+                  <option value="darjeeling">Darjeeling &amp; Eastern Himalaya</option>
+                  <option value="igp">Indo-Gangetic Plain</option>
+                  <option value="assam">Assam</option>
+                  <option value="kerala">Kerala</option>
+                  <option value="india">All India (6.5°–38.5°N, 66.5°–100°E)</option>
+                  <option value="custom">Custom Coordinates</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="imd-group">
+              <h3>2. Latitude &amp; Longitude</h3>
+              <div class="imd-mode-toggle" role="group" aria-label="Coordinate selection mode">
+                <button type="button" class="imd-mode-btn active" data-imd-mode="box">Area Range (Box)</button>
+                <button type="button" class="imd-mode-btn" data-imd-mode="point">Single Point</button>
+              </div>
+
+              <div id="imd-box-fields" class="imd-row-4">
+                <div class="imd-field">
+                  <label for="imd-min-lat">Min Lat (°N)</label>
+                  <input type="number" step="0.01" id="imd-min-lat" value="21.5">
+                </div>
+                <div class="imd-field">
+                  <label for="imd-max-lat">Max Lat (°N)</label>
+                  <input type="number" step="0.01" id="imd-max-lat" value="27.3">
+                </div>
+                <div class="imd-field">
+                  <label for="imd-min-lon">Min Lon (°E)</label>
+                  <input type="number" step="0.01" id="imd-min-lon" value="85.8">
+                </div>
+                <div class="imd-field">
+                  <label for="imd-max-lon">Max Lon (°E)</label>
+                  <input type="number" step="0.01" id="imd-max-lon" value="89.9">
+                </div>
+              </div>
+
+              <div id="imd-point-fields" class="form-row-2" hidden>
+                <div class="imd-field">
+                  <label for="imd-lat">Latitude (°N)</label>
+                  <input type="number" step="0.0001" id="imd-lat" value="22.5726">
+                </div>
+                <div class="imd-field">
+                  <label for="imd-lon">Longitude (°E)</label>
+                  <input type="number" step="0.0001" id="imd-lon" value="88.3639">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="imd-summary" id="imd-summary" aria-live="polite"></div>
+          <div class="imd-error" id="imd-error" role="alert"></div>
+
+          <div class="imd-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="imd-download-ipynb">Download Google Colab Notebook (.ipynb) ↓</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="imd-download-py">Download Python Script (.py) ↓</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="imd-copy-btn">Copy Python Code</button>
+          </div>
+
+          <p class="imd-note">
+            <strong>How it works:</strong> Because GitHub Pages is static-only and IMD Pune’s server restricts direct browser downloads, this GUI runs Python’s official <code>imdlib</code> package via either your local Python environment (<code>pip install imdlib pandas numpy xarray</code>) or free <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);text-decoration:underline;font-weight:700;">Google Colab</a> (just upload the <code>.ipynb</code> file, click <em>Runtime → Run all</em>, and your <code>.csv</code> downloads automatically!).
+          </p>
+
+          <details class="imd-preview">
+            <summary>Preview Generated Python Code (<code>imdlib</code>)</summary>
+            <pre><code id="imd-code-preview"></code></pre>
+          </details>
+        </article>
+
         <article class="resource-feature">
           <div class="resource-illustration">
             <svg viewBox="0 0 420 290" width="100%" aria-label="Teaching Aptitude Mock Test Illustration" role="img">
@@ -159,5 +273,8 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  
+  <script src="assets/js/imd-tool.js"></script>
+
 </body>
 </html>
