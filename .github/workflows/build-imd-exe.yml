@@ -40,10 +40,13 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: imd-downloader-v1.0
-          name: GeoStat IMD Gridded Data Downloader v1.0 (Windows .exe)
+          tag_name: imd-downloader-v1.1
+          name: GeoStat IMD Gridded Data Downloader v1.1 (Windows .exe)
           body: |
             Standalone Windows desktop app to download **IMD gridded Rainfall (0.25°), Tmax (1°), and Tmin (1°)** data directly into `.csv` format using Python's `imdlib`.
+
+            **What's new in v1.1:**
+            - Exports in wide CSV format with **`time`** in column A and each grid cell as its own column named **`rain_lat_lon`** (e.g., `rain_23.3_88.0`, `rain_20.5_80.0`, `tmax_22.5_88.0`).
 
             **No Python installation required** — just download `GeoStat_IMD_Downloader.exe` and double-click to run!
             *(If Windows SmartScreen shows a warning because it is an unsigned personal app, click **More info → Run anyway**.)*
