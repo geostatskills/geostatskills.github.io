@@ -3305,3 +3305,137 @@ h1 em, h2 em, h3 em {
   .imd-grid { grid-template-columns: 1fr; }
   .imd-var-options { grid-template-columns: 1fr; }
 }
+/* === Native Firebase Inquiry Form & Admin Inquiries Inbox === */
+.geostat-inquiry-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.inquiry-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 640px) {
+  .inquiry-row-2 { grid-template-columns: 1fr; }
+}
+.inquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.inquiry-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.inquiry-field input,
+.inquiry-field select,
+.inquiry-field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card, #FFFFFF);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.inquiry-field input:focus,
+.inquiry-field select:focus,
+.inquiry-field textarea:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(0, 59, 158, 0.14);
+}
+.inquiry-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+.inquiry-status {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.inquiry-status-success {
+  background: rgba(45, 122, 79, 0.12);
+  border: 1px solid rgba(45, 122, 79, 0.35);
+  color: var(--ink);
+}
+.inquiry-status-error {
+  background: rgba(197, 48, 48, 0.12);
+  border: 1px solid rgba(197, 48, 48, 0.35);
+  color: var(--ink);
+}
+.inquiries-admin-wrap {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.inquiries-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.inquiries-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.inq-filter-btn.active {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: var(--crimson);
+}
+.inquiries-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.inquiries-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.inquiries-table th,
+.inquiries-table td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.inquiries-table th {
+  background: var(--paper);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.inq-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.inq-badge-new {
+  background: rgba(138, 28, 166, 0.14);
+  color: var(--maroon, #8A1CA6);
+}
+.inq-badge-contacted {
+  background: rgba(45, 122, 79, 0.14);
+  color: #2D7A4F;
+}
+.inq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
