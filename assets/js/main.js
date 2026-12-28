@@ -131,6 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
       { type: 'Workshop', cat: 'Statistical & Data Skills', title: 'Advanced Excel for Spatial & Statistical Analysis', desc: 'Pivot tables, automated formulas, demographic & climatic charts, Lorenz curves, and quantitative representation.', url: 'workshop.html', keywords: 'excel data analysis pivot charts toolpak workshop' },
       // Resources (1)
       { type: 'Resource', cat: 'Windows App (.exe)', title: 'GeoStat IMD Gridded Data Downloader (.exe)', desc: 'Standalone shareable Windows app to download IMD Rainfall, Tmax & Tmin into wide CSV (rain_23.3_88.0) — no Python required.', url: 'resources.html#imd-windows-app', keywords: 'imd exe windows app downloader rainfall temperature tmax tmin csv shareable desktop' },
+      
+{ type: 'Resource', cat: 'Windows App (.exe)', title: 'ETCCDI Climate Indices Studio (.exe)', desc: 'Standalone Windows desktop app for computing ETCCDI climate extreme indices from daily rainfall and temperature data.', url: 'resources.html#etccdi-studio-app', keywords: 'etccdi climate indices extreme rainfall temperature studio windows exe app desktop' },
+
     ];
 
     const searchBtn = document.createElement('button');
