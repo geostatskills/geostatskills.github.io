@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application of t-Test: One-Sample, Two Independent &amp; Related Samples | GeoStat Institute of Skills</title>
-  <meta name="description" content="Essential statistical guides and quantitative analysis methods for researchers and students: one-sample, two independent samples, and paired t-tests.">
+  <title>Application of t-Test: One-Sample, Two Independent &amp; Related Samples (Complete SPSS Guide) | GeoStat Institute of Skills</title>
+  <meta name="description" content="Complete guide to One-Sample, Independent Samples, and Paired Samples t-Tests in geography and SPSS — explaining every important term, formula, Levene's test, confidence intervals, effect sizes (Cohen's d, Hedges' g, Glass's delta), diagrams, and worked geographical examples.">
+  <meta name="publish-date" content="20 Dec 2026">
   <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +53,7 @@
           GEOSTAT INSTITUTE BLOGS
         </div>
         <h1>Application of <em>t-Test</em>: One-Sample, Two Independent &amp; Related Samples</h1>
-        <p>Essential statistical guides and quantitative analysis methods for researchers and students.</p>
+        <p>A complete guide explaining every SPSS output term, its use and significance, visual diagrams, and real geographical examples.</p>
       </div>
     </section>
 
@@ -62,93 +63,387 @@
 
         <article class="article-card">
           <p class="intro">
-            The t-test is a fundamental statistical tool used to determine if the means of groups are significantly different from each other. Whether you are conducting research in psychology, medicine, business, or education, understanding the appropriate application of t-tests is essential for accurate data analysis.
+            The <strong>t-test</strong> (introduced by William Sealy Gosset under the pen name <em>Student</em>, 1908) is one of the most widely used parametric tests in geography, environmental science, education, and social research. It tests whether an observed difference between means is large enough to be statistically meaningful rather than a result of random sampling chance.
           </p>
 
-          <section class="article-section">
-            <h2>1. One-Sample <em>t-Test</em></h2>
-            <h3>Application</h3>
-            <p>The one-sample t-test is used when you want to compare the mean of a single sample to a known value or population mean. This test determines if the sample mean is statistically different from the benchmark.</p>
+          <div class="example-box" style="margin-top:0;margin-bottom:2rem;">
+            <strong style="color:var(--maroon);display:block;margin-bottom:0.45rem;">Quick Navigation</strong>
+            <ol style="margin:0;padding-left:1.3rem;">
+              <li><a href="#key-terms" style="color:var(--crimson);text-decoration:underline;">Important Terms in t-Test &amp; SPSS Output (Use &amp; Significance)</a></li>
+              <li><a href="#diagrams" style="color:var(--crimson);text-decoration:underline;">Visual Diagrams: t-Distribution &amp; Choosing the Right t-Test</a></li>
+              <li><a href="#one-sample" style="color:var(--crimson);text-decoration:underline;">One-Sample t-Test (SPSS Output + Geography Example)</a></li>
+              <li><a href="#independent" style="color:var(--crimson);text-decoration:underline;">Two Independent Samples t-Test (SPSS Output + Levene’s Test + Geography Example)</a></li>
+              <li><a href="#paired" style="color:var(--crimson);text-decoration:underline;">Two Related Samples / Paired t-Test (SPSS Output + Geography Example)</a></li>
+              <li><a href="#summary" style="color:var(--crimson);text-decoration:underline;">Quick Comparison Table &amp; Effect Size Benchmarks</a></li>
+            </ol>
+          </div>
 
-            <h3>Example</h3>
-            <div class="example-box">
-              Suppose you want to know if the average exam score of your class is different from the national average score of 75. You would collect your students’ scores and perform a one-sample t-test to compare the class mean to 75.
+          <!-- ==================== SECTION 1: IMPORTANT TERMS ==================== -->
+          <section class="article-section" id="key-terms">
+            <h2>1. Important Terms in <em>t-Test</em> &amp; SPSS Output</h2>
+            <p>When you run any t-test in IBM SPSS Statistics, R, or Python, the output tables include several key statistical terms. Understanding each term—what it measures, how it is used, and why it matters—is essential for accurate interpretation and thesis/paper writing.</p>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>What It Means</th>
+                    <th>Use &amp; Significance in t-Test</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>N</td>
+                    <td>Number of valid observations (sample size) in each group or pair.</td>
+                    <td>Larger <em>N</em> increases statistical power and reduces standard error. Also determines degrees of freedom (<em>df</em>).</td>
+                  </tr>
+                  <tr>
+                    <td>Mean (x̄)</td>
+                    <td>Arithmetic average of observations in a group.</td>
+                    <td>Central value being compared across a benchmark (One-Sample), two groups (Independent), or two time points (Paired).</td>
+                  </tr>
+                  <tr>
+                    <td>Std. Deviation (SD)</td>
+                    <td>Spread/dispersion of individual observations around the group mean.</td>
+                    <td>High SD means values vary widely; affects both the denominator of <em>t</em> and effect size calculations.</td>
+                  </tr>
+                  <tr>
+                    <td>Std. Error Mean (SE)</td>
+                    <td>SD divided by √N; expected fluctuation of the sample mean across repeated samples.</td>
+                    <td>Directly measures the precision of the sample mean. Smaller SE yields a narrower confidence interval and stronger <em>t</em>.</td>
+                  </tr>
+                  <tr>
+                    <td>Test Value (μ₀)</td>
+                    <td>Known benchmark or hypothesised population mean (One-Sample t-test).</td>
+                    <td>Sets the null hypothesis value (e.g., long-term rainfall normal = 1200 mm, or SPSS default = 0).</td>
+                  </tr>
+                  <tr>
+                    <td>Mean Difference</td>
+                    <td>Observed gap between the two means being compared (e.g., x̄₁ − x̄₂ or x̄ − μ₀).</td>
+                    <td>Shows the raw magnitude and direction of the difference in original units (mm, °C, %, marks).</td>
+                  </tr>
+                  <tr>
+                    <td>Std. Error Difference</td>
+                    <td>Standard error of the difference between two group means (Independent t-test).</td>
+                    <td>Forms the denominator of the t-ratio: <em>t = Mean Difference / SE Difference</em>.</td>
+                  </tr>
+                  <tr>
+                    <td>t-statistic (t)</td>
+                    <td>Ratio of the observed mean difference to the expected sampling variability (SE).</td>
+                    <td>Measures how many standard errors the difference lies from zero. Larger |<em>t</em>| means stronger evidence against H₀. The sign (+ or −) shows direction.</td>
+                  </tr>
+                  <tr>
+                    <td>Degrees of Freedom (df)</td>
+                    <td>Number of independent values free to vary in estimating variance.</td>
+                    <td>Determines the exact shape of the t-curve and critical value: <em>N − 1</em> (One-Sample &amp; Paired), <em>N₁ + N₂ − 2</em> (Independent, equal variances), or Welch–Satterthwaite fractional <em>df</em> (unequal variances).</td>
+                  </tr>
+                  <tr>
+                    <td>Sig. (2-tailed) / p-value</td>
+                    <td>Probability of observing a |<em>t</em>| this extreme (or more) if H₀ were actually true.</td>
+                    <td>Primary decision rule: if <strong>p &lt; 0.05</strong>, reject H₀ (statistically significant difference). If <strong>p ≥ 0.05</strong>, fail to reject H₀.</td>
+                  </tr>
+                  <tr>
+                    <td>95% Confidence Interval (Lower &amp; Upper)</td>
+                    <td>Range likely to contain the true population mean difference with 95% confidence.</td>
+                    <td>If the interval <strong>does NOT cross 0</strong> (both bounds positive or both negative), the difference is significant at α = 0.05. Also conveys estimation precision.</td>
+                  </tr>
+                  <tr>
+                    <td>Levene’s Test (F &amp; Sig.)</td>
+                    <td>Tests homogeneity of variances (H₀: σ₁² = σ₂²) in Independent Samples t-test.</td>
+                    <td>If <strong>Sig. &gt; 0.05</strong>, read the <em>Equal variances assumed</em> row. If <strong>Sig. ≤ 0.05</strong>, read the <em>Equal variances not assumed</em> (Welch’s t-test) row.</td>
+                  </tr>
+                  <tr>
+                    <td>Paired Samples Correlation (r &amp; Sig.)</td>
+                    <td>Pearson correlation between the two paired measurements (e.g., pre &amp; post).</td>
+                    <td>Shows how strongly paired observations move together; positive correlation typically reduces error variance and boosts power of the paired test.</td>
+                  </tr>
+                  <tr>
+                    <td>Standardizer</td>
+                    <td>Denominator (standard deviation variant) used to calculate standardized effect sizes in SPSS.</td>
+                    <td>Uses sample SD (One-Sample), SD of mean differences (Paired), pooled SD (Cohen’s d &amp; Hedges’ g), or control group SD (Glass’s delta).</td>
+                  </tr>
+                  <tr>
+                    <td>Cohen’s d</td>
+                    <td>Standardized mean difference: <em>Mean Diff / SD (or pooled SD)</em>.</td>
+                    <td>Measures <strong>practical significance</strong> independent of sample size: ~0.2 small, ~0.5 medium, ≥0.8 large effect (Cohen, 1988).</td>
+                  </tr>
+                  <tr>
+                    <td>Hedges’ Correction (g)</td>
+                    <td>Bias-corrected version of Cohen’s d using a small-sample adjustment factor.</td>
+                    <td>Preferred when sample sizes are small (roughly <strong>N &lt; 20</strong> per group), because Cohen’s d slightly overestimates the effect in small samples (Hedges, 1981).</td>
+                  </tr>
+                  <tr>
+                    <td>Glass’s Delta (Δ)</td>
+                    <td>Uses only the <strong>control/reference group’s SD</strong> as the standardizer (Independent t-test).</td>
+                    <td>Best when group variances are very unequal or an intervention changes both the mean and spread of the experimental group.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-
-            <h3>Assumptions</h3>
-            <ul>
-              <li>The sample is randomly selected.</li>
-              <li>The data are approximately normally distributed.</li>
-              <li>The scale of measurement is interval or ratio.</li>
-            </ul>
-
-            <h3>Use Cases</h3>
-            <ul>
-              <li>Quality control in manufacturing.</li>
-              <li>Educational assessment.</li>
-              <li>Clinical studies comparing treatment outcomes to established standards.</li>
-            </ul>
           </section>
 
-          <section class="article-section">
-            <h2>2. Two Independent Samples <em>t-Test</em></h2>
-            <h3>Application</h3>
-            <p>The two independent samples t-test (also called the unpaired t-test) compares the means of two unrelated groups. It’s used to identify if there is a significant difference between them.</p>
+          <!-- ==================== SECTION 2: VISUAL DIAGRAMS ==================== -->
+          <section class="article-section" id="diagrams">
+            <h2>2. Visual <em>Diagrams</em></h2>
 
-            <h3>Example</h3>
-            <div class="example-box">
-              A researcher wants to compare the test scores of males (Group A) and females (Group B) in a science class. This requires a two independent samples t-test as the groups are separate.
+            <h4 class="sub-heading">Diagram A: Two-Tailed t-Distribution &amp; Rejection Regions (α = 0.05)</h4>
+            <p>The t-distribution is symmetric and bell-shaped around <strong>t = 0</strong> (the null hypothesis of no difference). When the calculated |<em>t</em>| falls inside the shaded rejection tails beyond ±t<sub>critical</sub>, the p-value drops below 0.05 and we reject H₀.</p>
+
+            <div style="margin:1.25rem 0 1.75rem;padding:1.25rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);">
+              <svg viewBox="0 0 640 270" width="100%" role="img" aria-label="Symmetric t-distribution curve showing 95 percent fail to reject region and two shaded 2.5 percent rejection tails">
+                <!-- Baseline -->
+                <line x1="30" y1="205" x2="610" y2="205" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+                <!-- Left Rejection Tail -->
+                <path d="M40,204 C80,203 115,196 150,164 L150,205 L40,205 Z" fill="#8A1CA6" fill-opacity="0.38"/>
+                <!-- Right Rejection Tail -->
+                <path d="M490,164 C525,196 560,203 600,204 L600,205 L490,205 Z" fill="#8A1CA6" fill-opacity="0.38"/>
+                <!-- Center Bell Curve -->
+                <path d="M40,204 C80,203 115,196 150,164 C195,120 250,40 320,40 C390,40 445,120 490,164 C525,196 560,203 600,204" fill="none" stroke="#003B9E" stroke-width="3.2"/>
+                <!-- Critical lines -->
+                <line x1="150" y1="125" x2="150" y2="210" stroke="#8A1CA6" stroke-width="2" stroke-dasharray="5,4"/>
+                <line x1="490" y1="125" x2="490" y2="210" stroke="#8A1CA6" stroke-width="2" stroke-dasharray="5,4"/>
+                <!-- Center line t=0 -->
+                <line x1="320" y1="40" x2="320" y2="210" stroke="#003B9E" stroke-width="1.5" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+                <!-- Labels -->
+                <g font-family="Manrope, sans-serif" text-anchor="middle">
+                  <text x="320" y="135" font-size="14" font-weight="800" fill="#003B9E">Fail to Reject H₀</text>
+                  <text x="320" y="155" font-size="12" font-weight="600" fill="#4A566B">95% Confidence Region (p ≥ 0.05)</text>
+                  <text x="95" y="148" font-size="11.5" font-weight="800" fill="#8A1CA6">Reject H₀</text>
+                  <text x="95" y="164" font-size="10.5" font-weight="600" fill="#8A1CA6">α/2 = 0.025</text>
+                  <text x="545" y="148" font-size="11.5" font-weight="800" fill="#8A1CA6">Reject H₀</text>
+                  <text x="545" y="164" font-size="10.5" font-weight="600" fill="#8A1CA6">α/2 = 0.025</text>
+                  <text x="150" y="228" font-size="12" font-weight="700" fill="#8A1CA6">−t critical</text>
+                  <text x="320" y="228" font-size="12" font-weight="800" fill="#003B9E">t = 0 (H₀)</text>
+                  <text x="490" y="228" font-size="12" font-weight="700" fill="#8A1CA6">+t critical</text>
+                  <text x="320" y="254" font-size="11" font-weight="600" fill="#4A566B">Example: For df = 20 (two-tailed, α = 0.05), ±t critical = ±2.086. Observed t = −2.268 falls in the left tail → Significant!</text>
+                </g>
+              </svg>
             </div>
 
-            <h3>Assumptions</h3>
-            <ul>
-              <li>The two groups are independent.</li>
-              <li>The samples are randomly drawn.</li>
-              <li>Both samples are approximately normally distributed.</li>
-              <li>Homogeneity of variances (standard t-test version).</li>
-            </ul>
+            <h4 class="sub-heading">Diagram B: Choosing the Right Type of t-Test</h4>
+            <div style="margin:1.25rem 0 0.5rem;padding:1.25rem;border-radius:16px;background:var(--paper);border:1px solid var(--line);">
+              <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="Diagram comparing One-Sample, Independent Samples, and Paired Samples t-test structures">
+                <!-- Box 1: One-Sample -->
+                <rect x="10" y="15" width="206" height="155" rx="14" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="113" y="42" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#003B9E" text-anchor="middle">1. One-Sample t-Test</text>
+                <rect x="35" y="60" width="66" height="44" rx="8" fill="#EBF0FA" stroke="#003B9E" stroke-width="1.5"/>
+                <text x="68" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#003B9E" text-anchor="middle">1 Sample</text>
+                <text x="115" y="86" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#8A1CA6" text-anchor="middle">vs</text>
+                <rect x="129" y="60" width="66" height="44" rx="8" fill="#F4EAF8" stroke="#8A1CA6" stroke-width="1.5"/>
+                <text x="162" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A1CA6" text-anchor="middle">μ₀ Value</text>
+                <text x="113" y="130" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#4A566B" text-anchor="middle">df = N − 1</text>
+                <text x="113" y="148" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Sample mean vs benchmark</text>
 
-            <h3>Use Cases</h3>
-            <ul>
-              <li>Comparing treatment and control groups in medical trials.</li>
-              <li>Evaluating gender differences in academic performance.</li>
-              <li>Assessing outcomes of two different marketing strategies.</li>
-            </ul>
+                <!-- Box 2: Independent -->
+                <rect x="237" y="15" width="206" height="155" rx="14" fill="#FFFFFF" stroke="#8A1CA6" stroke-width="2"/>
+                <text x="340" y="42" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#8A1CA6" text-anchor="middle">2. Independent t-Test</text>
+                <rect x="262" y="60" width="66" height="44" rx="8" fill="#EBF0FA" stroke="#003B9E" stroke-width="1.5"/>
+                <text x="295" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#003B9E" text-anchor="middle">Group A</text>
+                <text x="342" y="86" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#8A1CA6" text-anchor="middle">≠</text>
+                <rect x="356" y="60" width="66" height="44" rx="8" fill="#F4EAF8" stroke="#8A1CA6" stroke-width="1.5"/>
+                <text x="389" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A1CA6" text-anchor="middle">Group B</text>
+                <text x="340" y="130" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#4A566B" text-anchor="middle">df = N₁ + N₂ − 2</text>
+                <text x="340" y="148" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Two unrelated groups + Levene’s</text>
+
+                <!-- Box 3: Paired -->
+                <rect x="464" y="15" width="206" height="155" rx="14" fill="#FFFFFF" stroke="#003B9E" stroke-width="2"/>
+                <text x="567" y="42" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#003B9E" text-anchor="middle">3. Paired t-Test</text>
+                <rect x="489" y="60" width="66" height="44" rx="8" fill="#EBF0FA" stroke="#003B9E" stroke-width="1.5"/>
+                <text x="522" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#003B9E" text-anchor="middle">Before</text>
+                <text x="567" y="86" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#8A1CA6" text-anchor="middle">→</text>
+                <rect x="583" y="60" width="66" height="44" rx="8" fill="#F4EAF8" stroke="#8A1CA6" stroke-width="1.5"/>
+                <text x="616" y="86" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A1CA6" text-anchor="middle">After</text>
+                <text x="567" y="130" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#4A566B" text-anchor="middle">df = n pairs − 1</text>
+                <text x="567" y="148" font-family="Manrope, sans-serif" font-size="10" fill="#4A566B" text-anchor="middle">Same sites/subjects measured twice</text>
+              </svg>
+            </div>
           </section>
 
-          <section class="article-section">
-            <h2>3. Two Related Samples <em>t-Test</em> (Paired t-Test)</h2>
-            <h3>Application</h3>
-            <p>The paired t-test (or two related samples t-test) is applied when the same group is measured twice, such as before and after an intervention, or when the samples are matched pairs.</p>
-
-            <h3>Example</h3>
-            <div class="example-box">
-              Suppose a group of students takes a math test before and after attending a tutoring program. Their scores from both sessions are paired and analyzed for improvement using a paired t-test.
+          <!-- ==================== SECTION 3: ONE-SAMPLE t-TEST ==================== -->
+          <section class="article-section" id="one-sample">
+            <h2>3. One-Sample <em>t-Test</em></h2>
+            <p>The one-sample t-test compares the mean of a single sample to a known population mean or benchmark value (μ₀).</p>
+            <div class="formula-box">
+              t = (x̄ − μ₀) / (s / √N), &nbsp;&nbsp; df = N − 1
             </div>
-
             <h3>Assumptions</h3>
             <ul>
-              <li>Data pairs are dependent (matched or repeated measures).</li>
-              <li>Differences between pairs are approximately normally distributed.</li>
-              <li>The sample is random.</li>
+              <li>The sample is randomly selected and observations are independent.</li>
+              <li>The variable is measured on an interval or ratio scale.</li>
+              <li>Data are approximately normally distributed (especially important when N &lt; 30).</li>
             </ul>
 
-            <h3>Use Cases</h3>
+            <h3>Real SPSS Output Example (One-Sample t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-one-sample-spss.png" alt="SPSS One-Sample t-Test output table showing Statistics, Test Value 0, t = 22.024, df = 10, p less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>N / Mean / SD / SE</td><td>11 / 67.73 / 10.199 / 3.075</td><td>Average Math Score is 67.73 across 11 students, with an expected sampling error (SE) of 3.075.</td></tr>
+                  <tr><td>Test Value</td><td>0</td><td>Benchmark mean tested against (H₀: μ = 0). Always enter a meaningful real-world benchmark in SPSS!</td></tr>
+                  <tr><td>t &amp; df</td><td>t = 22.024, df = 10</td><td>Sample mean sits 22.024 standard errors above 0 (67.727 ÷ 3.075 ≈ 22.024) with df = 11 − 1 = 10.</td></tr>
+                  <tr><td>Sig. (2-tailed)</td><td>&lt; .001</td><td>Well below 0.05 → reject H₀; mean score differs significantly from 0.</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[60.88, 74.58]</td><td>Does not contain 0, confirming statistical significance.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g</td><td>6.641 / 6.128</td><td>Standardizer = sample SD (10.199). Hedges’ correction adjusts for the small sample (N = 11).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Rainfall Normal Check:</strong> A climatologist records annual rainfall at <strong>N = 15</strong> stations in a river basin and obtains a mean of <strong>x̄ = 1285 mm</strong> (SD = 120 mm, SE = 30.98 mm). Comparing against the 30-year climatological normal <strong>μ₀ = 1200 mm</strong> gives <em>t(14) = (1285 − 1200) / 30.98 = 2.74, p = 0.016</em>. Since <em>p &lt; 0.05</em>, the basin’s recent mean rainfall differs significantly from the long-term normal (Cohen’s <em>d</em> = 85 / 120 = <strong>0.71</strong>, a medium-to-large shift). <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 4: INDEPENDENT SAMPLES t-TEST ==================== -->
+          <section class="article-section" id="independent">
+            <h2>4. Two Independent Samples <em>t-Test</em></h2>
+            <p>The independent samples (unpaired) t-test compares the means of two <strong>unrelated, separate groups</strong>. When variances are equal, it uses the pooled-variance t-test; when unequal, it uses <strong>Welch’s t-test</strong>.</p>
+            <div class="formula-box">
+              t = (x̄₁ − x̄₂) / SE<sub>diff</sub>, &nbsp;&nbsp; df = N₁ + N₂ − 2 (equal variances)
+            </div>
+            <h3>Assumptions</h3>
             <ul>
-              <li>Pre-test/post-test designs in psychology, education, and healthcare.</li>
-              <li>Repeated measurements on the same subjects.</li>
-              <li>Before-and-after studies in product testing.</li>
+              <li>The two groups are completely independent (no overlapping cases).</li>
+              <li>Dependent variable is continuous (interval/ratio) and roughly normal within each group.</li>
+              <li><strong>Homogeneity of variances</strong> checked via <strong>Levene’s Test</strong> (if <em>Sig. &gt; 0.05</em>, equal variances assumed; if <em>Sig. ≤ 0.05</em>, use Welch’s row).</li>
             </ul>
+
+            <h3>Real SPSS Output Example (Independent Samples t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-independent-spss.jpg" alt="SPSS Independent Samples t-Test output showing Group Statistics, Levene's Test F=1.463 Sig=.241, t=-2.268, df=20, Sig=.035, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Group Means (N = 11 each)</td><td>55.73 vs. 67.73</td><td>Second Batch scored 12.00 points higher on average than First Batch (55.73 − 67.73 = −12.000).</td></tr>
+                  <tr><td>Levene’s Test (F, Sig.)</td><td>F = 1.463, Sig. = .241</td><td>Since <strong>.241 &gt; 0.05</strong>, variances are approximately equal → read the top row (<em>Equal variances assumed</em>).</td></tr>
+                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −2.268, df = 20, p = .035</td><td>Since <strong>.035 &lt; 0.05</strong>, reject H₀ — the two batches differ significantly in Math Score. (Welch’s row gives nearly identical p = .036, df = 18.093.)</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[−23.039, −0.961]</td><td>Both bounds are negative (does not cross 0), confirming Second Batch scored significantly higher.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g / Glass’s Δ</td><td>−0.967 / −0.930 / −1.177</td><td>|d| &gt; 0.8 indicates a <strong>large</strong> practical effect! Hedges’ g (−0.930) is ideal here because N = 11 per group (&lt; 20).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Land-Use &amp; Soil Carbon:</strong> A soil geographer measures soil organic carbon (%) at <strong>12 forested plots</strong> (mean = 2.85%, SD = 0.42) and <strong>12 cultivated plots</strong> (mean = 1.72%, SD = 0.38). Levene’s test is non-significant (<em>p</em> = 0.62), so equal variances are assumed: <em>t(22) = 6.91, p &lt; 0.001</em>. Forest soils hold significantly more organic carbon than cultivated plots, with a very large effect size. <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 5: PAIRED SAMPLES t-TEST ==================== -->
+          <section class="article-section" id="paired">
+            <h2>5. Two Related Samples (<em>Paired</em>) t-Test</h2>
+            <p>The paired-samples t-test compares two measurements taken on the <strong>same subjects, sites, or matched pairs</strong> (such as before-and-after monitoring or seasonal observations).</p>
+            <div class="formula-box">
+              t = d̄ / (s<sub>d</sub> / √n), &nbsp;&nbsp; df = n − 1
+            </div>
+            <p>where <strong>d̄</strong> is the mean of the paired differences, <strong>s<sub>d</sub></strong> is the SD of the differences, and <strong>n</strong> is the number of pairs.</p>
+
+            <h3>Real SPSS Output Example (Paired Samples t-Test)</h3>
+            <div style="margin:1rem 0 1.25rem;padding:0.75rem;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);">
+              <img src="assets/img/ttest-paired-spss.jpg" alt="SPSS Paired Samples t-Test output showing Pre-test 54.93 vs Final Exam 75.43, Correlation .258, Mean Difference -20.500, t=-5.870, df=13, Sig. less than .001, and Effect Sizes" style="width:100%;height:auto;border-radius:8px;">
+            </div>
+
+            <h3>How to Read Every Key Value in the Output</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>SPSS Statistic</th>
+                    <th>Output Value</th>
+                    <th>Interpretation &amp; Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Pre-test vs. Final (N = 14)</td><td>54.93 vs. 75.43</td><td>Students improved by an average of <strong>+20.50 points</strong> (Pre − Final = −20.500).</td></tr>
+                  <tr><td>Paired Correlation (r, Sig.)</td><td>r = .258, Sig. = .374</td><td>Weak positive, non-significant correlation between pre-test and final scores.</td></tr>
+                  <tr><td>Paired Diff. SD &amp; SE</td><td>SD = 13.066, SE = 3.492</td><td>Spread of the individual score changes around −20.500 (13.066 ÷ √14 = 3.492).</td></tr>
+                  <tr><td>t, df &amp; Sig. (2-tailed)</td><td>t = −5.870, df = 13, p &lt; .001</td><td>Highly significant improvement (p &lt; 0.001) after the intervention/course.</td></tr>
+                  <tr><td>95% CI of Difference</td><td>[−28.044, −12.956]</td><td>Entirely below 0 — true mean gain lies between 12.96 and 28.04 points.</td></tr>
+                  <tr><td>Cohen’s d / Hedges’ g</td><td>−1.569 / −1.523</td><td>|d| &gt; 0.8 indicates a <strong>very large</strong> practical effect of the teaching programme.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Geography Research Example</h3>
+            <div class="example-box">
+              <strong>Seasonal Groundwater Monitoring:</strong> A hydrogeologist measures water-table depth (metres below ground level) at the <strong>same 14 observation wells</strong> during pre-monsoon (mean = 11.4 m) and post-monsoon (mean = 6.9 m). The mean paired change is <strong>−4.5 m</strong> (s<sub>d</sub> = 2.1 m, SE = 0.56 m), giving <em>t(13) = 8.02, p &lt; 0.001</em>. Monsoon recharge significantly raised the groundwater table across the basin. <em>(Illustrative geographical values.)</em>
+            </div>
+          </section>
+
+          <!-- ==================== SECTION 6: SUMMARY TABLE ==================== -->
+          <section class="article-section" id="summary">
+            <h2>6. Quick Summary &amp; <em>Effect Size Benchmarks</em></h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Test Type</th>
+                    <th>Samples / Groups</th>
+                    <th>df Formula</th>
+                    <th>Key Extra Check</th>
+                    <th>Geography Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>One-Sample</td>
+                    <td>1 sample vs. known μ₀</td>
+                    <td>N − 1</td>
+                    <td>Choose meaningful μ₀</td>
+                    <td>Basin rainfall vs. 30-year normal</td>
+                  </tr>
+                  <tr>
+                    <td>Independent Samples</td>
+                    <td>2 unrelated groups</td>
+                    <td>N₁ + N₂ − 2 (or Welch df)</td>
+                    <td>Levene’s Test (equality of variances)</td>
+                    <td>Soil carbon: Forest vs. Cropland</td>
+                  </tr>
+                  <tr>
+                    <td>Paired Samples</td>
+                    <td>Same units measured twice</td>
+                    <td>n pairs − 1</td>
+                    <td>Normality of <em>differences</em></td>
+                    <td>Pre- vs. post-monsoon well depth</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Cohen’s d / Hedges’ g Benchmarks (Cohen, 1988):</strong> |d| ≈ <strong>0.20</strong> = Small effect &nbsp;·&nbsp; |d| ≈ <strong>0.50</strong> = Medium effect &nbsp;·&nbsp; |d| ≥ <strong>0.80</strong> = Large effect. Always report <em>t</em>, <em>df</em>, <em>p-value</em>, <em>95% CI</em>, and an <em>effect size</em> together in research papers (e.g., <em>t(20) = −2.27, p = .035, 95% CI [−23.04, −0.96], Hedges’ g = −0.93</em>).</p>
           </section>
 
           <div class="references-box">
             <h2>References</h2>
             <ol>
-              <li>Field, A. (2013). <em>Discovering Statistics Using IBM SPSS Statistics</em> (4th ed.). SAGE Publications.</li>
-              <li>Trochim, W. M. (2020). <em>Research Methods Knowledge Base.</em></li>
-              <li><a href="https://conjointly.com/kb/t-test/" target="_blank" rel="noopener noreferrer">https://conjointly.com/kb/t-test/</a></li>
-              <li>Lane, D. M. (2023). <em>HyperStat Online: An Introductory Statistics Textbook and Discussion of Key Concepts.</em></li>
-              <li><a href="http://davidmlane.com/hyperstat/" target="_blank" rel="noopener noreferrer">http://davidmlane.com/hyperstat/</a></li>
+              <li>Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum.</li>
+              <li>Field, A. (2018). <em>Discovering Statistics Using IBM SPSS Statistics</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Hedges, L. V. (1981). Distribution theory for Glass’s estimator of effect size and related estimators. <em>Journal of Educational Statistics</em>, 6(2), 107–128.</li>
+              <li>Levene, H. (1960). Robust tests for equality of variances. In I. Olkin et al. (Eds.), <em>Contributions to Probability and Statistics</em> (pp. 278–292). Stanford University Press.</li>
+              <li>Rogerson, P. A. (2019). <em>Statistical Methods for Geography: A Student’s Guide</em> (5th ed.). London: SAGE Publications.</li>
+              <li>Student [Gosset, W. S.]. (1908). The probable error of a mean. <em>Biometrika</em>, 6(1), 1–25.</li>
+              <li>Welch, B. L. (1947). The generalization of ‘Student’s’ problem when several different population variances are involved. <em>Biometrika</em>, 34(1/2), 28–35.</li>
             </ol>
           </div>
         </article>
@@ -159,7 +454,7 @@
       <div class="container">
         <p class="kicker">Learn statistics hands-on</p>
         <h2>Master SPSS &amp; <em>Quantitative</em> Research</h2>
-        <p>Practice hypothesis testing, regression, PCA, and spatial statistics with guided datasets.</p>
+        <p>Practice t-tests, ANOVA, chi-square, correlation, and regression with real guided datasets.</p>
         <a href="workshop.html" class="btn btn-cream">Explore Skill Workshops →</a>
       </div>
     </section>
