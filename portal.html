@@ -33,7 +33,7 @@
         </ul>
       </nav>
 
-      <a href="https://forms.gle/hEpAgERoR7WgzBgS7" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <a href="contact.html#inquiry-form" class="nav-cta">
         Admissions Open ↗
       </a>
 
@@ -178,6 +178,27 @@
                 <label>Optional Link<input type="url" id="admin-ann-link" placeholder="https://..."></label>
                 <button type="submit" class="btn btn-primary btn-sm">Post Announcement</button>
               </form>
+            </div>
+
+            <div class="inquiries-admin-wrap">
+              <div class="inquiries-toolbar">
+                <div>
+                  <h3 style="margin:0;">Student Inquiries &amp; Admissions <span id="inq-new-count" class="inq-badge inq-badge-new" style="margin-left:0.4rem;">0 new</span></h3>
+                  <p class="sub" style="margin:0.25rem 0 0;">Stored privately in Cloud Firestore (<code>inquiries</code>).</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+                  <div class="inquiries-filters">
+                    <button type="button" class="btn btn-secondary btn-sm inq-filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="btn btn-secondary btn-sm inq-filter-btn" data-filter="new">New</button>
+                    <button type="button" class="btn btn-secondary btn-sm inq-filter-btn" data-filter="contacted">Contacted</button>
+                  </div>
+                  <button type="button" id="inq-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+                  <button type="button" id="inq-export-csv-btn" class="btn btn-primary btn-sm">Export CSV</button>
+                </div>
+              </div>
+              <div id="inquiries-list" class="inquiries-table-wrap">
+                <p style="padding:1rem;margin:0;color:var(--muted);">Loading inquiries...</p>
+              </div>
             </div>
           </section>
         </div>
