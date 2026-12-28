@@ -579,6 +579,179 @@ if (!isConfigured) {
     }
   });
 
+  // Admin Inquiries & Admissions Inbox
+  let allInquiries = [];
+  let inqFilter = 'all';
+
+  const renderInquiries = () => {
+    const list = el('inquiries-list');
+    const badge = el('inq-new-count');
+    const newCount = allInquiries.filter((i) => (i.status || 'new') === 'new').length;
+    if (badge) badge.textContent = `${newCount} new`;
+    if (!list) return;
+
+    const visible = allInquiries.filter((i) => {
+      const st = i.status || 'new';
+      if (inqFilter === 'new') return st === 'new';
+      if (inqFilter === 'contacted') return st === 'contacted';
+      return true;
+    });
+
+    if (visible.length === 0) {
+      list.innerHTML = `<p style="padding:1rem;margin:0;color:var(--muted);">No inquiries match this filter.</p>`;
+      return;
+    }
+
+    const rows = visible
+      .map((inq) => {
+        const st = inq.status === 'contacted' ? 'contacted' : 'new';
+        const badgeClass = st === 'contacted' ? 'inq-badge-contacted' : 'inq-badge-new';
+        const toggleLabel = st === 'contacted' ? 'Reopen' : 'Mark Contacted';
+        const nextStatus = st === 'contacted' ? 'new' : 'contacted';
+        const contactParts = [];
+        if (inq.email) {
+          contactParts.push(
+            `<a href="mailto:${escapeHtml(inq.email)}">${escapeHtml(inq.email)}</a>`
+          );
+        }
+        if (inq.phone) {
+          contactParts.push(`<span>${escapeHtml(inq.phone)}</span>`);
+        }
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${escapeHtml(formatDate(inq.createdAt))}</td>
+            <td><strong>${escapeHtml(inq.name || '—')}</strong></td>
+            <td>${contactParts.join('<br>') || '—'}</td>
+            <td>${escapeHtml(inq.topic || 'General Inquiry')}</td>
+            <td style="min-width:200px;white-space:pre-wrap;">${escapeHtml(inq.message || '—')}</td>
+            <td><span class="inq-badge ${badgeClass}">${escapeHtml(st)}</span></td>
+            <td>
+              <div class="inq-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-inq-toggle="${escapeHtml(inq.id)}" data-next-status="${nextStatus}">${toggleLabel}</button>
+                <button type="button" class="comment-delete" data-inq-del="${escapeHtml(inq.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    list.innerHTML = `
+      <table class="inquiries-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Topic</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  };
+
+  const loadInquiries = async () => {
+    if (!isAdmin) return;
+    const list = el('inquiries-list');
+    if (list) list.innerHTML = `<p style="padding:1rem;margin:0;color:var(--muted);">Loading inquiries...</p>`;
+    try {
+      const snap = await getDocs(
+        query(collection(db, 'inquiries'), orderBy('createdAt', 'desc'))
+      );
+      allInquiries = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderInquiries();
+    } catch (err) {
+      if (list) {
+        list.innerHTML = `<p style="padding:1rem;margin:0;color:var(--muted);">Unable to load inquiries: ${escapeHtml(err.message)}</p>`;
+      }
+      setToast(`Could not load inquiries: ${err.message}`, true);
+    }
+  };
+
+  document.querySelectorAll('.inq-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inqFilter = btn.getAttribute('data-filter') || 'all';
+      document.querySelectorAll('.inq-filter-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      renderInquiries();
+    });
+  });
+
+  el('inq-refresh-btn')?.addEventListener('click', () => loadInquiries());
+
+  el('inq-export-csv-btn')?.addEventListener('click', () => {
+    if (!allInquiries.length) {
+      setToast('No inquiries to export.', true);
+      return;
+    }
+    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const header = ['Date', 'Name', 'Email', 'Phone', 'Topic', 'Message', 'Source Page', 'Status'];
+    const lines = [
+      header.map(csvCell).join(','),
+      ...allInquiries.map((i) =>
+        [
+          formatDate(i.createdAt),
+          i.name || '',
+          i.email || '',
+          i.phone || '',
+          i.topic || '',
+          i.message || '',
+          i.sourcePage || '',
+          i.status || 'new',
+        ]
+          .map(csvCell)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'geostat-inquiries.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setToast('Exported geostat-inquiries.csv');
+  });
+
+  el('inquiries-list')?.addEventListener('click', async (e) => {
+    const toggleBtn = e.target.closest('[data-inq-toggle]');
+    if (toggleBtn) {
+      const id = toggleBtn.getAttribute('data-inq-toggle');
+      const nextStatus = toggleBtn.getAttribute('data-next-status');
+      try {
+        await updateDoc(doc(db, 'inquiries', id), { status: nextStatus });
+        const item = allInquiries.find((i) => i.id === id);
+        if (item) item.status = nextStatus;
+        renderInquiries();
+        setToast(`Inquiry marked as ${nextStatus}.`);
+      } catch (err) {
+        setToast(`Failed to update inquiry: ${err.message}`, true);
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-inq-del]');
+    if (delBtn) {
+      const id = delBtn.getAttribute('data-inq-del');
+      if (!confirm('Delete this inquiry permanently?')) return;
+      try {
+        await deleteDoc(doc(db, 'inquiries', id));
+        allInquiries = allInquiries.filter((i) => i.id !== id);
+        renderInquiries();
+        setToast('Inquiry deleted.');
+      } catch (err) {
+        setToast(`Failed to delete inquiry: ${err.message}`, true);
+      }
+    }
+  });
+
   onAuthStateChanged(auth, async (user) => {
     currentUser = user;
     if (!user) {
@@ -598,5 +771,8 @@ if (!isConfigured) {
 
     showView('portal-dashboard');
     await loadBatches();
+    if (isAdmin) {
+      await loadInquiries();
+    }
   });
 }
