@@ -738,4 +738,10 @@ document.addEventListener('DOMContentLoaded', () => {
     feedback.appendChild(relatedSection);
     articleCard.appendChild(feedback);
   }
+  // Redirect any legacy Google Form CTAs to the native Firebase inquiry form
+  document.querySelectorAll('a[href*="forms.gle"], a[href*="docs.google.com/forms"]').forEach((a) => {
+    a.setAttribute('href', 'contact.html#inquiry-form');
+    a.removeAttribute('target');
+    a.removeAttribute('rel');
+  });
 });
