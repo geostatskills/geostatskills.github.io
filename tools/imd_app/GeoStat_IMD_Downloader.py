@@ -390,28 +390,43 @@ class GeoStatIMDApp(tk.Tk):
             data = imd.get_data(v, sy, ey, fn_format="yearwise", file_dir=file_dir)
             ds = data.get_xarray()
 
-            self._log("Cleaning missing values (-999 -> NaN) and extracting coordinates...")
+            self._log("Cleaning missing values (-999 -> NaN) and formatting wide CSV (var_lat_lon)...")
             ds = ds.where(ds[v] != -999)
+
+            def fmt_coord(val):
+                s = f"{float(val):.2f}".rstrip("0")
+                return s + "0" if s.endswith(".") else s
 
             if mode == "point":
                 lat, lon = coords
                 sub = ds.sel(lat=lat, lon=lon, method="nearest")
-                df = sub.to_dataframe().reset_index()
+                actual_lat = float(sub["lat"].values)
+                actual_lon = float(sub["lon"].values)
+                col_name = f"{v}_{fmt_coord(actual_lat)}_{fmt_coord(actual_lon)}"
+                df = sub.to_dataframe().reset_index()[["time", v]].rename(columns={v: col_name})
             else:
                 min_lat, max_lat, min_lon, max_lon = coords
                 sub = ds.sel(lat=slice(min_lat, max_lat), lon=slice(min_lon, max_lon))
-                df = sub.to_dataframe().reset_index()
-                df = df.dropna(subset=[v])
-
-            col_name = f"{v}_{meta['unit']}"
-            df = df.rename(columns={v: col_name})
+                raw_df = sub.to_dataframe().reset_index()
+                raw_df = raw_df.dropna(subset=[v])
+                raw_df["col_name"] = [
+                    f"{v}_{fmt_coord(la)}_{fmt_coord(lo)}"
+                    for la, lo in zip(raw_df["lat"], raw_df["lon"])
+                ]
+                df = (
+                    raw_df.pivot(index="time", columns="col_name", values=v)
+                    .sort_index()
+                    .reset_index()
+                )
+                df.columns.name = None
 
             out_csv = os.path.join(out_dir, f"imd_{v}_{sy}_{ey}.csv")
             df.to_csv(out_csv, index=False)
             self.last_output_csv = out_csv
 
-            self._log(f"SUCCESS! Saved {len(df):,} rows to:\n{out_csv}")
-            self.after(0, lambda: messagebox.showinfo("Download Complete", f"Saved {len(df):,} rows to:\n\n{out_csv}"))
+            n_cols = max(0, len(df.columns) - 1)
+            self._log(f"SUCCESS! Saved {len(df):,} dates × {n_cols:,} grid column(s) to:\n{out_csv}")
+            self.after(0, lambda: messagebox.showinfo("Download Complete", f"Saved {len(df):,} dates × {n_cols:,} grid column(s) to:\n\n{out_csv}"))
 
         except Exception as exc:
             self._log(f"ERROR: {exc}")
