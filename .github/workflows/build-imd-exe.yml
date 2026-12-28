@@ -1,0 +1,52 @@
+name: Build Standalone Windows IMD Downloader (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/imd_app/**"
+      - ".github/workflows/build-imd-exe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller imdlib xarray pandas numpy
+
+      - name: Build standalone Windows executable
+        run: |
+          pyinstaller --onefile --windowed --name GeoStat_IMD_Downloader --collect-all imdlib --collect-all xarray tools/imd_app/GeoStat_IMD_Downloader.py
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoStat_IMD_Downloader-windows
+          path: dist/GeoStat_IMD_Downloader.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: imd-downloader-v1.0
+          name: GeoStat IMD Gridded Data Downloader v1.0 (Windows .exe)
+          body: |
+            Standalone Windows desktop app to download **IMD gridded Rainfall (0.25°), Tmax (1°), and Tmin (1°)** data directly into `.csv` format using Python's `imdlib`.
+
+            **No Python installation required** — just download `GeoStat_IMD_Downloader.exe` and double-click to run!
+            *(If Windows SmartScreen shows a warning because it is an unsigned personal app, click **More info → Run anyway**.)*
+          files: dist/GeoStat_IMD_Downloader.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
