@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (navInner && !document.querySelector('.search-toggle')) {
     const SEARCH_INDEX = [
       // Blogs (12)
+      { type: 'Blog', cat: 'Climate Extremes', title: 'ETCCDI Climate Indices: Complete Guide & Interpretation', desc: 'All 27 core WMO temperature (16) and precipitation (11) extreme indices with definitions, units, SVG diagram, QC, and trend analysis.', url: 'blog-etccdi-climate-indices.html', keywords: 'etccdi climate extremes temperature precipitation txx tnn dtr wsdi csdi rx1day rx5day sdii cdd cwd prcptot r95ptot r99ptot' },
       { type: 'Blog', cat: 'GIS & Remote Sensing', title: 'Digital Thematic Mapping', desc: 'Sensor selection, raster corrections, vectorization, Kriging, LULC & Kappa, DEM hydro-processing, hazards, groundwater, and basin morphometry.', url: 'blog-digital-thematic-mapping.html', keywords: 'gis remote sensing dem ndvi ndwi mndwi twi lulc kappa kriging flood groundwater morphometry' },
       { type: 'Blog', cat: 'Data Visualisation', title: 'Scatter Diagrams in Geographical Research', desc: 'Concept, components, and the 6 types of scatter diagrams — positive, negative, no correlation, linear, and non-linear.', url: 'blog-scatter-diagrams.html', keywords: 'scatter plot diagram graph visual anscombe correlation' },
       { type: 'Blog', cat: 'Correlation Methods', title: "Measuring the Relationship: Pearson's and Spearman's Correlation", desc: "Formulas, hand-calculation shortcuts, properties, assumptions, and significance testing for Pearson's r and Spearman's rank correlation.", url: 'blog-pearson-spearman.html', keywords: 'pearson spearman rank correlation coefficient formula' },
@@ -364,6 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Catalog of all published blogs (used for publication dates & related blogs)
     const BLOG_CATALOG = [
+      { file: 'blog-etccdi-climate-indices.html', title: 'ETCCDI Climate Indices: Complete Guide & Interpretation', cat: 'Climate Extremes', date: '28 Dec 2026', tags: ['climate', 'etccdi', 'gis', 'stats'] },
       { file: 'blog-digital-thematic-mapping.html', title: 'Digital Thematic Mapping', cat: 'GIS & Remote Sensing', date: '23 Dec 2026', tags: ['gis', 'mapping', 'stats'] },
       { file: 'blog-scatter-diagrams.html', title: 'Scatter Diagrams in Geographical Research', cat: 'Data Visualisation', date: '23 Dec 2026', tags: ['correlation', 'visual', 'stats'] },
       { file: 'blog-pearson-spearman.html', title: "Measuring the Relationship: Pearson's & Spearman's Correlation", cat: 'Correlation Methods', date: '23 Dec 2026', tags: ['correlation', 'stats', 'parametric'] },
