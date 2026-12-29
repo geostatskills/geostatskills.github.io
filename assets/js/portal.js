@@ -74,6 +74,18 @@ const escapeHtml = (str) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+function safeHttpUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '#';
+  const trimmed = rawUrl.trim();
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:') {
+      return parsed.href;
+    }
+  } catch (_) {}
+  return '#';
+}
+
 const ROMAN_MAP = {
   I: 1, II: 2, III: 3, IV: 4, V: 5,
   VI: 6, VII: 7, VIII: 8, IX: 9, X: 10,
@@ -271,7 +283,7 @@ if (!isConfigured) {
       const announcements = annSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
       const meetBtn = batch.meetLink
-        ? `<a href="${escapeHtml(batch.meetLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join Live Class (Google Meet) ↗</a>`
+        ? `<a href="${escapeHtml(safeHttpUrl(batch.meetLink))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join Live Class (Google Meet) ↗</a>`
         : '';
 
       const adminDeleteBatchBtn = isAdmin
@@ -292,7 +304,7 @@ if (!isConfigured) {
                 </div>
                 <p>${escapeHtml(a.body)}</p>
                 <div class="portal-item-actions">
-                  ${a.link ? `<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Link ↗</a>` : ''}
+                  ${a.link ? `<a href="${escapeHtml(safeHttpUrl(a.link))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Link ↗</a>` : ''}
                   ${isAdmin ? `<button type="button" class="comment-delete" data-del-ann="${escapeHtml(a.id)}">Delete</button>` : ''}
                 </div>
               </div>
@@ -329,7 +341,7 @@ if (!isConfigured) {
           </div>
           ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
           <div class="portal-item-actions">
-            <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
+            <a href="${escapeHtml(safeHttpUrl(m.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
             ${isAdmin ? `<button type="button" class="comment-delete" data-del-mat="${escapeHtml(m.id)}">Delete</button>` : ''}
           </div>
         </div>
@@ -433,17 +445,27 @@ if (!isConfigured) {
 
         area.querySelectorAll('[data-del-ann]').forEach((btn) => {
           btn.addEventListener('click', async () => {
-            await deleteDoc(doc(db, 'batches', batchId, 'announcements', btn.dataset.delAnn));
-            setToast('Announcement removed.');
-            await loadBatchContent(batchId);
+            try {
+              await deleteDoc(doc(db, 'batches', batchId, 'announcements', btn.dataset.delAnn));
+              setToast('Announcement removed.');
+              await loadBatchContent(batchId);
+            } catch (err) {
+              console.error(err);
+              setToast('Action failed. Please try again.', true);
+            }
           });
         });
 
         area.querySelectorAll('[data-del-mat]').forEach((btn) => {
           btn.addEventListener('click', async () => {
-            await deleteDoc(doc(db, 'batches', batchId, 'materials', btn.dataset.delMat));
-            setToast('Material removed.');
-            await loadBatchContent(batchId);
+            try {
+              await deleteDoc(doc(db, 'batches', batchId, 'materials', btn.dataset.delMat));
+              setToast('Material removed.');
+              await loadBatchContent(batchId);
+            } catch (err) {
+              console.error(err);
+              setToast('Action failed. Please try again.', true);
+            }
           });
         });
 
@@ -466,11 +488,16 @@ if (!isConfigured) {
         area.querySelectorAll('[data-remove-email]').forEach((btn) => {
           btn.addEventListener('click', async () => {
             const email = btn.dataset.removeEmail;
-            await updateDoc(doc(db, 'batches', batchId), {
-              allowedEmails: arrayRemove(email),
-            });
-            setToast(`Removed ${email}`);
-            await loadBatches();
+            try {
+              await updateDoc(doc(db, 'batches', batchId), {
+                allowedEmails: arrayRemove(email),
+              });
+              setToast(`Removed ${email}`);
+              await loadBatches();
+            } catch (err) {
+              console.error(err);
+              setToast('Action failed. Please try again.', true);
+            }
           });
         });
       }
@@ -689,7 +716,13 @@ if (!isConfigured) {
       setToast('No inquiries to export.', true);
       return;
     }
-    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const csvCell = (val) => {
+      let s = String(val ?? '');
+      if (/^[=+\-@\t\r]/.test(s)) {
+        s = "'" + s;
+      }
+      return `"${s.replace(/"/g, '""')}"`;
+    };
     const header = ['Date', 'Name', 'Email', 'Phone', 'Topic', 'Message', 'Source Page', 'Status'];
     const lines = [
       header.map(csvCell).join(','),
@@ -759,7 +792,7 @@ if (!isConfigured) {
       return;
     }
 
-    isAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+    isAdmin = user.emailVerified === true && ADMIN_EMAILS.includes((user.email || '').toLowerCase());
     el('portal-user-name').textContent = user.displayName || 'Student';
     el('portal-user-email').textContent = user.email || '';
     const avatar = el('portal-user-avatar');
